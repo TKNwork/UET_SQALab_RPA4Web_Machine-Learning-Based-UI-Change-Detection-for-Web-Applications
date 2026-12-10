@@ -37,7 +37,7 @@ Bảng~\ref{tab:loi-theo-nhan} phân nhóm theo bằng chứng quan sát đượ
 
 Một trường hợp Geometry được định vị đúng là nút đăng ký ở mẫu Britannica (031). Hộp bao \(U\) phủ cả hai vùng của cùng một lần dịch chuyển, như trình bày ở Hình~\ref{fig:britannica-doi-sanh}. Hai ô Geometry trong Hình~\ref{fig:phan-tich-loi} minh họa các trường hợp bỏ sót ở lượt kiểm tra đã lưu. Mẫu 062 dịch liên kết \textit{Reply} sang trái 120 px. Tại vị trí chuẩn, không có hộp bao đơn giao nhãn. Ở mẫu 081, dự đoán là một dải hẹp nằm trong vùng chuẩn rộng hơn của nút. Độ chồng lấn của dải hẹp không đủ để định vị vùng chuẩn theo giao thức đang dùng.
 
-Trong nhánh Visibility, mẫu 043 mất chữ \textit{Vision} ở thanh điều hướng và cấu hình Regions không tạo ứng viên. Ở mẫu 038, ứng viên bao nút \textit{Shop iPhone} đổi màu. Bản ghi chèn thay đổi gắn nhãn kiểu hiển thị cho nút và nhãn trạng thái hiển thị cho biểu tượng Apple ở vị trí khác. Trường hợp này minh họa cách sai khác điểm ảnh có thể tạo ứng viên ngoài loại thay đổi đang chấm.
+Trong nhánh Visibility, mẫu 043 mất chữ \textit{Vision} ở thanh điều hướng. Tập ứng viên lưu sẵn có một hộp đạt tiêu chí hình học quanh chữ này. Hộp bị loại vì độ tương đồng ảnh là 0,6547, vượt ngưỡng 0,65. Ở mẫu 038, ứng viên bao nút \textit{Shop iPhone} đổi màu. Bản ghi chèn thay đổi gắn nhãn kiểu hiển thị cho nút và nhãn trạng thái hiển thị cho biểu tượng Apple ở vị trí khác. Trường hợp này minh họa cách sai khác điểm ảnh có thể tạo ứng viên ngoài loại thay đổi đang chấm.
 
 \section{Các thay đổi văn bản bị bỏ sót}
 
@@ -49,3 +49,64 @@ Trong 29 vùng Content bị bỏ sót theo quy tắc IoU hoặc CCR, 15 vùng th
   \caption{Sáu trường hợp chẩn đoán từ kết quả đã lưu. Khung xanh đánh dấu vùng chuẩn, khung cam đánh dấu hộp dự đoán liên quan. Mỗi cặp dùng cùng vùng cắt ở hai ảnh.}
   \label{fig:phan-tich-loi}
 \end{figure}
+
+\clearpage
+\section{Nguyên nhân lỗi theo hồ sơ kiểm chứng}
+\label{sec:nguyen-nhan-loi}
+
+Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/paper-f01-cause-labels.csv}. Mỗi dòng là một vùng chú thích bị bỏ sót hoặc một hộp dự đoán không được ghép. Cột “Ảnh và hồ sơ” ghi số ca đã xem ảnh trước và sau cùng dữ liệu OCR, dự đoán hoặc dấu vết xử lý. Cột “Chỉ hồ sơ” ghi số ca kiểm tra qua đầu ra và tập ứng viên đã lưu.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Nguyên nhân hoặc dấu hiệu lỗi theo nhóm và nguồn kiểm chứng.}
+  \label{tab:nguyen-nhan-loi}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.04}
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{Nguyên nhân hoặc dấu hiệu} & \textbf{Số ca} & \textbf{Ảnh và hồ sơ} & \textbf{Chỉ hồ sơ} \\
+    \midrule
+    \multicolumn{4}{@{}l@{}}{\textbf{Geometry — 20 vùng bỏ sót xem ảnh và hồ sơ}} \\
+    Phần tử dịch chuyển, không có hộp giao vùng chuẩn & 10 & 10 & 0 \\
+    Hộp của thành phần con có độ chồng lấn dưới ngưỡng & 6 & 6 & 0 \\
+    Dự đoán rời rạc trên các thành phần của vùng chứa & 2 & 2 & 0 \\
+    Hộp dự đoán tập trung ở thẻ liền kề & 1 & 1 & 0 \\
+    Phần tử đổi kích thước, không có hộp giao vùng chuẩn & 1 & 1 & 0 \\
+    \addlinespace
+    \multicolumn{4}{@{}l@{}}{\textbf{Content — 29 vùng bỏ sót xem ảnh và hồ sơ OCR}} \\
+    Văn bản giữ nguyên, phần tử dịch chuyển & 6 & 6 & 0 \\
+    Thay đổi đồng thời nội dung và hình học & 4 & 4 & 0 \\
+    Chữ xuất hiện, hộp OCR chỉ có ở một ảnh & 4 & 4 & 0 \\
+    Vùng ảnh trước và sau trùng điểm ảnh & 3 & 3 & 0 \\
+    Ảnh biến mất trong vùng mang nhãn Content & 3 & 3 & 0 \\
+    Có chữ thay đổi, thiếu cặp liên kết đạt tiêu chí & 3 & 3 & 0 \\
+    Chỉ đổi kiểu hiển thị trong vùng chú thích & 2 & 2 & 0 \\
+    Biểu tượng được thay bằng chữ & 1 & 1 & 0 \\
+    Hộp định vị có IoU và CCR dưới ngưỡng & 1 & 1 & 0 \\
+    Chữ chuyển từ nhãn sang phần gợi ý trong ô nhập & 1 & 1 & 0 \\
+    Chữ được thay bằng ký hiệu nhỏ & 1 & 1 & 0 \\
+    \addlinespace
+    \multicolumn{4}{@{}l@{}}{\textbf{Visibility — 90 vùng bỏ sót của Regions}} \\
+    Tập hộp đã lưu không có liên kết đạt IoU hoặc CCR & 54 & 6 & 48 \\
+    Ứng viên bị loại ở bước lọc độ tương đồng & 22 & 5 & 17 \\
+    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 12 & 1 & 11 \\
+    Mất liên kết đạt ngưỡng sau khử trùng vùng & 2 & 2 & 0 \\
+    \addlinespace
+    \multicolumn{4}{@{}l@{}}{\textbf{Visibility — 9 hộp dự đoán không được ghép, chọn để minh họa}} \\
+    Hộp bao một phần của vùng thay đổi lớn hơn & 2 & 2 & 0 \\
+    Nội dung dịch chuyển khi thêm banner & 2 & 2 & 0 \\
+    Nội dung dịch chuyển khi ẩn banner & 1 & 1 & 0 \\
+    Nội dung dịch chuyển ngoài vùng Visibility & 1 & 1 & 0 \\
+    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 1 & 1 & 0 \\
+    Thay đổi kiểu hiển thị ngoài vùng Visibility & 1 & 1 & 0 \\
+    Thay đổi chữ ngoài vùng Visibility & 1 & 1 & 0 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Phạm vi kết luận.}
+Nhóm Geometry gồm 20 vùng được chọn trong 112 vùng bỏ sót của lượt kiểm tra đã lưu trên tập đầu. Những nhóm như “không có hộp giao” mô tả đầu ra định vị, chưa xác định được lỗi bắt nguồn từ nhận diện, đối sánh hay bước xác định thay đổi. Kết quả đánh giá Geometry lịch sử 533/691 vẫn được báo riêng theo hồ sơ tổng hợp.
+
+Nhóm Content gồm đủ 29 vùng bị bỏ sót theo giao thức IoU hoặc CCR của lượt dùng OCR từ hộp hợp nhất. Một số nhãn Content tương ứng với dịch chuyển giữ nguyên chữ, đổi kiểu hiển thị hoặc mất ảnh. Việc phân loại này mô tả nội dung quan sát được và giữ nguyên nhãn chuẩn khi tính độ phủ.
+
+Nhóm Visibility gồm đủ 90 vùng bị bỏ sót của cấu hình Regions, trong đó 14 vùng có đối chiếu ảnh và 76 vùng được kiểm tra qua hồ sơ. Với 54 vùng không có ứng viên đạt ngưỡng trong tập đã lưu, hồ sơ chưa cho biết hộp bị mất ở bước phát hiện sai khác, gom điểm ảnh hay lọc trước khi lưu. Nhóm 9 hộp không được ghép được chọn để minh họa từ 1.784 hộp. Số đếm của nhóm này mô tả các ca đã xem.
