@@ -149,6 +149,8 @@ Phương pháp tạo nhóm vùng thay đổi theo hai cơ chế. Với \textbf{c
 
 Trong luồng tích hợp đã kiểm chứng, hệ thống xét các cặp Content đã ghép có văn bản OCR khác nhau. Pixel được tính là thay đổi khi độ chênh cường độ giữa hai vùng đã căn chỉnh vượt 30. Cấu hình giữ cặp khi tỷ lệ pixel thay đổi đạt ít nhất 0,025. Đầu ra lưu hộp văn bản ở từng ảnh và hộp bao tương ứng. Nhóm cục bộ dùng khoảng hở tối đa 32 px ở cả hai ảnh và sai khác vectơ dịch chuyển tối đa 24 px.
 
+Một nhãn vừa đổi chữ vừa dịch chuyển không còn đủ điều kiện làm mốc OCR trùng chữ. Geometry vẫn có thể ghép hộp nút nhờ hình dạng và vị trí hoặc nhờ mốc khác còn giữ nguyên trong hộp. Content xét nhãn theo phép gán riêng hoặc tái sử dụng cặp Geometry khi đủ điều kiện, rồi kiểm tra sai khác ảnh. Khi hai nhánh dự đoán cùng cặp ID trước--sau, đầu ra ghi cả hai loại thay đổi trong cùng một bản ghi. Nếu Geometry đánh dấu hộp nút còn Content đánh dấu nhãn con, đầu ra ghi hai bản ghi riêng. Bảng~\ref{tab:mixed-control} kiểm tra hành vi này trên ảnh có thay đổi đồng thời.
+
 \subsection{Định vị thay đổi trạng thái hiển thị}
 \label{sec:param-visibility}
 
