@@ -10,7 +10,7 @@ Thực nghiệm tập trung trả lời bốn câu hỏi sau:
 
 \item \textbf{RQ2 — Khả năng nhận diện phần tử theo kích thước.} Bộ phát hiện YOLO26 đạt kết quả như thế nào trên ảnh chụp giao diện Web, và kết quả khác nhau ra sao giữa các nhóm phần tử nhỏ, vừa và lớn?
 
-\item \textbf{RQ3 — Ảnh hưởng của các thành phần.} Mốc OCR, tín hiệu khung chứa, gom trùng và gom nhóm vùng ảnh hưởng thế nào đến định vị trên phần kiểm tra của tập Geometry đầu? Kết quả nhạy ra sao khi thay đổi ngưỡng phân loại chuyển động và tương đồng văn bản?
+\item \textbf{RQ3 — Ảnh hưởng của các thành phần.} Nguồn hộp, WBF, mốc OCR, tín hiệu khung chứa, gom trùng và gom nhóm vùng ảnh hưởng thế nào đến định vị trên phần kiểm tra của tập Geometry đầu? Kết quả nhạy ra sao khi thay đổi các ngưỡng?
 
 \item \textbf{RQ4 — Thời gian xử lý.} Sau khi đã có hộp phát hiện, việc tái sử dụng các cặp Geometry ảnh hưởng thế nào đến thời gian và số dự đoán Content?
 
@@ -305,7 +305,7 @@ Trong kết quả lưu của checkpoint này, mAP tăng theo kích thước ph�
 
 \subsection{RQ3 — Ảnh hưởng của các thành phần}
 
-\textbf{Loại bỏ thành phần đối sánh trên tập kiểm tra.} Bảng~\ref{tab:5-7} dùng 97 cặp và 190 vùng chú thích của tập Geometry đầu. Mọi cấu hình giữ nguyên ảnh, hộp sau WBF, luật edges8 và ngưỡng chấm IoU 0,30 hoặc CCR 0,50. Khi tắt khóa cặp và dịch chuyển cục bộ từ mốc OCR, các cặp mốc vẫn được tính để cung cấp bằng chứng cho khung chứa. Một cấu hình khác chỉ tắt khung chứa, và một cấu hình tắt cả hai. Việc tắt mốc vẫn giữ phép so khớp chữ trong hàm chi phí. Lượt chạy kiểm tra lại vùng dự đoán của cấu hình đầy đủ theo hồ sơ lưu trên từng cặp.
+\textbf{Loại bỏ thành phần trên tập kiểm tra.} Bảng~\ref{tab:5-7} dùng 97 cặp và 190 vùng chú thích của tập Geometry đầu. Mọi cấu hình giữ nguyên ảnh, luật edges8 và ngưỡng chấm IoU 0,30 hoặc CCR 0,50. Đối chứng WBF và nguồn hộp chạy YOLO26m và OpenCV trên cùng ảnh, kết hợp phản hồi OCR đã lưu. Cấu hình đầy đủ tái tạo đúng hộp đã chuẩn hóa trên cả 262 ảnh của dev và test. Các cấu hình thay đổi bước đối sánh dùng các hộp đã kiểm chứng này. Khi tắt khóa cặp và dịch chuyển cục bộ từ mốc OCR, các cặp mốc vẫn được tính để cung cấp bằng chứng cho khung chứa. Một cấu hình khác chỉ tắt khung chứa, và một cấu hình tắt cả hai. Việc tắt mốc vẫn giữ phép so khớp chữ trong hàm chi phí.
 
 \begin{table}[htbp]
   \centering
@@ -322,6 +322,9 @@ Trong kết quả lưu của checkpoint này, mAP tăng theo kích thước ph�
     Tắt mốc OCR và tín hiệu khung chứa & 1.059 & 56,32\% & 8,97\% & 50,00\% & 15,21\% \\
     Tắt gom trùng trước đối sánh & 1.120 & 56,32\% & 8,48\% & 50,00\% & 14,50\% \\
     Tắt gom nhóm vùng dự đoán & 790 & 50,00\% & 9,49\% & 39,47\% & 15,31\% \\
+    Tắt WBF & 1.121 & 56,32\% & 8,47\% & 50,00\% & 14,49\% \\
+    Chỉ hộp YOLO & 31 & 2,11\% & 12,90\% & 2,11\% & 3,62\% \\
+    Hộp YOLO và OCR & 875 & 41,05\% & 7,54\% & 34,74\% & 12,39\% \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -329,6 +332,8 @@ Trong kết quả lưu của checkpoint này, mAP tăng theo kích thước ph�
 Tắt khóa cặp và dịch chuyển cục bộ từ mốc OCR làm số vùng dự đoán giảm 51 và số vùng được phủ tăng một. Tắt riêng tín hiệu khung chứa làm mất một vùng được phủ. Tắt cả hai giữ nguyên độ phủ và tăng F1 từ 14,50\% lên 15,21\%. Tắt gom trùng làm tăng ba cặp được nhận trong phép gán nhưng giữ nguyên số vùng dự đoán và điểm định vị. Đây là số cặp được thuật toán chấp nhận. Bộ nhãn vùng chưa xác nhận danh tính của phần tử ở hai ảnh để đếm cặp ghép sai.
 
 Bổ sung vùng nhóm làm số vùng được phủ tăng từ 95 lên 107 trên test, đồng thời số dự đoán tăng từ 790 lên 1.120. Recall tăng 10,53 điểm phần trăm và Precision giảm 1,01 điểm phần trăm. Trên toàn bộ 131 cặp của tập đầu, cùng phép đối chiếu cho 145/270 vùng với hộp đơn và 158/270 vùng khi thêm nhóm. Hồ sơ lịch sử ghi riêng 210/270 và 220/270 cho hai chế độ. Kết quả của lượt chạy từ đầu vào lưu không thay thế số lịch sử. Tập thứ hai chưa có đủ hộp để làm phép kiểm tra tương ứng.
+
+Trong phép loại bỏ nguồn hộp, thêm OCR vào YOLO làm số vùng được phủ tăng từ 4 lên 78, sau đó thêm OpenCV đưa số vùng được phủ lên 107. Các số này phản ánh đầu ra của toàn luồng với từng tổ hợp nguồn hộp, vì khi đổi nguồn, tập ứng viên, bằng chứng OCR và phép gán thay đổi theo. Tắt riêng WBF làm tăng một vùng dự đoán trên test, giữ nguyên số vùng được phủ và số liên kết một–một.
 
 \textbf{Ví dụ đối sánh Britannica.} Bảng~\ref{tab:5-6} minh họa ảnh hưởng của mốc OCR và gom trùng trên một nút được dịch chuyển, để làm rõ hai bước này can thiệp vào phép gán như thế nào.
 
@@ -375,7 +380,25 @@ Thử nghiệm giữ cố định các cặp đã ghép và quét ngưỡng dị
 
 Hai cấu hình chọn trên dev giảm ba vùng được phủ trên test, từ 107 xuống 104, trong khi Precision và F1 tăng. Nghiên cứu giữ 8 px và 15\% làm mốc đối chiếu với đánh giá lịch sử. Với cùng kích thước ảnh trong tập, kết quả chuẩn hóa chưa kiểm chứng được tính ổn định khi đổi độ phân giải.
 
-\textbf{Tương đồng văn bản.} Giữ nguyên edges8, tăng ngưỡng loại cặp văn bản xung đột từ 0,45 lên 0,60 cho F1 tốt nhất trên dev trong ba mức 0,30, 0,45 và 0,60. Trên test, Precision tăng từ 8,48\% lên 8,50\%, Recall vẫn là 50,00\% và số vùng dự đoán giảm từ 1.120 xuống 1.117. Với ngưỡng lập danh sách ứng viên mốc gần đúng, ba mức 0,85, 0,92 và 0,97 cho lần lượt 83, 78 và 69 ứng viên trên dev. Precision cùng ở 13,31\% và Recall cùng ở 58,75\% vì mốc được khóa cần chữ trùng khớp hoàn toàn theo quy tắc hiện hành.
+\begin{figure}[htbp]
+  \centering
+  \resizebox{.77\linewidth}{!}{\input{figures/geometry-shift-sensitivity.tex}}
+  \caption{Độ nhạy theo ngưỡng dịch trên 34 cặp Geometry dev khi giữ ngưỡng đổi kích thước 15\%. Đường dọc đánh dấu 8 px.}
+  \label{fig:geometry-shift-sensitivity}
+\end{figure}
+
+\textbf{Tương đồng văn bản.} Giữ nguyên edges8, tăng ngưỡng loại cặp văn bản xung đột từ 0,45 lên 0,60 cho F1 tốt nhất trên dev trong ba mức 0,30, 0,45 và 0,60. Trên test, Precision tăng từ 8,48\% lên 8,50\%, Recall vẫn là 50,00\% và số vùng dự đoán giảm từ 1.120 xuống 1.117. Ngưỡng lập danh sách ứng viên mốc gần đúng cũng được dùng để gom các hộp OCR gần trùng. Thay ngưỡng chung qua ba mức 0,85, 0,92 và 0,97 cho lần lượt 83, 78 và 69 ứng viên trên dev. Precision cùng ở 13,31\% và Recall cùng ở 58,75\% trên phần dữ liệu này.
+
+\textbf{Ngưỡng WBF.} Thử IoU WBF 0,70, 0,80, 0,85 và 0,90 trên cùng đầu vào trước hợp nhất của 34 cặp dev. Cả bốn mức đều cho 353 dự đoán, Precision 13,31\%, Recall 58,75\% và F1 21,71\%. Quy tắc xử lý hòa giữ 0,85, nên test chấm mức này với Precision 8,48\%, Recall 50,00\% và F1 14,50\%. Phép tắt WBF trong Bảng~\ref{tab:5-7} kiểm tra riêng tác động của việc bỏ hẳn bước hợp nhất.
+
+\textbf{Ngưỡng chấm IoU và CCR.} Hình~\ref{fig:geometry-overlap-sensitivity} quét IoU từ 0,10 đến 0,50 và CCR từ 0,30 đến 0,70 khi giữ cố định dự đoán của 34 cặp dev. Các mức thấp chấp nhận thêm liên kết giữa hộp dự đoán và vùng chú thích, do đó phép chấm ghi nhận thêm vùng định vị. Để so sánh với kết quả đã báo, bài giữ ngưỡng 0,30 và 0,50 trên test và dùng lưới dev để đánh giá độ nhạy với điều kiện công nhận một vùng.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/geometry-overlap-sensitivity.tex}}
+  \caption{Độ phủ, Precision và Recall theo ngưỡng IoU và CCR trên 34 cặp Geometry dev. Sắc đậm hơn biểu thị tỷ lệ cao hơn trong từng ô biểu đồ. Viền đứt bao cặp ngưỡng 0,30 và 0,50 dùng trong đánh giá chính.}
+  \label{fig:geometry-overlap-sensitivity}
+\end{figure}
 
 
 \subsection{RQ4 — Thời gian xử lý}

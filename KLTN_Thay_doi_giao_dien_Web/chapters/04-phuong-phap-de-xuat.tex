@@ -54,15 +54,44 @@ Quan hệ chứa được xét riêng khi một hộp có ít nhất 85\% diện
 
 \subsection{Đối sánh cho thay đổi hình học}
 
-Geometry trước hết xác lập các \textbf{mốc OCR}. Một cặp nhãn có thể được cố định làm mốc khi văn bản sau chuẩn hóa trùng khớp, xuất hiện duy nhất ở mỗi ảnh và thỏa các điều kiện về độ tin cậy và kích thước. Với các hộp chứa ứng viên, hệ thống xét những mốc OCR chung và kiểm tra vị trí của nhãn so với biên của từng hộp. Nhờ đó, thông tin từ phần tử con có thể hỗ trợ ghép phần tử chứa khi vị trí tuyệt đối thay đổi.
+Geometry trước hết xác lập các \textbf{mốc OCR}. Một cặp nhãn có thể được cố định làm mốc khi chuỗi chuẩn hóa có từ ba ký tự, trùng nhau và xuất hiện duy nhất ở mỗi ảnh. Tỷ số kích thước lớn nhất phải không vượt 6 và điểm tin cậy, nếu có, phải đạt 0,50 ở cả hai phía. Với các hộp chứa ứng viên, hệ thống xét những mốc OCR chung và kiểm tra vị trí của nhãn so với biên của từng hộp. Nhờ đó, thông tin từ phần tử con có thể hỗ trợ ghép phần tử chứa khi vị trí tuyệt đối thay đổi.
 
-Trong ví dụ Britannica, hai hộp nút cách nhau 400 px và có IoU bằng 0. Cả hai đều chứa nhãn “Subscribe Now!” ở gần như cùng một vị trí tương đối. Bản ghi đối sánh cho thấy bằng chứng từ nhãn con làm giảm chi phí ghép cặp nút. Với các ứng viên còn lại, hệ thống kết hợp vị trí, độ chồng lấn, kích thước, đặc trưng vùng ảnh cắt, văn bản và mốc dịch chuyển trong hàm chi phí. Phép gán chọn các cặp theo ràng buộc một–một.
+Gọi \(p_i,p'_j\) là tâm hai hộp, \(w_i,h_i,w'_j,h'_j\) là các kích thước và \(I_{ij}\) là IoU. Chênh lệch kích thước dùng \(L_{ij}=\bigl(|\log(w_i/w'_j)|+|\log(h_i/h'_j)|\bigr)/2\), với các kích thước được chặn dưới bởi \(10^{-6}\) px khi lấy tỷ số. Geometry dùng thang \(D_G=\sqrt{x_{\max}^2+y_{\max}^2}\), lấy hai tọa độ biên phải và biên dưới lớn nhất trên các hộp ứng viên của hai ảnh. Gọi \(S_{ij}\) là tỷ số \texttt{SequenceMatcher} trên chuỗi đã viết thường và gộp khoảng trắng. Tỷ số bằng \(2m_s/(|s_i|+|s'_j|)\), với \(m_s\) là tổng độ dài khối ký tự khớp do bộ so chuỗi tìm được. Với các cặp có đủ ảnh cắt, \(H_{ij}\) là giao histogram sau khi đổi mỗi ảnh cắt RGB về \(32\times32\) px. Mỗi kênh có 32 bin trên khoảng \([0,256)\), chuẩn hóa tổng về 1. Hệ thống lấy tổng các giá trị nhỏ hơn ở từng bin, chia cho ba kênh và làm tròn đến bốn chữ số thập phân.
+
+Với mỗi hộp trước, lấy tối đa năm mốc OCR có tâm gần nhất và giữ các mốc trong bán kính \(0{,}2D_G\). Gọi \(\widehat v_i\) là trung vị dịch chuyển theo hai trục của các mốc còn lại. Với cặp hộp không có OCR, \(s_{ij}\) là tỷ phần mốc trong hộp trước có đối ứng nằm trong hộp sau. Một phần tử được tính là nằm trong hộp khi ít nhất 80\% diện tích được chứa. \(E_{ij}\) là trung bình khoảng cách Euclid giữa vị trí tương đối của các tâm mốc chung, tính từ góc trên trái của từng hộp theo đơn vị chiều rộng và chiều cao của hộp. Cần ít nhất một mốc chung và \(2(1-s_{ij})+(1-q_{ij})+0{,}5L_{ij}+E_{ij}\le3{,}5\), trong đó \(q_{ij}\) là tỷ số giữa số phần tử con ít hơn và số nhiều hơn của hai hộp.
+
+Sau khi khóa các cặp mốc trùng khớp, chi phí cho một cặp Geometry còn lại là
+\begin{equation}
+\begin{aligned}
+C^{G}_{ij}={}&\frac{\lVert p'_j-p_i\rVert_2}{D_G}+1{,}5(1-I_{ij})+0{,}5L_{ij}+2(1-S_{ij})\\
+ &+0{,}8(1-H_{ij})+0{,}5\frac{\lVert p'_j-p_i-\widehat v_i\rVert_2}{D_G}
+ -2\frac{s_{ij}}{1+E_{ij}}.
+\end{aligned}
+\label{eq:geometry-matching-cost}
+\end{equation}
+Các hạng chữ, ảnh cắt, dịch chuyển và hộp chứa chỉ được cộng khi có bằng chứng tương ứng. Hạng chữ dùng OCR khi cả hai có OCR, hoặc mô tả khi cả hai có mô tả. Hệ thống loại cặp khác cấp OCR, cặp có khoảng cách tâm vượt \(0{,}65D_G\), tỷ số kích thước lớn nhất vượt 7 hoặc hai chuỗi OCR có \(S_{ij}<0{,}45\).
+
+Trong ví dụ Britannica, hai hộp nút cách nhau 400 px, có IoU bằng 0 và cùng chứa nhãn “Subscribe Now!”. Hạng hộp chứa là \(-1{,}9937\), cho chi phí của cạnh nút bằng \(-0{,}1497\) khi đầy đủ và \(1{,}7294\) khi tắt mốc cùng hộp chứa. Từ ma trận ở \eqref{eq:assignment-dummies}, nghiệm tối ưu đầy đủ có \(J^*=-1{,}8149\), còn nghiệm khi cấm cạnh nút có \(J_{-ij}^*=0{,}8348\). Khi tắt hai tín hiệu, hai giá trị là \(3{,}9881\) và \(4{,}7587\). Tính hiệu trên giá trị chưa làm tròn cho \(\Delta_{ij}=2{,}6497\) và \(0{,}7706\), tương ứng với Bảng~\ref{tab:5-6}.
 
 Đối với các cặp được kiểm tra độ ổn định, hệ thống tính lại phương án gán sau khi cấm cặp đã chọn. Chênh lệch chi phí nhỏ cho thấy vẫn có phương án gần tương đương và là căn cứ để đánh dấu cặp thiếu chắc chắn. Đầu ra ghi các cặp đã ghép, các cặp thiếu chắc chắn và các phần tử chưa có đối ứng ở hai phía.
 
 \subsection{Đối sánh cho thay đổi nội dung văn bản}
 
-Content sử dụng cùng hàm giải bài toán gán với Geometry, nhưng xây dựng tập ứng viên từ các hộp có thông tin OCR và sử dụng hàm chi phí riêng. Văn bản trùng nhau được tính như một tín hiệu hỗ trợ trong chi phí ghép. Cách sử dụng này cho phép xét cả những cặp có nội dung đã đổi giữa hai ảnh.
+Content sử dụng cùng ma trận gán nhưng tính khoảng cách theo đường chéo ảnh trước \(D_C\) khi lọc ứng viên. Cặp vượt \(0{,}60D_C\) hoặc có tỷ số kích thước lớn nhất vượt 12 bị loại. Tập ứng viên của luồng nhận diện thay đổi văn bản được lọc từ các hộp có dấu vết OCR, và hàm chi phí vẫn cho phép một đầu thiếu chữ OCR đã chuẩn hóa. Gọi \(u_{ij}=p'_j-p_i-\widehat v_i\), trong đó \(\widehat v_i\) lấy trung vị từ tối đa năm mốc có khoảng cách nhỏ hơn \(0{,}2D_C\) hoặc bằng 0 khi thiếu mốc. Đặt
+\begin{equation*}
+P_{ij}=\sqrt{\left(\frac{u_{ij,x}}{\max(w_i,w'_j,40)}\right)^2+
+\left(\frac{u_{ij,y}}{\max(h_i,h'_j,64)}\right)^2}.
+\end{equation*}
+Gọi \(T_{ij}\) là sai khác tuyệt đối trung bình giữa hai ảnh cắt xám đã đổi về \(32\times12\) px và trừ trung vị cường độ của từng ảnh cắt. Gọi \(B_{ij}\) bằng 1 khi đúng một đầu có chữ OCR và bằng 0 trong các trường hợp còn lại. Chi phí của cặp là
+\begin{equation}
+\begin{aligned}
+C^{C}_{ij}={}&1{,}2\min(P_{ij},4)+0{,}8L_{ij}+0{,}5(1-I_{ij})+0{,}4B_{ij}\\
+ &+0{,}35(1-S_{ij})-0{,}8\mathbf{1}[S_{ij}=1]+0{,}5(1-H_{ij})\\
+ &+0{,}6\min(T_{ij}/80,1)-0{,}4s_{ij}.
+\end{aligned}
+\label{eq:content-matching-cost}
+\end{equation}
+Hai hạng dùng \(S_{ij}\) chỉ áp dụng khi cả hai đầu có OCR. Các hạng ảnh và hộp chứa chỉ áp dụng khi có bằng chứng. Content sử dụng độ tương đồng làm tín hiệu mềm, do đó cặp có văn bản khác nhau vẫn có thể được ghép.
 
 Ở chế độ tái sử dụng kết quả Geometry, Content tiếp nhận các cặp đáp ứng điều kiện lọc về đại diện OCR, mức chồng lấn và chất lượng ghép, rồi thực hiện phép gán cho những phần tử còn lại. Mục~\ref{sec:thoi-gian-xu-ly} so sánh hai chế độ trên cùng đầu vào.
 

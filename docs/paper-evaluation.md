@@ -89,9 +89,24 @@ Giữ cặp ngưỡng 0,30/0,50 để đối chiếu với đánh giá trước 
 
 Thí nghiệm giữ nguyên điểm tương đồng của hai chuỗi trong hàm chi phí khi bỏ khóa mốc OCR và dịch chuyển cục bộ. Cấu hình tắt riêng hai tác động trực tiếp của mốc vẫn dùng các mốc đúng chữ làm đầu vào cho tín hiệu khung chứa. Cấu hình tắt cả mốc lẫn khung chứa dùng chế độ `no_anchor` của Geometry. Khi tắt nhóm vùng, phép gán và vùng đơn giữ nguyên. Kết quả trên 131 cặp (gồm dev và test) được tách khỏi kết quả test và khỏi các số lịch sử 210/270, 220/270.
 
-Lưới ngưỡng chuyển động dùng bốn mức tuyệt đối hoặc bốn tỷ lệ đường chéo ảnh trước, kết hợp bốn mức thay đổi kích thước. Thử ba mức ngưỡng loại cặp OCR xung đột và ba mức ngưỡng liệt kê ứng viên mốc gần đúng trên dev. Chọn cấu hình theo F1 trên dev, ưu tiên mốc tham chiếu nếu hòa, rồi ưu tiên ít dự đoán hơn. Chấm riêng cấu hình được chọn trên test với cùng ngưỡng IoU/CCR. Lượt này giới hạn ở tập Geometry đầu và dùng cùng đầu vào sau WBF cho các cấu hình đối sánh.
+Lưới ngưỡng chuyển động dùng bốn mức tuyệt đối hoặc bốn tỷ lệ đường chéo ảnh trước, kết hợp bốn mức thay đổi kích thước. Thử ba mức ngưỡng loại cặp OCR xung đột và ba mức ngưỡng chung cho ứng viên mốc gần đúng và gom hộp OCR gần trùng trên dev. Chọn cấu hình theo F1 trên dev, ưu tiên mốc tham chiếu nếu hòa, rồi ưu tiên ít dự đoán hơn. Chấm riêng cấu hình được chọn trên test với cùng ngưỡng IoU/CCR. Các cấu hình đối sánh dùng cùng hộp đầu vào sau WBF.
 
     python tools/evaluate_geometry_ablation.py --repo . --replay results/geometry/e01-replay-d9ad4ef --output results/geometry/matching-ablation --workers 4
+
+Đối chứng WBF và nguồn hộp chạy YOLO/OpenCV cục bộ với checkpoint cùng SHA-256 và phản hồi OCR lưu sẵn đã được đối chiếu biên nhận ở cả hai ảnh. Lượt này dùng PyTorch 2.12.1 CPU và Ultralytics 8.4.128. Cấu hình đầy đủ tái tạo đúng hộp sau chuẩn hóa trên cả 262 ảnh. Lưới WBF được chấm trên dev, sau đó chỉ chấm ngưỡng chọn và các cấu hình loại bỏ định trước trên test. Hai lệnh dưới đây tạo dữ liệu hộp đối chứng và chạy lại bản tổng hợp đầy đủ. [Hướng dẫn cài PyTorch cục bộ](https://pytorch.org/get-started/locally/).
+
+    python tools/replay_geometry_perception.py --repo . --replay results/geometry/e01-replay-d9ad4ef --output results/geometry/perception-ablation
+    python tools/evaluate_geometry_ablation.py --repo . --replay results/geometry/e01-replay-d9ad4ef --perception results/geometry/perception-ablation --output results/geometry/matching-ablation --workers 4
+
+Hai hình quét ngưỡng trong Chương 5 đọc trực tiếp từ bảng IoU/CCR và khóa `dev` trong kết quả ablation. Script ghi mã TikZ để biên dịch cùng LaTeX.
+
+    python tools/build_geometry_sensitivity_figures.py --overlap docs/paper-overlap-sensitivity.csv --ablation docs/geometry-ablation-results.json --output KLTN_Thay_doi_giao_dien_Web/figures
+
+## Kiểm chứng chi phí đối sánh trên Britannica
+
+[Biên bản tính lại](britannica-assignment-audit.json) ghi phiên bản và SHA-256 của nhật ký gán, chi phí từng hạng tại cạnh nút, tổng chi phí và kết quả giải lại khi cấm cạnh đó. Script dựng ma trận từ các hạng chi phí lưu trên từng cặp và kiểm tra chênh lệch bằng một lượt giải độc lập với hàm đối sánh của dự án. Nhật ký đầy đủ nằm trong hồ sơ nghiên cứu cục bộ. Nếu có nhật ký, chạy lệnh sau từ thư mục gốc.
+
+    python tools/audit_britannica_assignment.py --evidence artifacts/motivation-example/evidence.json --output results/britannica-assignment-audit.json
 
 ## Biên dịch báo cáo
 

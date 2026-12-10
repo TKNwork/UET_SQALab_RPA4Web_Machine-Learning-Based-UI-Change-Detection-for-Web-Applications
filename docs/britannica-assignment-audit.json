@@ -1,0 +1,43 @@
+{
+  "pair": "031_britannica_com",
+  "trace_sha256": "70f2ce98a5e253904e0632f215b76f0ab32ef5347fd84e7506bb0c1a9127dfc9",
+  "trace_revision": "5f79a300b8edb6c15c3c212a5402407d357f4eca",
+  "configurations": {
+    "full": {
+      "m": 23,
+      "n": 23,
+      "lambda": 2.5,
+      "before_id": "fused_33",
+      "after_id": "fused_33",
+      "cost": -0.14969574628839122,
+      "terms": {
+        "iou": 1.5,
+        "pos": 0.2293564408234133,
+        "size": 0.0,
+        "shift_prior": 0.11467822041170665,
+        "crop": 0.0,
+        "container": -1.9937304075235112
+      },
+      "optimum": -1.8148617150429875,
+      "optimum_without_edge": 0.8348340312454039,
+      "delta": 2.6496957462883914
+    },
+    "no_anchor": {
+      "m": 48,
+      "n": 48,
+      "lambda": 2.5,
+      "before_id": "fused_33",
+      "after_id": "fused_33",
+      "cost": 1.7293564408234132,
+      "terms": {
+        "iou": 1.5,
+        "pos": 0.2293564408234133,
+        "size": 0.0,
+        "crop": 0.0
+      },
+      "optimum": 3.9880684539325415,
+      "optimum_without_edge": 4.758712013109128,
+      "delta": 0.7706435591765866
+    }
+  }
+}

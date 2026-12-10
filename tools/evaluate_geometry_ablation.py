@@ -155,7 +155,9 @@ def run_case(job):
                 continue
             name = f'wbf_{limit:.2f}'
             if name not in stages:
-                sys.path.insert(0, str(repo / 'OCR + Yolo26'))
+                upstream = str(repo / 'OCR + Yolo26')
+                if upstream not in sys.path:
+                    sys.path.insert(0, upstream)
                 fuse = import_module('eval_groundtruth.01_deduplicate').apply_wbf_deduplication
                 stages[name] = {side: {'elements': fuse(stage['elements'], iou_thresh=limit)}
                                 for side, stage in stages['no_wbf'].items()}
@@ -232,6 +234,16 @@ def main():
                'dev': dev_summary, 'test': aggregate(test),
                'all_available': aggregate([r for r in dev + test if r['variant'] in ABLATIONS or
                                            r['variant'] in {f'perception:{name}' for name in PERCEPTION_MODES}])}
+    if args.perception:
+        cases = {r['sample_id'] for r in dev + test}
+        metadata = [load(args.perception / f'{sample}.json') for sample in sorted(cases)]
+        models = {r['model_sha256'] for r in metadata}
+        versions = {r['torch_version'] for r in metadata}
+        if len(models) != 1 or len(versions) != 1:
+            raise ValueError('Perception outputs must use a single checkpoint and PyTorch version')
+        summary['perception_inputs'] = {'model_sha256': models.pop(), 'torch_version': versions.pop(),
+                                        'images': 2 * len(cases), 'full_normalized_equal_images': sum(
+                                            side['full_matches_cache'] for r in metadata for side in r['inputs'].values())}
     (args.output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     with (args.output / 'per_sample.csv').open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(dev[0]), lineterminator='\n')

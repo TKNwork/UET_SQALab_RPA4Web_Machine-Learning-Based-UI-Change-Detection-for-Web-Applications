@@ -1,0 +1,35 @@
+\chapter{Tham số đối sánh}
+\label{app:assignment-config}
+
+Bảng~\ref{tab:assignment-config} ghi các giá trị từ cấu hình \texttt{DEFAULT\_CONFIG} của Geometry và \texttt{content-v1} dùng cho Content. Các giá trị dưới đây là cấu hình triển khai dùng để kiểm chứng lại phép tính. Hồ sơ hiện có chưa ghi kết quả quét từng trọng số trên tập phát triển.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Trọng số và ngưỡng của phép gán theo từng nhánh.}
+  \label{tab:assignment-config}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+    \toprule
+    \textbf{Thành phần} & \textbf{Geometry} & \textbf{Content} \\
+    \midrule
+    Khoảng cách tâm hoặc sai lệch vị trí & 1,00 & 1,20 \\
+    Chi phí \(1-\mathrm{IoU}\) & 1,50 & 0,50 \\
+    Độ lệch kích thước log & 0,50 & 0,80 \\
+    Chi phí sai khác văn bản & 2,00 & 0,35 \\
+    Phần thưởng chữ trùng trong hàm chi phí & — & 0,80 \\
+    Sai khác histogram ảnh màu & 0,80 & 0,50 \\
+    Sai khác kết cấu ảnh xám & — & 0,60 \\
+    Chi phí khác cấp OCR (Geometry cấm) & — & 0,40 \\
+    Sai lệch với dịch chuyển từ mốc gần & 0,50 & Trong hạng vị trí \\
+    Phần thưởng bằng chứng khung chứa & 2,00 & 0,40 \\
+    Giới hạn khoảng cách tâm theo đường chéo & 0,65 & 0,60 \\
+    Giới hạn tỷ số kích thước lớn nhất & 7 & 12 \\
+    Chi phí tối đa \(C_{\max}\) trước kiểm tra nút giả & 5,00 & 3,00 \\
+    Tổng chi phí bỏ ghép \(\lambda\) & 2,50 & 3,00 \\
+    Chi phí nút giả mỗi phía \(\lambda/2\) & 1,25 & 1,50 \\
+    Ngưỡng chênh lệch chi phí \(\Delta_{ij}\) & 0,05 & 0,12 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Trong Geometry, hai đầu chỉ được ghép trực tiếp nếu cùng cấp OCR. Cặp OCR duy nhất qua kiểm tra kích thước và độ tin cậy được khóa trước khi tính ma trận. Trong Content, chữ trùng chỉ làm giảm chi phí và cặp khác cấp OCR chịu một chi phí bổ sung. Sau khi giải ma trận, hệ thống đánh dấu cặp thiếu chắc chắn khi \(\Delta_{ij}\) nhỏ hơn ngưỡng tương ứng.

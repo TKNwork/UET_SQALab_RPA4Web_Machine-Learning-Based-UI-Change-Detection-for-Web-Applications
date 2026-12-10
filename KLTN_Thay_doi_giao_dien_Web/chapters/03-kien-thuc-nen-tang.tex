@@ -50,7 +50,20 @@ Gọi \(C_{ij}\) là chi phí ghép \(e_{i}\) với \(f_{j}\), trong đó chi ph
 \label{eq:correspondence-constraints}
 \end{equation}
 
-Để cho phép phần tử không có đối ứng, có thể biểu diễn lựa chọn \textbf{không ghép} bằng các phần tử giả mang chi phí tương ứng trong bài toán gán. Thuật toán Hungarian tìm một phương án có tổng chi phí nhỏ nhất cho toàn bộ phép gán. Cách tiếp cận này xét các cặp cùng nhau: khi một ứng viên có thể ghép với nhiều phần tử, việc chọn một cặp sẽ ảnh hưởng đến các lựa chọn còn lại. Một phần tử không được ghép là dấu hiệu cần xem xét khi phân tích thay đổi trạng thái hiển thị, vì kết quả này cũng có thể xuất phát từ việc bộ nhận diện bỏ sót phần tử trên một ảnh.
+Gọi \(m\) và \(n\) là số phần tử trước và sau còn lại sau khi loại các cặp đã cố định. Hai nhánh xây dựng ma trận vuông kích thước \((m+n)\times(m+n)\):
+\begin{equation}
+A=\begin{pmatrix}
+  C & U_m\\
+  U_n & 0_{n\times m}
+\end{pmatrix},
+\qquad
+(U_k)_{rs}=\begin{cases}
+  \lambda/2, & r=s,\\
+  M, & r\ne s,
+\end{cases}
+\label{eq:assignment-dummies}
+\end{equation}
+trong đó \(C\) là ma trận \(m\times n\) của các cặp thật, \(M=10^9\) biểu diễn cạnh bị cấm và \(\lambda\) là tổng chi phí bỏ ghép hai đầu. Một phần tử thật chỉ có thể ghép với nút giả tương ứng của chính nó. Hai nút giả ghép với nhau có chi phí bằng 0. Hệ thống thay \(C_{ij}\) bằng \(M\) nếu cặp vi phạm điều kiện hợp lệ hoặc chi phí lớn hơn \(\min(C_{\max},\lambda)\). Sau khi tìm phép gán có tổng chi phí nhỏ nhất, cặp thật có chi phí từ \(\lambda\) trở lên được tính là chưa ghép. Vì nghiệm được tối ưu trên cả ma trận, cạnh được chọn cho một phần tử có thể thay đổi khi ứng viên của phần tử khác thay đổi. Phần tử chưa ghép có thể do bộ nhận diện bỏ sót, nên cần kiểm tra thêm trước khi kết luận về thay đổi hiển thị.
 
 \subsection*{Tín hiệu đối sánh và độ ổn định của cặp ghép}
 
