@@ -18,7 +18,7 @@ Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý t�
 
 \subsection{Tạo các hộp ứng viên}
 
-Ảnh chuẩn và ảnh kiểm thử được xử lý độc lập bằng cùng một quy trình. Trên mỗi ảnh, \textbf{YOLO26} cung cấp hộp giới hạn, nhãn và điểm tin cậy của các vùng được phát hiện. \textbf{OCR} cung cấp hộp giới hạn của từng đoạn văn bản cùng nội dung nhận dạng. \textbf{OpenCV} bổ sung các hộp hình học suy ra từ đường viền, chủ yếu là khung chữ nhật và đường phân cách. Các hộp từ ba nguồn đều được biểu diễn theo tọa độ pixel trên ảnh chụp để có thể đối chiếu trực tiếp.
+Ảnh chuẩn và ảnh kiểm thử được xử lý độc lập bằng cùng một quy trình. Trên mỗi ảnh, \textbf{YOLO26} \cite{yolo26} cung cấp hộp giới hạn, nhãn và điểm tin cậy của các vùng được phát hiện. \textbf{OCR} cung cấp hộp giới hạn của từng đoạn văn bản cùng nội dung nhận dạng. \textbf{OpenCV} bổ sung các hộp hình học suy ra từ đường viền, chủ yếu là khung chữ nhật và đường phân cách. Các hộp từ ba nguồn đều được biểu diễn theo tọa độ pixel trên ảnh chụp để có thể đối chiếu trực tiếp.
 
 Trong cấu hình xử lý theo lô đã kiểm chứng, các phát hiện của YOLO26 được chia theo diện tích hộp. Hộp có diện tích dưới \(1.024\,\mathrm{px}^{2}\) thuộc nhóm nhỏ, hộp từ \(1.024\) đến dưới \(9.216\,\mathrm{px}^{2}\) thuộc nhóm vừa, và các hộp còn lại thuộc nhóm lớn. Ngưỡng điểm tin cậy tương ứng là 0,10, 0,50 và 0,85. Kết quả OCR được lọc ở ngưỡng 0,80. Sau bước này, cùng một khu vực giao diện có thể chứa nhiều phát hiện từ các nguồn khác nhau.
 
@@ -30,7 +30,7 @@ Trong cấu hình xử lý theo lô đã kiểm chứng, các phát hiện của
 
 Trong luồng xử lý theo lô, hệ thống trước hết xét quan hệ hình học giữa các hộp ban đầu. Khi một hộp có nhiều ứng viên cha hợp lệ, vùng chứa có diện tích nhỏ nhất được chọn làm cha trực tiếp. Quy tắc này cho phép phân biệt các cấp bố cục. Chẳng hạn, một nhãn có thể nằm trong cả nút và khung quảng bá, nhưng nút là vùng chứa trực tiếp của nhãn.
 
-Tiếp theo, \textbf{Weighted Boxes Fusion (WBF)} hợp nhất các hộp gần trùng đủ điều kiện. Hệ thống sắp các hộp theo điểm tin cậy giảm dần và lập nhóm quanh từng hộp hạt giống. Trong cấu hình đã kiểm chứng, hai hộp chỉ được xét gom theo WBF khi có IoU từ 0,85 trở lên và thuộc một trong các cặp nguồn được hỗ trợ: YOLO–YOLO, YOLO–OCR hoặc YOLO–OpenCV với phát hiện OpenCV là hộp chữ nhật. Với nhóm \(S\), tọa độ của hộp hợp nhất được tính theo từng thành phần:
+Tiếp theo, \textbf{Weighted Boxes Fusion (WBF)} \cite{wbf2021} hợp nhất các hộp gần trùng đủ điều kiện. Hệ thống sắp các hộp theo điểm tin cậy giảm dần và lập nhóm quanh từng hộp hạt giống. Trong cấu hình đã kiểm chứng, hai hộp chỉ được xét gom theo WBF khi có IoU từ 0,85 trở lên và thuộc một trong các cặp nguồn được hỗ trợ: YOLO–YOLO, YOLO–OCR hoặc YOLO–OpenCV với phát hiện OpenCV là hộp chữ nhật. Với nhóm \(S\), tọa độ của hộp hợp nhất được tính theo từng thành phần:
 
 \begin{equation}
 b_{\mathrm{fused}} = \frac{\sum_{i\in S} w_i b_i}{\sum_{i\in S} w_i},

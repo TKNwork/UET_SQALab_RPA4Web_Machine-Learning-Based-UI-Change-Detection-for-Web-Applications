@@ -78,3 +78,16 @@ Cài hai package đã khóa phiên bản rồi dùng [script đối chứng](../
 Giữ cặp ngưỡng 0,30/0,50 để đối chiếu với đánh giá trước đây. Lưới này cho biết độ nhạy của phép chấm, còn tác động của ngưỡng phát hiện, WBF và đối sánh văn bản cần thay cấu hình tạo dự đoán.
 
     python tools/sweep_paper_overlap.py --frozen results/paper-inputs --output results/paper-overlap-sensitivity.csv
+
+## Ghép hộp Geometry
+
+[Giao thức và kết quả X05](geometry-matching-evidence.md) mô tả ba baseline ghép hộp, dữ liệu đầu vào theo biên bản lượt Geometry đã lưu và các nhóm phân tích. Dùng cùng split, bộ chấm và định nghĩa vùng như trong bảng của báo cáo.
+
+## Biên dịch báo cáo
+
+Trong thư mục báo cáo, chạy XeLaTeX, Biber rồi XeLaTeX hai lần để cập nhật danh mục tài liệu IEEE và tham chiếu. Cần các gói biblatex, biblatex-ieee, csquotes và logreq.
+
+    xelatex -interaction=nonstopmode -halt-on-error main.tex
+    biber main
+    xelatex -interaction=nonstopmode -halt-on-error main.tex
+    xelatex -interaction=nonstopmode -halt-on-error main.tex

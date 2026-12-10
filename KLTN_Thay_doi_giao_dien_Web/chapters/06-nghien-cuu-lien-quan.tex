@@ -1,54 +1,50 @@
 \chapter{Nghiên cứu liên quan}
 \label{chap:nghien-cuu-lien-quan}
 
-Các nghiên cứu liên quan đến bài toán phát hiện và định vị thay đổi giao diện Web có thể được xem xét theo ba hướng. Hướng thứ nhất đối chiếu ảnh chụp để phát hiện sai khác ở cấp điểm ảnh hoặc vùng ảnh, tiêu biểu là Pixelmatch và ReBDiff. Hướng thứ hai kết hợp ảnh chụp với cấu trúc DOM để xác định các phần tử tương ứng giữa hai trạng thái giao diện, như trong WebDiff và nghiên cứu tiền nhiệm của Nguyễn Khánh Linh. Hướng thứ ba sử dụng mô hình học máy để phân tích giao diện từ ảnh chụp, từ việc nhận diện phần tử và suy ra cấu trúc trên một ảnh trong \textit{Screen Parsing} đến việc mô tả thay đổi giữa hai ảnh trong \textit{DiffSpot}. Trên cơ sở đó, chương này làm rõ vị trí của phương pháp đề xuất: suy ra cấu trúc phần tử trên từng ảnh, đối sánh các phần tử giữa hai trạng thái và trả về tọa độ vùng thay đổi từ hai ảnh chụp của cùng một trang Web.
+\section{Kiểm thử giao diện và phát hiện sai khác từ ảnh}
+Trong kiểm thử hồi quy trực quan, ảnh chụp giúp ghi lại những thay đổi mà cấu trúc trang chưa thể hiện trực tiếp. Sikuli sử dụng mẫu ảnh để tìm và thao tác với thành phần giao diện \cite{sikuli2009}. Playwright hỗ trợ so sánh ảnh chuẩn và ảnh kiểm thử bằng Pixelmatch. Các công cụ Applitools Eyes, Percy và BackstopJS hỗ trợ tổ chức kiểm thử ảnh theo trang hoặc kịch bản \cite{playwright,pixelmatch,applitools,percy,backstop}. Tài liệu công cụ mô tả các khả năng sử dụng. Các kết quả định lượng trong báo cáo này dựa trên phép chấm và dữ liệu được mô tả ở Chương~5.
 
-\section{Phát hiện sai khác từ ảnh chụp}
-
-Một cách tiếp cận trong kiểm thử hồi quy trực quan là so sánh trực tiếp ảnh chuẩn với ảnh kiểm thử. Chẳng hạn, Playwright sử dụng thư viện Pixelmatch để xác định các điểm ảnh có sai khác vượt ngưỡng cho phép. Bản đồ sai khác giúp người kiểm thử biết vị trí nào trên giao diện cần xem xét. Khi một phần tử dịch chuyển, bản đồ có thể đánh dấu cả vị trí cũ và vị trí mới. Để diễn giải hai vùng đó là kết quả của cùng một lần dịch chuyển, cần thiết lập quan hệ giữa chúng. \href{https://playwright.dev/docs/test-snapshots?utm_source=chatgpt.com}{playwright.dev}
-
-Tanno và cộng sự (2020) đưa bước phân tích lên cấp vùng với \textbf{ReBDiff}. Từ hai ảnh chụp, phương pháp xác định các cặp vùng tương ứng và phân loại sai khác, chẳng hạn như dịch chuyển, thay đổi tỷ lệ, thêm hoặc xóa vùng. Kết quả được trình bày qua các chế độ xem tương ứng với từng loại sai khác, giúp người kiểm thử tập trung vào vùng cần xem xét. Công trình này cho thấy việc xác lập quan hệ giữa các vùng giúp mô tả thay đổi cụ thể hơn so với việc chỉ đánh dấu các điểm ảnh sai khác. \href{https://www.jstage.jst.go.jp/article/ipsjjip/28/0/28_268/_article?utm_source=chatgpt.com}{www.jstage.jst.go.jp}
-
-Nghiên cứu này tiếp tục hướng đối chiếu từ hai ảnh chụp với \textbf{phần tử giao diện} làm đơn vị đối sánh. Mỗi ảnh được biểu diễn bằng các hộp phần tử, nội dung văn bản nếu có và quan hệ chứa giữa các hộp. Nhờ đó, thông tin của phần tử con có thể hỗ trợ đối sánh phần tử chứa. Chẳng hạn, nhãn bên trong một nút có thể bổ sung bằng chứng để nhận ra cùng một nút sau khi nó dịch chuyển. Các cặp phần tử tương ứng sau đó được dùng để định vị vùng thay đổi trên giao diện.
+Để diễn giải sai khác ở cấp vùng, ReBDiff chia ảnh thành các vùng, tìm vùng tương ứng và phân loại các thay đổi như dịch chuyển, đổi tỷ lệ, thêm hoặc xóa vùng \cite{rebdiff2020}. Browserbite dùng các đặc trưng ảnh để nhận dạng khác biệt khi hiển thị trang trên nhiều trình duyệt \cite{browserbite2013}. Owl Eyes phát hiện và khoanh vùng vấn đề hiển thị trong ảnh ứng dụng di động \cite{owleyes2020}. Bài toán đó dùng bằng chứng từ một ảnh, còn nghiên cứu này cần xác định thay đổi giữa hai trạng thái. Trong thị giác máy tính, phương pháp của Sakurada và Okatani dùng đặc trưng CNN và phân đoạn superpixel để phân tích thay đổi giữa hai ảnh đường phố \cite{scenechange2015}. Ở giao diện Web, một vùng sai khác còn cần được diễn giải theo phần tử và loại thay đổi.
 
 \section{Phát hiện sai khác dựa trên cấu trúc DOM}
+WebDiff đối sánh ảnh với cấu trúc DOM để phát hiện sai khác giữa các trình duyệt \cite{webdiff2010}. X-PERT kết hợp thông tin nội dung, bố cục và hành vi để kiểm tra các nhóm sai khác trình duyệt \cite{xpert2013}. Những hướng này khai thác thông tin phần tử từ môi trường chạy trang, một nguồn bằng chứng hữu ích khi có thể thu thập DOM ở cả hai trạng thái.
 
-Cấu trúc DOM cung cấp thông tin về thuộc tính và quan hệ giữa các phần tử của trang Web. Khi kết hợp với ảnh chụp, thông tin này giúp liên hệ một vùng hiển thị với phần tử tương ứng trên trang. Choudhary và cộng sự (2010) khai thác cả hai nguồn trong \textbf{WebDiff} để phát hiện sai khác giữa các trình duyệt. Phương pháp thu thập DOM và ảnh chụp trên từng trình duyệt, đối sánh các phần tử, rồi kiểm tra sai khác về vị trí, kích thước, trạng thái hiển thị và hình thức của các cặp tương ứng. \href{https://citeseerx.ist.psu.edu/document?doi=356ff5ce5029b9d55816af9c17b8e72e225dc22d&repid=rep1&type=pdf&utm_source=chatgpt.com\#page=1}{citeseerx.ist.psu.edu}
+Khóa luận của Nguyễn Khánh Linh \cite{linh2026} kết hợp ảnh trước–sau, danh sách phần tử DOM và đặc trưng thị giác để định vị vùng thay đổi. Mục 3.2.5 và Bảng 3.5 của khóa luận dùng ngưỡng IoU 0,50, chấm độc lập từng phía ảnh rồi cộng dồn trên 1.006 cặp. Nghiên cứu hiện tại dùng các tập con theo loại thay đổi và điều kiện IoU hoặc CCR, nên hai kết quả được diễn giải theo từng giao thức. Phương pháp DOM được dùng làm tham chiếu định tính.
 
-Trong bài toán kiểm thử hồi quy giữa hai phiên bản của cùng một trang Web, Nguyễn Khánh Linh (2026) sử dụng ảnh chuẩn, ảnh kiểm thử và danh sách phần tử DOM tương ứng để định vị vùng thay đổi. Phương pháp kết hợp thông tin DOM, xử lý ảnh và đặc trưng thị giác để lọc các phần tử có ý nghĩa thị giác, đối sánh chúng giữa hai trạng thái và xác định các hộp giới hạn của vùng thay đổi. Ví dụ Britannica ở Chương 2 minh họa vai trò của DOM: bản ghi của nút “Subscribe Now!” trước và sau thay đổi giữ nguyên thẻ HTML, danh sách lớp CSS và nội dung văn bản, trong khi tọa độ ngang thay đổi. Các thuộc tính ổn định cung cấp căn cứ để liên hệ hai vị trí với cùng một phần tử.
+\section{Ghép đặc trưng cục bộ giữa hai ảnh}
+SIFT và ORB tạo đặc trưng cho các điểm ảnh cục bộ \cite{sift2004,orb2011}. Từ các điểm đã ghép, RANSAC ước lượng phép biến đổi trong khi loại trừ các cặp điểm không phù hợp \cite{ransac1981}. SuperGlue dùng mạng học được để ghép tập điểm đặc trưng, còn LoFTR thiết lập liên hệ giữa các vị trí ảnh trước khi tinh chỉnh ở mức cục bộ \cite{superglue2020,loftr2021}. Việc dùng các liên hệ theo điểm ảnh để khoanh vùng thay đổi ở cấp phần tử cần thêm quy tắc ánh xạ điểm sang hộp. Các nút giống nhau có thể tạo nhiều cặp điểm cạnh tranh. Văn bản và quan hệ chứa cung cấp tín hiệu bổ sung trong tình huống đó.
 
-Nghiên cứu hiện tại kế thừa mục tiêu định vị thay đổi ở cấp độ phần tử trong điều kiện đầu vào chỉ gồm hai ảnh chụp. Với đầu vào này, hệ thống suy ra ranh giới, nội dung văn bản và quan hệ chứa từ từng ảnh. Các thông tin đó được kết hợp để xác lập cặp phần tử tương ứng và khoanh vùng thay đổi. Như vậy, hai cách tiếp cận cùng hướng đến đầu ra là vùng thay đổi trên giao diện, với nguồn thông tin để nhận diện và đối sánh phần tử khác nhau.
+Nghiên cứu dùng SIFT và RANSAC làm đối chứng ghép hộp vì phương pháp có thể chạy trên cùng tập hộp WBF mà không cần huấn luyện thêm. Kết quả trên phần Geometry có dự đoán theo cặp được báo ở Mục~\ref{sec:geometry-matching-test}. SuperGlue và LoFTR được xem xét như hướng ghép theo điểm ảnh học được. Chúng chưa được chạy trên tập đánh giá của báo cáo.
 
-\section{Phân tích giao diện từ ảnh bằng mô hình học máy}
+\section{Nhận diện và định vị phần tử giao diện từ ảnh}
+Rico và VINS cung cấp dữ liệu phục vụ nghiên cứu tìm kiếm và tổ chức giao diện di động \cite{rico2017,vins2021}. UIED kết hợp kỹ thuật phát hiện vùng với nhận diện văn bản để trích xuất phần tử \cite{uied2020}. Screen Parsing dự đoán các phần tử và quan hệ giữa chúng từ một ảnh chụp \cite{screenparsing2021}. PixelWeb cung cấp nhãn chi tiết cho ảnh giao diện Web và được dùng trong bước nhận diện của nghiên cứu hiện tại \cite{pixelweb2025}.
 
-Wu và cộng sự (2021) đề xuất \textit{Screen Parsing} để suy ra các phần tử giao diện và quan hệ giữa chúng từ một ảnh chụp. Cách tiếp cận này cho thấy việc phân tích giao diện có thể tiến từ định vị từng phần tử đến biểu diễn cách chúng được tổ chức. Đây là cơ sở liên quan đến bước nhận diện của nghiên cứu hiện tại, trong đó quan hệ chứa được dùng để liên kết nhãn văn bản với phần tử chứa nhãn. \href{https://www.cs.cmu.edu/~jbigham/pubs/pdfs/2021/screen-parsing.pdf?utm_source=chatgpt.com\#page=1}{www.cs.cmu.edu}
+Pix2Struct dùng bài toán phân tích ảnh chụp để tiền huấn luyện mô hình thị giác–ngôn ngữ \cite{pix2struct2023}. ScreenAI và Ferret-UI đưa thêm các nhiệm vụ định vị phần tử trên màn hình \cite{screenai2024,ferretui2024}. Các nhiệm vụ này làm rõ sự khác nhau giữa nhận ra ý nghĩa của một phần tử và xác định tọa độ của nó. Một mô hình có thể mô tả đúng rằng một nút đã đổi nhưng chỉ ra sai nút khi có nhiều thành phần lặp lại, hoặc bao một vùng lớn hơn nút cần kiểm tra. Khi ảnh toàn trang được thu nhỏ, những thay đổi nhỏ về vị trí hoặc chữ cũng có thể mất chi tiết. Đánh giá grounding cần kiểm tra tọa độ và độ chồng lấn với nhãn, ngoài độ đúng của mô tả.
 
-Các mô hình ngôn ngữ–thị giác đa dụng như \textbf{Gemini 4 Carbon} của Google và \textbf{GPT-6.2 Astra} của OpenAI hỗ trợ đầu vào hình ảnh, mở ra cách phân tích trực tiếp cặp ảnh giao diện. Một đánh giá gần với bài toán này là \textbf{DiffSpot}, trong đó mô hình nhận hai ảnh của cùng một giao diện Web và mô tả thay đổi do một thuộc tính CSS được chỉnh sửa. Trong bảng kết quả công bố của DiffSpot, \textbf{Gemini 3.1 Pro} đạt Recall \textbf{40,7\%} trên các cặp có thay đổi và \textbf{22,7\%} ở nhóm khó. Các tỷ lệ này đo khả năng nhận ra và mô tả đúng thay đổi theo tiêu chí của benchmark. \href{https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon?utm_source=chatgpt.com}{docs.cloud.google.com}
+DiffSpot đánh giá khả năng mô tả sai khác CSS từ hai ảnh Web và dùng tiêu chí dựa trên bản ghi thay đổi \cite{diffspot2026}. Thước đo mô tả của DiffSpot và thước đo định vị bằng hộp trong báo cáo này phản ánh hai đầu ra khác nhau. Một phép đối chứng định lượng với VLM cần thu tọa độ trên cùng cặp ảnh và chấm theo cùng giao thức.
 
-Với các mô hình GPT, một thử nghiệm kỹ thuật của Argos ghi nhận \textbf{GPT-6 Astra} phát hiện \textbf{97\%} số thay đổi thuộc nhóm khó khi quan sát ảnh chụp từng thành phần giao diện, và \textbf{55/64 trường hợp (86\%)} khi các thay đổi đó xuất hiện trong ảnh chụp toàn trang. Kết quả cho thấy khả năng phát hiện có thể thay đổi theo phạm vi ảnh đầu vào, ngay cả khi tập thay đổi được giữ cố định. Đầu ra của thử nghiệm gồm quyết định có thay đổi hay không, loại thay đổi, phần tử liên quan và mô tả ngắn. \href{https://argos-ci.com/blog/ai-models-spot-ui-changes?utm_source=chatgpt.com}{argos-ci.com}
+\section{Vị trí của phương pháp đề xuất}
 
-Các đánh giá trên làm rõ khả năng nhận biết và mô tả thay đổi từ hai ảnh của VLM. Nghiên cứu này tập trung vào một đầu ra cụ thể cho người kiểm thử: \textbf{hộp giới hạn của vùng thay đổi cùng thông tin đối sánh để truy vết về phần tử trên từng ảnh}. Vì vậy, hiệu quả được đánh giá bằng cách đối chiếu trực tiếp vùng dự đoán với vùng chú thích. Để so sánh định lượng với Gemini hoặc GPT trên nhiệm vụ này, cần đánh giá tọa độ do mô hình trả về trên cùng cặp ảnh và theo cùng quy tắc chấm.
-
-\section{Vị trí và điểm mới của phương pháp đề xuất}
-
-Bảng~\ref{tab:6-1} đối chiếu các công trình và cách tiếp cận theo đầu vào, đơn vị phân tích và đầu ra. Trong đó, \textbf{GPT và Gemini} đại diện cho hướng đưa trực tiếp hai ảnh chụp vào mô hình ngôn ngữ–thị giác để nhận diện và mô tả thay đổi giao diện.
+Bảng~\ref{tab:6-1} phân biệt đầu vào, đơn vị phân tích và đầu ra của các cách tiếp cận. Cột chi phí nêu thành phần cần vận hành để triển khai, vì các hệ thống chưa được đo thời gian và chi phí trên cùng phần cứng.
 
 \begin{table}[htbp]
   \centering
-  \caption{Đối chiếu phương pháp đề xuất với các hướng nghiên cứu liên quan.}
+  \caption{Đối chiếu đầu vào, đầu ra và yêu cầu triển khai.}
   \label{tab:6-1}
-  \small
-  \begin{tabularx}{\linewidth}{@{}>{\hsize=0.80\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.52\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{1.60cm}>{\raggedright\arraybackslash}p{1.54cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Công trình hoặc cách tiếp cận} & \textbf{Đầu vào} & \textbf{Đơn vị phân tích} & \textbf{Đầu ra trong thiết lập được khảo sát} \\
+    \textbf{Cách tiếp cận} & \textbf{Đầu vào} & \textbf{Đơn vị} & \textbf{DOM} & \textbf{Tọa độ} & \textbf{Huấn luyện} & \textbf{Chi phí triển khai} \\
     \midrule
-    \textbf{Pixelmatch} & Hai ảnh chụp & Điểm ảnh & Bản đồ sai khác. \href{https://github.com/mapbox/pixelmatch?utm_source=chatgpt.com}{github.com} \\
-    \textbf{ReBDiff} & Hai ảnh chụp & Cặp vùng ảnh & Các vùng tương ứng và loại sai khác. \href{https://www.jstage.jst.go.jp/article/ipsjjip/28/0/28_268/_article?utm_source=chatgpt.com}{www.jstage.jst.go.jp} \\
-    \textbf{Nguyễn Khánh Linh (2026)} & Hai ảnh chụp và danh sách phần tử DOM & Phần tử giao diện & Hộp giới hạn của vùng thay đổi. \\
-    \textbf{Screen Parsing} & Một ảnh chụp & Phần tử và quan hệ giữa chúng & Biểu diễn có cấu trúc của giao diện. \href{https://www.cs.cmu.edu/~jbigham/pubs/pdfs/2021/screen-parsing.pdf?utm_source=chatgpt.com\#page=1}{www.cs.cmu.edu} \\
-    \textbf{Gemini 3.1 Pro trong DiffSpot} & Hai ảnh chụp & Sai khác giữa hai trạng thái & Mô tả thay đổi bằng văn bản. \href{https://github.com/Tencent/DiffSpot?utm_source=chatgpt.com}{github.com} \\
-    \textbf{GPT-6 Astra trong thử nghiệm Argos} & Hai ảnh chụp, có thể kèm bản đồ sai khác & Thay đổi và phần tử liên quan & Kết luận có thay đổi hay không, loại thay đổi, phần tử liên quan và mô tả ngắn. \href{https://argos-ci.com/blog/ai-models-spot-ui-changes?utm_source=chatgpt.com}{argos-ci.com} \\
-    \textbf{Phương pháp đề xuất} & Hai ảnh chụp của cùng một trang Web & Cặp phần tử tương ứng và vùng ứng viên từ ảnh & Hộp giới hạn của vùng thay đổi và kết quả trung gian để truy vết. \\
+    Pixelmatch \cite{pixelmatch} & Hai ảnh & Điểm ảnh & Không & Mặt nạ & Không & So sánh màu, gom vùng khi cần hộp \\
+    ReBDiff \cite{rebdiff2020} & Hai ảnh & Cặp vùng & Không & Vùng ảnh & Không bổ sung & Phân vùng và ghép vùng \\
+    Khóa luận Linh \cite{linh2026} & Hai ảnh, DOM & Cặp phần tử & Có & Hộp thay đổi & Đặc trưng DINOv2 có sẵn & Thu DOM, trích xuất đặc trưng, đối sánh \\
+    SIFT và RANSAC & Hai ảnh, hộp & Điểm và hộp & Không & Hộp sau phép gán & Không & Trích xuất điểm và ước lượng biến đổi \\
+    Screen Parsing \cite{screenparsing2021} & Một ảnh & Đồ thị phần tử & Không & Hộp phần tử & Có & Suy luận nhận diện và quan hệ \\
+    Ferret-UI \cite{ferretui2024} & Ảnh, chỉ dẫn & Phần tử & Không & Vùng theo yêu cầu & Có & Suy luận mô hình đa phương thức \\
+    DiffSpot \cite{diffspot2026} & Hai ảnh & Thay đổi CSS & Không & Đầu ra mô tả & Dùng VLM có sẵn & Suy luận và chấm mô tả \\
+    Phương pháp đề xuất & Hai ảnh & Cặp phần tử và vùng & Không & Hộp thay đổi & Tinh chỉnh YOLO26m & Nhận diện, OCR, xử lý ảnh và ghép \\
     \bottomrule
   \end{tabularx}
 \end{table}

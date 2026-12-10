@@ -24,11 +24,11 @@ Thực nghiệm được tổ chức ở hai cấp độ. Ở cấp độ thứ 
 
 \subsection{Bộ dữ liệu}
 
-\textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do \href{https://arxiv.org/abs/2504.16419v2}{Yang và cộng sự (2025)} công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. Hình~\ref{fig:vi-du-pixelweb} minh họa cách chú thích hộp trên ba ảnh của bản phát hành công khai \textbf{PixelWeb-1K}.
+\textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do Yang và cộng sự \cite{pixelweb2025} công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. Hình~\ref{fig:vi-du-pixelweb} minh họa cách chú thích hộp trên ba ảnh của bản phát hành công khai \textbf{PixelWeb-1K} \cite{pixelwebdata}.
 
 Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương được chuyển sang biểu diễn tọa độ tâm và kích thước chuẩn hóa theo kích thước ảnh. Tất cả phần tử được quy về một lớp chung là ui\_element vì bộ phát hiện phục vụ định vị hộp. Văn bản, quan hệ chứa và tín hiệu ảnh được xét ở các bước xử lý tiếp theo. Sau tiền xử lý, dữ liệu gồm \textbf{9.997 ảnh hợp lệ}, được chia ngẫu nhiên theo ảnh với tỷ lệ mục tiêu 90\% huấn luyện và 10\% xác thực. Lượt chạy sử dụng \textbf{9.000 ảnh huấn luyện} và \textbf{997 ảnh xác thực}, trong đó tập xác thực có \textbf{22.032 hộp giới hạn được chú thích}.
 
-\textbf{Dữ liệu định vị vùng thay đổi.} Bộ dữ liệu kiểm thử hồi quy giao diện Web của Nguyễn Khánh Linh gồm các cặp ảnh trước và sau khi chèn thay đổi có chủ đích trên giao diện của các website có thật. Mỗi mẫu có ảnh chuẩn, ảnh kiểm thử, các vùng chú thích và metadata mô tả thay đổi được chèn. Bảng~\ref{tab:5-1} nêu phạm vi từng phép đánh giá và thống kê hai tập Geometry.
+\textbf{Dữ liệu định vị vùng thay đổi.} Bộ dữ liệu kiểm thử hồi quy giao diện Web của Nguyễn Khánh Linh \cite{linh2026} gồm các cặp ảnh trước và sau khi chèn thay đổi có chủ đích trên giao diện của các website có thật. Mỗi mẫu có ảnh chuẩn, ảnh kiểm thử, các vùng chú thích và metadata mô tả thay đổi được chèn. Bảng~\ref{tab:5-1} nêu phạm vi từng phép đánh giá và thống kê hai tập Geometry.
 
 \begin{table}[htbp]
   \centering
@@ -84,7 +84,7 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth,keepaspectratio]{figures/pixelweb-1k-examples.png}
-  \caption[Ba mẫu ảnh có chú thích hộp giới hạn từ PixelWeb-1K]{Ba mẫu 297, 512 và 991 từ \href{https://huggingface.co/datasets/cyberalchemist/PixelWeb/tree/0d7bdc600fa0ecdec1179c0221425bf01e228a2b/pixelweb_1k}{PixelWeb-1K} (Yang và cộng sự, 2025). Khung vàng và tên lớp thể hiện một số chú thích gốc của bộ dữ liệu.}
+  \caption[Ba mẫu ảnh có chú thích hộp giới hạn từ PixelWeb-1K]{Ba mẫu 297, 512 và 991 từ PixelWeb-1K \cite{pixelwebdata}. Khung vàng và tên lớp thể hiện một số chú thích gốc của bộ dữ liệu.}
   \label{fig:vi-du-pixelweb}
 \end{figure}
 
@@ -234,6 +234,32 @@ Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã
 \end{table}
 
 Pixelmatch có F1 cao hơn trên Geometry tập đầu. Khi phần tử dịch chuyển, bản đồ sai khác có thể tạo hai vùng tách rời, như hai vị trí của nút Britannica ở Hình~\ref{fig:britannica-pixelmatch}. Hai vùng có thể được chấm đúng độc lập ở cấp vùng, trong khi một hộp bao chung của phương pháp đối sánh chỉ được ghép với nhiều nhất một vùng nhãn. Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh, độc lập với YOLO, OCR và đối sánh. Regions có F1 20,51\% so với 10,85\% của Pixelmatch trên cùng 382 cặp.
+
+\subsubsection*{Đối chứng ghép hộp cho Geometry}
+\label{sec:geometry-matching-test}
+
+Phép đối chứng dùng cùng hộp sau WBF, cùng bước chọn hộp đại diện và cùng ngưỡng phát hiện thay đổi edges8. Tất cả cấu hình khoanh vùng và gom hộp theo cùng quy tắc trước khi chấm. Đối chứng B1 lần lượt chọn cặp có tâm gần nhau nhất trong các hộp chưa ghép. B2 dùng phép gán một--một với tổng chi phí khoảng cách tâm chuẩn hóa và \(1-\mathrm{IoU}\). B3 ghép đặc trưng SIFT hai chiều, dùng RANSAC để ước lượng biến đổi tương tự cục bộ và chiếu hộp chuẩn sang ảnh kiểm thử rồi áp dụng chi phí của B2. B3 chỉ ghép hộp khi ước lượng được biến đổi tại hộp đó.
+
+Giới hạn khoảng cách tâm theo đường chéo ảnh được chọn riêng trên dev trong tập \(\{0{,}04;0{,}08;0{,}15;0{,}25\}\), theo F1. Cấu hình cố định là 0,25 cho B1 và B2, 0,08 cho B3 khi đo trên vị trí đã chiếu. Phép đối chiếu hồi cứu gồm 97 cặp và 190 vùng nhãn của Geometry tập đầu. Dự đoán đối sánh đầy đủ lấy từ lượt kiểm tra theo cặp còn lưu. Các số này không dùng để thay thế kết quả lịch sử 533/691.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đối chứng ghép hộp trên 97 cặp test của Geometry tập đầu.}
+  \label{tab:geometry-matching-test}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+    \midrule
+    B1, tâm gần nhất & 53,68\% & 7,87\% & 47,89\% & 13,52\% \\
+    B2, Hungarian với IoU và khoảng cách & 60,53\% & 8,37\% & 54,74\% & 14,53\% \\
+    B3, SIFT và RANSAC & 51,05\% & 9,49\% & 43,68\% & 15,59\% \\
+    Đối sánh đầy đủ theo hồ sơ lưu & 56,32\% & 8,48\% & 50,00\% & 14,50\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Trong Bảng~\ref{tab:geometry-matching-test}, B3 đạt F1 cao nhất trong bốn cấu hình và có ít dự đoán hơn đối sánh đầy đủ (875 so với 1.120). B2 đạt độ phủ cao nhất. Trên 46 cặp có chuỗi OCR lặp trong cùng một ảnh sau bước chọn đại diện, B2 đạt F1 12,38\%, so với 11,33\% của B1, 10,96\% của B3 và 10,90\% của đối sánh đầy đủ. Trong 16 cặp test đo được độ dịch tâm từ DOM, chỉ mẫu 355 vượt 100 px. Mẫu này có tiêu đề dịch 160 px và hai vùng nhãn. B1 và B2 ghép được hai vùng, B3 ghép một vùng, còn kết quả đối sánh đầy đủ không ghép được vùng nào. Đây là minh họa của một ca đo được, chưa đủ để kết luận cho mọi trường hợp dịch chuyển lớn.
 
 \subsection{RQ2 — Khả năng nhận diện phần tử theo kích thước}
 

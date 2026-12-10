@@ -1,6 +1,6 @@
 \chapter{Đặt vấn đề}
 
-Kiểm thử hồi quy trực quan giúp phát hiện những thay đổi ngoài dự kiến sau khi cập nhật giao diện Web. Khi một nút bị lệch, một nhãn đổi nội dung hoặc một thông báo biến mất, người kiểm thử cần xác định phần tử bị ảnh hưởng và vùng cần rà soát. Các công cụ như Playwright có thể chỉ ra điểm ảnh sai khác, còn WebDiff dùng cả ảnh chụp và cấu trúc DOM để liên hệ sai khác với phần tử. Nghiên cứu này xét trường hợp chỉ có hai ảnh chụp của cùng một trang Web.
+Kiểm thử hồi quy trực quan giúp phát hiện những thay đổi ngoài dự kiến sau khi cập nhật giao diện Web. Khi một nút bị lệch, một nhãn đổi nội dung hoặc một thông báo biến mất, người kiểm thử cần xác định phần tử bị ảnh hưởng và vùng cần rà soát. Playwright có thể chỉ ra điểm ảnh sai khác \cite{playwright}. WebDiff dùng cả ảnh chụp và cấu trúc DOM để liên hệ sai khác với phần tử \cite{webdiff2010}. Nghiên cứu này xét trường hợp chỉ có hai ảnh chụp của cùng một trang Web.
 
 Vấn đề thứ nhất là xác định ranh giới và quan hệ chứa của các phần tử trên từng ảnh. Các nguồn phát hiện có thể trả về nhiều hộp ở cùng một khu vực. Hai hộp gần trùng quanh nhãn “Đăng nhập” có thể mô tả cùng một nhãn, còn hộp nhãn nằm trong hộp nút thể hiện hai phần tử có quan hệ chứa. Bước tổ chức phần tử cần hợp nhất trường hợp đầu và bảo toàn cấu trúc của trường hợp sau để văn bản có thể hỗ trợ đối sánh nút.
 

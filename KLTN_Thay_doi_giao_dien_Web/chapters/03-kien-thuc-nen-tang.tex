@@ -125,18 +125,18 @@ Mục~5.1.3 trình bày riêng quy tắc chấm cho từng loại thay đổi.
 
 \section{Các phương pháp đối chiếu}
 
-Nghiên cứu dùng \textbf{Pixelmatch} để minh họa bản đồ sai khác điểm ảnh trên mẫu Britannica và chuyển bản đồ này thành hộp để đánh giá định lượng ở Mục~\ref{sec:pixelmatch-test}. Phương pháp dựa trên DOM của Nguyễn Khánh Linh (2026) được tham chiếu để làm rõ vai trò của thông tin cấu trúc trang.
+Nghiên cứu dùng \textbf{Pixelmatch} \cite{pixelmatch} để minh họa bản đồ sai khác điểm ảnh trên mẫu Britannica và chuyển bản đồ này thành hộp để đánh giá định lượng ở Mục~\ref{sec:pixelmatch-test}. Phương pháp dựa trên DOM của Nguyễn Khánh Linh \cite{linh2026} được tham chiếu để làm rõ vai trò của thông tin cấu trúc trang.
 
 \subsection{So sánh điểm ảnh bằng Pixelmatch}
 
-Pixelmatch là thư viện so sánh ảnh được Playwright sử dụng trong kiểm thử giao diện bằng ảnh chụp. Với hai ảnh cùng kích thước, thư viện so sánh màu của các điểm ảnh tại cùng tọa độ, áp dụng ngưỡng sai khác và có thể loại trừ các điểm ảnh được nhận diện là khử răng cưa. Đầu ra là bản đồ đánh dấu các vị trí sai khác cùng số điểm ảnh được đánh dấu. \href{https://playwright.dev/docs/test-snapshots?utm_source=chatgpt.com}{playwright.dev}
+Pixelmatch là thư viện so sánh ảnh được Playwright sử dụng trong kiểm thử giao diện bằng ảnh chụp \cite{pixelmatch,playwright}. Với hai ảnh cùng kích thước, thư viện so sánh màu của các điểm ảnh tại cùng tọa độ, áp dụng ngưỡng sai khác và có thể loại trừ các điểm ảnh được nhận diện là khử răng cưa. Đầu ra là bản đồ đánh dấu các vị trí sai khác cùng số điểm ảnh được đánh dấu.
 
 Trong ví dụ ở Chương 2, bản đồ sai khác đánh dấu cả vị trí trước và sau của nút “Subscribe Now!”. Phương pháp đề xuất bổ sung thông tin ở cấp phần tử bằng cách liên kết hai hộp nút thành một cặp tương ứng và tạo hộp bao cho cùng một lần dịch chuyển. Phép đối chiếu này được thực hiện trên mẫu Britannica để minh họa sự khác nhau giữa \textbf{đầu ra theo điểm ảnh} và \textbf{đầu ra theo phần tử}.
 
 \subsection{Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm}
 
-Phương pháp của Nguyễn Khánh Linh (2026) sử dụng ảnh chuẩn, ảnh kiểm thử và danh sách phần tử DOM tương ứng. Thông tin DOM giúp gắn vùng ảnh với phần tử của trang, cung cấp căn cứ để đối sánh phần tử giữa hai trạng thái. Phương pháp kết hợp thông tin này với xử lý ảnh và đặc trưng thị giác để trả về các hộp giới hạn của vùng thay đổi.
+Phương pháp của Nguyễn Khánh Linh \cite{linh2026} sử dụng ảnh chuẩn, ảnh kiểm thử và danh sách phần tử DOM tương ứng. Thông tin DOM giúp gắn vùng ảnh với phần tử của trang, cung cấp căn cứ để đối sánh phần tử giữa hai trạng thái. Phương pháp kết hợp thông tin này với xử lý ảnh và đặc trưng thị giác để trả về các hộp giới hạn của vùng thay đổi.
 
-Phương pháp đề xuất trong nghiên cứu này giữ mục tiêu định vị thay đổi ở cấp phần tử trong điều kiện đầu vào chỉ gồm hai ảnh chụp. Vì vậy, ranh giới phần tử, nội dung chữ và quan hệ chứa cần được suy ra từ ảnh trước khi đối sánh. Kết quả của nghiên cứu tiền nhiệm được dùng làm mốc tham chiếu. Do tập mẫu và quy tắc chấm khác nhau, hai kết quả được diễn giải theo giao thức đánh giá của từng nghiên cứu.
+Phương pháp đề xuất trong nghiên cứu này giữ mục tiêu định vị thay đổi ở cấp phần tử trong điều kiện đầu vào chỉ gồm hai ảnh chụp. Vì vậy, ranh giới phần tử, nội dung chữ và quan hệ chứa cần được suy ra từ ảnh trước khi đối sánh. Khóa luận tiền nhiệm chấm hộp ở từng phía ảnh với IoU từ 0,50, rồi cộng dồn trên 1.006 cặp \cite[tr.~33--34]{linh2026}. Báo cáo hiện tại chấm theo từng loại thay đổi và sử dụng điều kiện IoU hoặc CCR. Hai giao thức cho các số liệu có phạm vi khác nhau, nên khóa luận tiền nhiệm chỉ dùng để đối chiếu định tính.
 
-Các mô hình ngôn ngữ–thị giác được đề cập ở phần công trình liên quan. Chẳng hạn, DiffSpot đánh giá khả năng mô tả thay đổi giữa hai ảnh giao diện Web bằng văn bản. Trong báo cáo này, phần đối chiếu tập trung vào bản đồ sai khác của Pixelmatch và phương pháp định vị dựa trên DOM.
+Các mô hình ngôn ngữ–thị giác được đề cập ở phần công trình liên quan. Chẳng hạn, DiffSpot đánh giá khả năng mô tả thay đổi giữa hai ảnh giao diện Web bằng văn bản \cite{diffspot2026}.

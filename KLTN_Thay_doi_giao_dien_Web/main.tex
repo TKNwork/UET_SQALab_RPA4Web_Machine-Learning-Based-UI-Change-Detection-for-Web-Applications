@@ -15,6 +15,11 @@
 \usepackage{tabularx}
 \usepackage{titlesec}
 \usepackage{indentfirst}
+\usepackage[style=american]{csquotes}
+\usepackage[backend=biber,style=ieee,sorting=none,defernumbers=true]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\DeclareFieldFormat[article]{eid}{Art\adddotspace no\adddot\addnbspace#1}
+\addbibresource{references.bib}
 \usepackage[unicode,hidelinks]{hyperref}
 
 \setlength{\parindent}{10mm}
@@ -61,4 +66,6 @@
 \input{chapters/06-phan-tich-loi}
 \input{chapters/06-nghien-cuu-lien-quan}
 \input{chapters/07-ket-luan}
+\printbibliography[nottype=online,heading=bibintoc,title={Tài liệu tham khảo}]
+\printbibliography[type=online,heading=bibintoc,title={Tài nguyên trực tuyến}]
 \end{document}
