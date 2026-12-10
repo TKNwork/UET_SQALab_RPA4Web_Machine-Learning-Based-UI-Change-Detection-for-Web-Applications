@@ -1,0 +1,81 @@
+\chapter{Phương pháp đề xuất}
+
+\section{Tổng quan phương pháp đề xuất}
+
+Để định vị thay đổi giao diện Web ở cấp độ phần tử từ hai ảnh chụp, phương pháp trước hết xây dựng biểu diễn phần tử trên từng ảnh, sau đó xác lập các cặp tương ứng phục vụ phát hiện thay đổi. Đầu vào gồm ảnh chuẩn và ảnh kiểm thử của cùng một trang Web. Đầu ra là danh sách các hộp giới hạn đánh dấu vùng thay đổi trên giao diện.
+
+Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý từng ảnh độc lập để tạo tập hộp phần tử. Bước tiếp theo dùng các tập hộp để đối sánh phần tử cho Geometry và Content. Bước cuối sử dụng kết quả đối sánh hoặc bằng chứng trực tiếp từ ảnh, tùy loại thay đổi và cấu hình, để xác định các vùng cần rà soát.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figures/quy-trinh.png}
+  \caption{Tổng quan phương pháp phát hiện và định vị thay đổi giao diện Web từ hai ảnh chụp.}
+  \label{fig:quy-trinh}
+\end{figure}
+
+\section{Nhận diện và tổ chức phần tử trên từng ảnh}
+
+\subsection{Tạo các hộp ứng viên}
+
+Ảnh chuẩn và ảnh kiểm thử được xử lý độc lập bằng cùng một quy trình. Trên mỗi ảnh, \textbf{YOLO26} cung cấp hộp giới hạn, nhãn và điểm tin cậy của các vùng được phát hiện. \textbf{OCR} cung cấp hộp giới hạn của từng đoạn văn bản cùng nội dung nhận dạng. \textbf{OpenCV} bổ sung các hộp hình học suy ra từ đường viền, chủ yếu là khung chữ nhật và đường phân cách. Các hộp từ ba nguồn đều được biểu diễn theo tọa độ pixel trên ảnh chụp để có thể đối chiếu trực tiếp.
+
+Trong cấu hình xử lý theo lô đã kiểm chứng, các phát hiện của YOLO26 được chia theo diện tích hộp. Hộp có diện tích dưới \(1.024\,\mathrm{px}^{2}\) thuộc nhóm nhỏ, hộp từ \(1.024\) đến dưới \(9.216\,\mathrm{px}^{2}\) thuộc nhóm vừa, và các hộp còn lại thuộc nhóm lớn. Ngưỡng điểm tin cậy tương ứng là 0,10, 0,50 và 0,85. Kết quả OCR được lọc ở ngưỡng 0,80. Sau bước này, cùng một khu vực giao diện có thể chứa nhiều phát hiện từ các nguồn khác nhau.
+
+\subsection{Xác định quan hệ hình học và hợp nhất hộp gần trùng}
+
+Trong luồng xử lý theo lô, hệ thống trước hết xét quan hệ hình học giữa các hộp ban đầu. Khi một hộp có nhiều ứng viên cha hợp lệ, vùng chứa có diện tích nhỏ nhất được chọn làm cha trực tiếp. Quy tắc này cho phép phân biệt các cấp bố cục. Chẳng hạn, một nhãn có thể nằm trong cả nút và khung quảng bá, nhưng nút là vùng chứa trực tiếp của nhãn.
+
+Tiếp theo, \textbf{Weighted Boxes Fusion (WBF)} hợp nhất các hộp gần trùng đủ điều kiện. Hệ thống sắp các hộp theo điểm tin cậy giảm dần và lập nhóm quanh từng hộp hạt giống. Trong cấu hình đã kiểm chứng, hai hộp chỉ được xét gom theo WBF khi có IoU từ 0,85 trở lên và thuộc một trong các cặp nguồn được hỗ trợ: YOLO–YOLO, YOLO–OCR hoặc YOLO–OpenCV với phát hiện OpenCV là hộp chữ nhật. Với nhóm \(S\), tọa độ của hộp hợp nhất được tính theo từng thành phần:
+
+\[
+b_{\mathrm{fused}} = \frac{\sum_{i\in S} w_i b_i}{\sum_{i\in S} w_i},
+\qquad w_i = s_i\alpha_i,
+\]
+
+trong đó \(s_{i}\) là điểm tin cậy của phát hiện và \(\alpha_{i}\) là hệ số nguồn. Cấu hình đã kiểm chứng dùng \(\alpha_{i}=1,2\) cho YOLO và \(1,0\) cho OCR hoặc OpenCV. Phép hợp nhất tạo một hộp mới từ các tọa độ thành viên và lưu thông tin về nguồn đóng góp.
+
+\subsection{Xuất biểu diễn phần tử}
+
+Tệp JSON của luồng theo lô lưu danh sách hộp sau WBF, văn bản nếu có, thông tin nguồn và số liệu tổng hợp về các quan hệ đã xác định. Khi chuyển sang đối sánh, hệ thống sử dụng các hộp này để tính lại những quan hệ chứa cần thiết. Với mẫu Britannica, JSON có 49 hộp ở mỗi ảnh sau WBF. Việc giảm từ 49 xuống 48 hộp đại diện xảy ra ở bước chuẩn bị đối sánh trình bày trong Mục 4.3.
+
+\section{Đối sánh phần tử giữa hai ảnh}
+
+\subsection{Chuẩn hóa và chọn hộp đại diện}
+
+Geometry và Content chuẩn hóa tọa độ, kích thước, tâm hộp và thông tin OCR trên tập ứng viên của từng nhánh. Sau đó, hệ thống xét lại các hộp chồng lấn để chọn phần tử đại diện cho phép ghép. Trong lượt kiểm chứng Geometry, các hộp có IoU từ 0,70 trở lên có thể được gom nếu cùng trạng thái có hoặc không có văn bản OCR. Khi cả hai có chữ, độ tương đồng văn bản phải đạt ít nhất 0,92. Mỗi nhóm giữ \textbf{hộp thành viên có diện tích lớn nhất} làm đại diện và lưu lại các hộp gốc. Đây là thao tác chọn một hộp hiện có sau WBF.
+
+Quan hệ chứa được xét riêng khi một hộp có ít nhất 85\% diện tích nằm trong hộp còn lại và IoU giữa chúng dưới 0,70. Trong mẫu Britannica, phép kiểm tra hình học ghi nhận chuỗi \textbf{khung quảng bá} \(C\) \textbf{\(\to\) nút} \(B\) \textbf{\(\to\) nhãn} \(T\) ở cả hai ảnh. Một nhóm trùng khác trên cùng mẫu gồm hộp OpenCV và hộp YOLO có IoU xấp xỉ 0,833. Bước chuẩn bị đối sánh giữ hộp OpenCV có diện tích lớn hơn, làm số đại diện giảm còn 48 trên mỗi ảnh.
+
+\subsection{Đối sánh cho thay đổi hình học}
+
+Geometry trước hết xác lập các \textbf{mốc OCR}. Một cặp nhãn có thể được cố định làm mốc khi văn bản sau chuẩn hóa trùng khớp, xuất hiện duy nhất ở mỗi ảnh và thỏa các điều kiện về độ tin cậy và kích thước. Với các hộp chứa ứng viên, hệ thống xét những mốc OCR chung và kiểm tra vị trí của nhãn so với biên của từng hộp. Nhờ đó, thông tin từ phần tử con có thể hỗ trợ ghép phần tử chứa khi vị trí tuyệt đối thay đổi.
+
+Trong ví dụ Britannica, hai hộp nút cách nhau 400 px và có IoU bằng 0. Cả hai đều chứa nhãn “Subscribe Now!” ở gần như cùng một vị trí tương đối. Bản ghi đối sánh cho thấy bằng chứng từ nhãn con làm giảm chi phí ghép cặp nút. Với các ứng viên còn lại, hệ thống kết hợp vị trí, độ chồng lấn, kích thước, đặc trưng vùng ảnh cắt, văn bản và mốc dịch chuyển trong hàm chi phí. Phép gán chọn các cặp theo ràng buộc một–một.
+
+Đối với các cặp được kiểm tra độ ổn định, hệ thống tính lại phương án gán sau khi cấm cặp đã chọn. Chênh lệch chi phí nhỏ cho thấy vẫn có phương án gần tương đương và là căn cứ để đánh dấu cặp thiếu chắc chắn. Đầu ra ghi các cặp đã ghép, các cặp thiếu chắc chắn và các phần tử chưa có đối ứng ở hai phía.
+
+\subsection{Đối sánh cho thay đổi nội dung văn bản}
+
+Content sử dụng cùng hàm giải bài toán gán với Geometry, nhưng xây dựng tập ứng viên từ các hộp có thông tin OCR và sử dụng hàm chi phí riêng. Văn bản trùng nhau được tính như một tín hiệu hỗ trợ trong chi phí ghép. Cách sử dụng này cho phép xét cả những cặp có nội dung đã đổi giữa hai ảnh.
+
+Ở chế độ tái sử dụng kết quả Geometry, Content tiếp nhận các cặp đáp ứng điều kiện lọc về đại diện OCR, mức chồng lấn và chất lượng ghép, rồi thực hiện phép gán cho những phần tử còn lại. Báo cáo thực nghiệm cần ghi rõ kết quả nào đến từ chế độ gán riêng và kết quả nào đến từ chế độ tái sử dụng.
+
+\section{Phát hiện và định vị vùng thay đổi}
+
+\subsection{Định vị thay đổi hình học}
+
+Trong cấu hình edges8, một cặp phần tử được đánh dấu có thay đổi hình học khi \textbf{tâm hộp dịch quá 8 px}, \textbf{ít nhất một cạnh dịch quá 8 px}, hoặc \textbf{chiều rộng hay chiều cao thay đổi tương đối quá 15\%}. Hệ thống giữ cả hộp trước và hộp sau. Khi biểu diễn hai vị trí bằng một vùng, hệ thống lấy tọa độ nhỏ nhất ở góc trên trái và lớn nhất ở góc dưới phải để tạo hộp bao. Hộp \(P\) trong ví dụ Britannica minh họa cách biểu diễn một nút đã dịch chuyển qua hai vị trí.
+
+Phương pháp còn tạo nhóm vùng thay đổi theo hai cơ chế. Với \textbf{cha chung}, các cặp phần tử được nhóm dựa trên phần tử cha đã ghép và quan hệ chứa ở cả hai ảnh. Với \textbf{chuyển động cục bộ}, hệ thống xét mức tương thích giữa các vectơ dịch chuyển và khoảng cách giữa những phần tử lân cận. Sau khi loại các cặp dư trong nhóm, hệ thống giữ các hộp trước–sau, hộp bao của từng thành viên và hộp bao tổng thể. Khi chấm theo giao thức union\_support, vùng đối chiếu với nhãn chuẩn là \textbf{hợp hình học của các hộp bao thành viên}. Hộp bao tổng thể và hợp hình học là hai biểu diễn cần gọi đúng tên khi trình bày kết quả.
+
+\subsection{Định vị thay đổi nội dung văn bản}
+
+Trong luồng tích hợp đã kiểm chứng, hệ thống xét các cặp Content đã ghép có văn bản OCR khác nhau. Sau đó, phương pháp kiểm tra thêm sai khác ở vùng ảnh tương ứng. Cấu hình hiện hành giữ cặp khi tỷ lệ điểm ảnh thay đổi đạt ít nhất 0,025. Điều kiện này bổ sung bằng chứng trực quan cho sai khác ghi nhận từ OCR. Đầu ra lưu hộp văn bản ở từng ảnh và hộp bao tương ứng. Khi nhiều vùng văn bản ở gần nhau và có chuyển động tương thích, hệ thống có thể gom chúng thành một nhóm cục bộ.
+
+\subsection{Định vị thay đổi trạng thái hiển thị}
+
+Nhánh Visibility có ba cấu hình. Với \textbf{Baseline}, hệ thống lấy các phần tử Geometry chưa có đối ứng và loại những ứng viên đã được ghép ở Content. Hộp đầu ra lấy từ ảnh quan sát được phần tử. Với \textbf{Image}, hệ thống kiểm tra thêm vùng ảnh cắt trong một cửa sổ tìm kiếm quanh vị trí ứng viên. Nếu tìm thấy vùng đủ tương đồng ở ảnh còn lại, ứng viên có thể bị loại. Cấu hình này cũng có thể bổ sung ứng viên từ các vùng sai khác trên ảnh.
+
+Với \textbf{Regions}, hệ thống tạo ứng viên trực tiếp từ chênh lệch giữa hai ảnh. Trong cấu hình difference\_9x5 đã kiểm chứng, hệ thống tính sai khác RGB với ngưỡng 20, dùng phép đóng hình thái với phần tử cấu trúc \(9\times 5\) để kết nối các cụm điểm ảnh, rồi lấy hộp giới hạn của từng vùng còn lại sau lọc. Các vùng ảnh cắt được kiểm tra độ tương đồng trong một cửa sổ tìm kiếm để loại ứng viên có vùng tương ứng đủ giống ở ảnh còn lại. Đầu ra là hộp giới hạn và phía ảnh quan sát được vùng. Đây là đường xử lý trực tiếp từ cặp ảnh đến Mục 4.4 trong Hình~\ref{fig:quy-trinh}.
+
+\textbf{Khi ghép bản này với Chương 5}, dùng đúng tên cấu hình đi kèm mỗi kết quả. Mốc \textbf{72,97\% recall của Visibility} thuộc \textbf{Regions}. Các ngưỡng và chi tiết của Geometry ở trên mô tả cấu hình đã kiểm chứng trên mẫu Britannica. Việc xác nhận cấu hình đầy đủ của lượt đánh giá lịch sử \textbf{533/691} vẫn cần các tệp kết quả và cấu hình gốc của lượt đó.

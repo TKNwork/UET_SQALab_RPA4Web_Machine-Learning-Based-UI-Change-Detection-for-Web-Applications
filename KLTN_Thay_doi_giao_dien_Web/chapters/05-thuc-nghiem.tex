@@ -1,0 +1,241 @@
+\chapter{Thực nghiệm}
+
+Thực nghiệm được tổ chức ở hai cấp độ. Trước hết, bộ phát hiện được đánh giá độc lập trên từng ảnh chụp để xác định khả năng nhận diện phần tử ở các nhóm kích thước khác nhau. Sau đó, kết quả nhận diện được đưa vào quy trình đối sánh và khoanh vùng để đánh giá khả năng định vị thay đổi giữa hai ảnh. Trong chương này, kết quả định vị được trình bày trước vì đây là mục tiêu chính của nghiên cứu. Các kết quả về nhận diện phần tử, ảnh hưởng của từng thành phần và thời gian xử lý được trình bày ở những mục tiếp theo.
+
+Thực nghiệm tập trung trả lời bốn câu hỏi sau:
+
+\begin{itemize}
+
+\item \textbf{RQ1 — Khả năng định vị vùng thay đổi.} Phương pháp đầy đủ định vị được bao nhiêu vùng thay đổi về hình học, nội dung văn bản và trạng thái hiển thị? Với thay đổi hình học, kết quả của phương pháp so với baseline như thế nào khi sử dụng cùng tập ảnh, vùng chú thích và quy tắc chấm?
+
+\item \textbf{RQ2 — Khả năng nhận diện phần tử theo kích thước.} Bộ phát hiện YOLO26 đạt kết quả như thế nào trên ảnh chụp giao diện Web, và kết quả khác nhau ra sao giữa các nhóm phần tử nhỏ, vừa và lớn?
+
+\item \textbf{RQ3 — Ảnh hưởng của các thành phần.} Khi lần lượt vô hiệu hóa mốc OCR, bước gom trùng trước đối sánh hoặc bước gom nhóm vùng dự đoán, kết quả định vị thay đổi hình học biến đổi như thế nào so với cấu hình đầy đủ?
+
+\item \textbf{RQ4 — Thời gian xử lý.} Quy trình cần bao nhiêu thời gian để xử lý một cặp ảnh? Trong phần xử lý từ các hộp phát hiện đã lưu, việc tái sử dụng các cặp Geometry ảnh hưởng thế nào đến thời gian xử lý Content?
+
+\end{itemize}
+
+Mục 5.1 trình bày bộ dữ liệu, cấu hình chạy, phương pháp đối chứng và giao thức đánh giá. Mục 5.2 lần lượt trình bày kết quả theo thứ tự RQ1 đến RQ4.
+
+\section{Thiết lập thực nghiệm}
+
+Thực nghiệm được tổ chức ở hai cấp độ. Ở cấp độ thứ nhất, bộ phát hiện YOLO26m được tinh chỉnh và đánh giá độc lập trên ảnh chụp giao diện Web. Ở cấp độ thứ hai, các hộp phát hiện được sử dụng trong quy trình đối sánh và khoanh vùng để đánh giá khả năng định vị thay đổi giữa ảnh chuẩn và ảnh kiểm thử. Đơn vị đánh giá tương ứng là \textbf{hộp giới hạn của phần tử giao diện} và \textbf{vùng thay đổi được chú thích}.
+
+\subsection{Bộ dữ liệu}
+
+\textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do Yang và cộng sự (2025) công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. \href{https://arxiv.org/html/2504.16419v2?utm_source=chatgpt.com}{arxiv.org}
+
+Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương được chuyển sang biểu diễn tọa độ tâm và kích thước chuẩn hóa theo kích thước ảnh. Tất cả phần tử được quy về một lớp chung là ui\_element. Sau tiền xử lý, dữ liệu gồm \textbf{9.997 ảnh hợp lệ}, được chia ngẫu nhiên theo ảnh với tỷ lệ mục tiêu 90\% huấn luyện và 10\% xác thực. Lượt chạy sử dụng \textbf{9.000 ảnh huấn luyện} và \textbf{997 ảnh xác thực}, trong đó tập xác thực có \textbf{22.032 hộp giới hạn được chú thích}.
+
+\textbf{Dữ liệu định vị vùng thay đổi.} Nghiên cứu sử dụng bộ dữ liệu kiểm thử hồi quy giao diện Web của Nguyễn Khánh Linh. Mỗi mẫu gồm ảnh chuẩn, ảnh kiểm thử của cùng một trang Web và các vùng thay đổi được chú thích. Một cặp ảnh có thể có nhiều vùng chú thích. Chẳng hạn, trong mẫu Britannica ở Chương 2, một lần dịch chuyển nút được chú thích bằng hai vùng tại vị trí trước và sau thay đổi.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Phạm vi đánh giá định vị vùng thay đổi.}
+  \label{tab:5-1}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=0.76\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.68\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.72\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Loại thay đổi} & \textbf{Phạm vi đánh giá} & \textbf{Số cặp ảnh} & \textbf{Số vùng chú thích} \\
+    \midrule
+    Hình học & Các cặp có nhãn hình học ở tập thứ nhất & 131 & 270 \\
+    Hình học & Các cặp có nhãn hình học ở tập thứ hai & 165 & 421 \\
+    \textbf{Hình học} & \textbf{Tổng hợp hai tập} & \textbf{296} & \textbf{691} \\
+    Nội dung văn bản & Lượt đánh giá trên 500 cặp đầu tiên & 500 & 122 \\
+    Trạng thái hiển thị & Lượt đánh giá trên 500 cặp đầu tiên & 500 & 333 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Với thay đổi hình học, số cặp trong bảng chỉ tính những mẫu có nhãn hình học. Với nội dung văn bản và trạng thái hiển thị, 500 là số cặp được xử lý trong mỗi lượt đánh giá. Độ phủ của từng loại được tính trên tổng số \textbf{vùng chú thích} tương ứng.
+
+\subsection{Cấu hình thực nghiệm và phương pháp đối chiếu}
+
+\textbf{Tinh chỉnh bộ phát hiện.} YOLO26m được khởi tạo từ trọng số huấn luyện trước yolo26m.pt và tinh chỉnh trong \textbf{50 epoch} trên Kaggle với \textbf{hai GPU NVIDIA Tesla T4}. Cấu hình sử dụng kích thước đầu vào \textbf{640 px}, kích thước lô huấn luyện tổng \textbf{32 ảnh} và bộ tối ưu \textbf{AdamW} với tốc độ học ban đầu \textbf{0,002}. Checkpoint best.pt được đánh giá trên tập xác thực.
+
+\textbf{Cấu hình định vị thay đổi.} Đối với Geometry, cấu hình edges8 được dùng để xác định các cặp có thay đổi hình học, còn union\_support quy định cách chấm nhóm vùng dự đoán. Đối với Content, các lượt đánh giá sử dụng văn bản OCR lấy từ hộp hợp nhất hoặc trực tiếp từ đầu ra OCR. Đối với Visibility, ba cấu hình \textbf{Baseline}, \textbf{Image} và \textbf{Regions} được đánh giá theo các luồng xử lý đã trình bày ở Mục 4.4.
+
+\textbf{Phạm vi đối chiếu.} Pixelmatch được sử dụng trên mẫu Britannica ở Chương 2 để đối chiếu bản đồ sai khác theo điểm ảnh với kết quả định vị ở cấp phần tử. Phương pháp dựa trên DOM của Nguyễn Khánh Linh được dùng làm mốc tham chiếu theo giao thức của nghiên cứu tiền nhiệm. Khi so sánh định lượng hiệu quả định vị giữa các phương pháp, tập cặp ảnh, vùng chú thích và quy tắc chấm cần được giữ nhất quán.
+
+\subsection{Giao thức đánh giá}
+
+\textbf{Nhận diện phần tử.} Chất lượng nhận diện được đánh giá bằng Precision, Recall, \(\mathrm{mAP}_{50}\) và \(\mathrm{mAP}_{50:95}\). Phân tích theo kích thước chia phần tử thành ba nhóm dựa trên diện tích hộp giới hạn \(A=wh\): nhóm nhỏ có \(A<32^{2} px^{2}\), nhóm vừa có \(32^{2}\leq A<96^{2} px^{2}\), và nhóm lớn có \(A\geq 96^{2} px^{2}\).
+
+\textbf{Định vị thay đổi hình học.} Với dự đoán đơn, vùng đem chấm là hộp bao vị trí trước và sau của phần tử. Với dự đoán nhóm trong union\_support, vùng đem chấm là hợp hình học của các hộp bao thành viên. Một vùng chú thích được tính là đã định vị nếu có dự đoán thỏa \textbf{IoU \(\geq\) 0,30 hoặc CCR \(\geq\) 0,50}. Mỗi vùng chú thích được đếm tối đa một lần khi tính độ phủ. Một dự đoán có thể phủ nhiều vùng chú thích.
+
+\textbf{Định vị thay đổi nội dung và trạng thái hiển thị.} Đối với Content, độ phủ được tổng hợp theo quy tắc của từng lượt đánh giá, trong đó vùng dự đoán có thể được biểu diễn bằng hộp bao hoặc hợp các hộp thành viên. Kết quả của lượt chấm có điều kiện bao chứa bổ sung được báo theo đúng cấu hình tương ứng. Đối với Visibility, thực nghiệm báo cáo độ phủ và thực hiện phép ghép một–một giữa dự đoán và nhãn chuẩn để tính Precision, Recall và F1. Phép ghép ưu tiên số cặp hợp lệ, sau đó ưu tiên IoU.
+
+\section{Kết quả thực nghiệm}
+
+\subsection{RQ1 — Khả năng định vị vùng thay đổi}
+
+Nghiên cứu đánh giá khả năng định vị ba loại thay đổi giao diện gồm hình học, nội dung văn bản và trạng thái hiển thị. Độ phủ được tính bằng tỷ lệ vùng chú thích có ít nhất một dự đoán thỏa quy tắc chấm. Đối với thay đổi trạng thái hiển thị, nghiên cứu báo cáo thêm Precision, Recall và F1 sau khi ghép một–một các vùng dự đoán với vùng chú thích.
+
+\subsubsection*{Thay đổi hình học}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả định vị thay đổi hình học với cấu hình edges8 + union\_support.}
+  \label{tab:5-2}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.15\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.75\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Tập đánh giá} & \textbf{Số cặp có thay đổi hình học} & \textbf{Số vùng được định vị} & \textbf{Tổng số vùng chú thích} & \textbf{Độ phủ} \\
+    \midrule
+    Tập thứ nhất & 131 & 220 & 270 & 81,48\% \\
+    Tập thứ hai & 165 & 313 & 421 & 74,35\% \\
+    \textbf{Tổng hợp} & \textbf{296} & \textbf{533} & \textbf{691} & \textbf{77,13\%} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Phương pháp định vị được \textbf{533 trong số 691 vùng thay đổi hình học được chú thích}, đạt độ phủ \textbf{77,13\%} trên 296 cặp ảnh. Độ phủ trên tập thứ nhất cao hơn tập thứ hai \textbf{7,13 điểm phần trăm}. Kết quả tổng hợp được tính trực tiếp từ số vùng được định vị và tổng số vùng chú thích của cả hai tập.
+
+Phép đối chiếu với Pixelmatch ở Chương 2 minh họa trên mẫu Britannica cách đầu ra ở cấp phần tử liên kết hai vị trí với cùng một nút đã dịch chuyển. Kết quả Geometry trên toàn tập hiện cho biết độ phủ của phương pháp đề xuất. Phần so sánh định lượng với phương pháp đối chứng vẫn cần một lượt đánh giá trên cùng 296 cặp ảnh, cùng nhãn và cùng quy tắc chấm.
+
+\subsubsection*{Thay đổi nội dung văn bản}
+
+Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ các hộp sau hợp nhất định vị được \textbf{93 trong số 122 vùng chú thích (76,23\%)} khi chấm hộp bao theo điều kiện IoU hoặc CCR. Khi bổ sung điều kiện chấp nhận hộp dự đoán nằm hoàn toàn trong vùng chú thích, kết quả đạt \textbf{94/122 vùng (77,05\%)}. Vùng được tính thêm đến từ thay đổi trong quy tắc chấm trên cùng tập dự đoán. Kết quả chính được báo cáo theo điều kiện IoU hoặc CCR là \textbf{76,23\%}.
+
+\subsubsection*{Thay đổi trạng thái hiển thị}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả trên 500 cặp ảnh với 333 vùng chú thích thay đổi trạng thái hiển thị.}
+  \label{tab:5-3}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.78\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{Số dự đoán} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+    \midrule
+    Baseline & 1.540 & 100/333 (30,03\%) & 5,97\% & 27,63\% & 9,82\% \\
+    Image V2 & 1.084 & 119/333 (35,74\%) & 9,96\% & 32,43\% & 15,24\% \\
+    \textbf{Regions} & \textbf{2.027} & \textbf{255/333 (76,58\%)} & \textbf{11,99\%} & \textbf{72,97\%} & \textbf{20,59\%} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Regions đạt Recall và F1 cao nhất trong ba cấu hình. Sau phép ghép một–một, \textbf{243 trong số 333 vùng chú thích} được ghép với dự đoán. Trên nhóm kiểm tra được tách theo website, cấu hình này ghép được \textbf{196 trong số 273 vùng chú thích}, tương ứng Recall \textbf{71,79\%}. Precision trên toàn bộ 500 cặp đạt \textbf{11,99\%}, cho thấy số vùng dự đoán cần rà soát vẫn lớn so với số vùng được ghép đúng.
+
+\textbf{Ghi chú khi chốt nguồn số liệu:} Báo cáo kiểm chứng xác nhận lại \textbf{691 vùng chú thích trên 296 cặp} từ bộ nhãn hiện có. Tử số \textbf{533} được lấy từ hai kết quả lịch sử \textbf{220/270} và \textbf{313/421} ghi trong tài liệu dự án. Các tệp chấm gốc của hai lượt chưa được tìm thấy trong đợt kiểm chứng.
+
+\subsection{RQ2 — Khả năng nhận diện phần tử theo kích thước}
+
+Thực nghiệm đánh giá YOLO26m trên ảnh chụp giao diện độc lập. Bảng~\ref{tab:5-4} trình bày kết quả của checkpoint tốt nhất sau khi tinh chỉnh trên lô thứ nhất của PixelWeb-100K. Tập xác thực gồm \textbf{997 ảnh} với \textbf{22.032 hộp giới hạn được chú thích}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả nhận diện tổng thể của YOLO26m trên tập xác thực PixelWeb.}
+  \label{tab:5-4}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Precision} & \textbf{Recall} & \textbf{\(\mathrm{mAP}_{50}\)} & \textbf{\(\mathrm{mAP}_{50:95}\)} \\
+    \midrule
+    89,1\% & 74,8\% & 80,0\% & 72,9\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+YOLO26m đạt \textbf{80,0\% \(\mathrm{mAP}_{50}\)} và \textbf{72,9\% \(\mathrm{mAP}_{50:95}\)}. Chênh lệch giữa hai chỉ số cho thấy kết quả giảm khi phép đánh giá xét thêm các ngưỡng IoU cao hơn, tức yêu cầu hộp dự đoán khớp sát hơn với hộp chú thích.
+
+Để xem xét ảnh hưởng của kích thước, Bảng~\ref{tab:5-5} trình bày các chỉ số lưu trong checkpoint yl26best.pt. Checkpoint này khớp với trọng số được ghi trong cấu hình nhận diện trên 500 ảnh chuẩn và 500 ảnh kiểm thử của quy trình định vị thay đổi.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chỉ số mAP theo kích thước lưu trong checkpoint yl26best.pt.}
+  \label{tab:5-5}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.20\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.80\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Nhóm kích thước} & \textbf{mAP} \\
+    \midrule
+    Nhỏ & 36,13\% \\
+    Vừa & 56,83\% \\
+    Lớn & 68,54\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Trong kết quả lưu của checkpoint này, mAP tăng theo kích thước phần tử. Nhóm nhỏ có mAP \textbf{36,13\%}, thấp hơn nhóm lớn khoảng \textbf{32,41 điểm phần trăm}. Kết quả cho thấy phần tử nhỏ là nhóm khó định vị nhất trong lượt đánh giá tương ứng.
+
+\textbf{Lưu ý khi chốt bảng:} Bảng~\ref{tab:5-4} lấy từ notebook tinh chỉnh YOLO26m. Bảng~\ref{tab:5-5} lấy từ metadata của checkpoint dùng trong cấu hình nhận diện 500 cặp ảnh. Hồ sơ hiện có chưa xác nhận hai bảng dùng cùng checkpoint, cùng tập xác thực hoặc cùng bộ chấm. Vì vậy, \textbf{72,9\% là kết quả tổng thể trên 997 ảnh PixelWeb}, còn ba giá trị theo kích thước chỉ được diễn giải trong phạm vi checkpoint yl26best.pt.
+
+\subsection{RQ3 — Ảnh hưởng của các thành phần}
+
+Nghiên cứu xem xét ba thành phần của quy trình định vị thay đổi hình học: \textbf{mốc OCR và tín hiệu khung chứa}, \textbf{gom trùng trước đối sánh} và \textbf{gom nhóm vùng dự đoán}. Hai thành phần đầu được khảo sát trên mẫu Britannica để quan sát ảnh hưởng đến phép ghép. Thành phần thứ ba được đánh giá thêm trên 131 cặp ảnh có thay đổi hình học ở tập thứ nhất.
+
+\textbf{Ảnh hưởng của mốc OCR và bước gom trùng trước đối sánh.} Bảng~\ref{tab:5-6} đối chiếu cấu hình đầy đủ với hai cấu hình thay đổi lần lượt từng thành phần trên mẫu Britannica.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ảnh hưởng của các thành phần đối sánh trên mẫu Britannica.}
+  \label{tab:5-6}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.80\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.75\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.10\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.85\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{Số hộp đại diện mỗi ảnh} & \textbf{Số cặp được ghép} & \textbf{Chênh lệch chi phí khi loại cặp nút} \(\Delta_{ij}\) & \textbf{Số vùng chú thích được định vị} \\
+    \midrule
+    Đầy đủ & 48 & 48 & 2,6497 & 2/2 \\
+    Tắt mốc OCR và tín hiệu khung chứa & 48 & 48 & 0,7706 & 2/2 \\
+    Tắt gom trùng trước đối sánh & 49 & 49 & — & 2/2 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cả ba cấu hình đều ghép được nút “Subscribe Now!” giữa hai ảnh và định vị được \textbf{2/2 vùng chú thích}. Khi tắt mốc OCR và tín hiệu khung chứa, chênh lệch chi phí khi loại cặp nút giảm từ \textbf{2,6497 xuống 0,7706}. Theo hàm chi phí của từng cấu hình, phương án thay thế gần với phương án được chọn hơn khi thiếu hai tín hiệu này. Trên mẫu Britannica, ảnh hưởng quan sát được là \textbf{sự thay đổi về độ ổn định của cặp ghép}, còn độ phủ vẫn đạt 2/2.
+
+Khi tắt gom trùng trước đối sánh, mỗi ảnh có thêm một hộp đại diện và số cặp ghép tăng từ 48 lên 49. Cặp nút và độ phủ giữ nguyên. Kết quả cho thấy bước gom trùng \textbf{giảm một ứng viên dư trên mỗi ảnh} ở mẫu này. Phép thử sử dụng các hộp đầu vào đã qua WBF, nên ảnh hưởng được đo thuộc bước gom trùng ngay trước đối sánh.
+
+\textbf{Ảnh hưởng của gom nhóm vùng dự đoán.} Trên tập thứ nhất, cùng một tập dự đoán Geometry được đánh giá theo hai cách: dùng các hộp bao đơn, hoặc bổ sung vùng nhóm được biểu diễn bằng hợp các hộp bao thành viên. Cả hai cách sử dụng cùng nhãn chú thích và cùng ngưỡng IoU/CCR.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ảnh hưởng của gom nhóm vùng trên 131 cặp có thay đổi hình học.}
+  \label{tab:5-7}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.35\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.02\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.63\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Vùng đưa vào đánh giá} & \textbf{Số vùng chú thích được định vị} & \textbf{Độ phủ} \\
+    \midrule
+    Hộp bao đơn & 210/270 & 77,78\% \\
+    Hộp bao đơn và vùng nhóm & 220/270 & 81,48\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Việc bổ sung vùng nhóm giúp định vị thêm \textbf{10 vùng chú thích}, tương ứng mức tăng \textbf{3,70 điểm phần trăm} trên tập thứ nhất. Đây là so sánh ở cấp tập dữ liệu cho bước gom nhóm vùng. Ảnh hưởng của mốc OCR và bước gom trùng trước đối sánh hiện được xác định trong phạm vi mẫu Britannica.
+
+\textit{Ghi chú khi chốt nguồn số liệu.} So sánh \textbf{210/270 và 220/270} được ghi trong bảng tổng hợp của dự án. Các tệp chấm gốc theo từng mẫu của lượt này chưa được tìm thấy trong đợt kiểm chứng.
+
+\subsection{RQ4 — Thời gian xử lý}
+
+Thực nghiệm đo thời gian xử lý trên \textbf{500 cặp ảnh} để đánh giá ảnh hưởng của việc tái sử dụng kết quả đối sánh Geometry cho Content. Mỗi cặp được xử lý ở hai chế độ. Trong chế độ \textbf{gán riêng}, Content thực hiện phép gán trên tập ứng viên của mình. Trong chế độ \textbf{tái sử dụng}, Content tiếp nhận các cặp Geometry đủ điều kiện rồi thực hiện phép gán cho các phần tử còn lại. Hai chế độ dùng cùng ảnh chụp và cùng tệp JSON phát hiện. Thứ tự thực thi được đảo theo mã mẫu chẵn và lẻ để giảm ảnh hưởng của thứ tự chạy.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thời gian xử lý và số dự đoán Content trên 500 cặp ảnh.}
+  \label{tab:5-8}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.32\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Chế độ xử lý Content} & \textbf{Trung bình (giây/cặp)} & \textbf{Trung vị (giây/cặp)} & \textbf{Số dự đoán Content} \\
+    \midrule
+    Gán riêng & 3,807 & 2,711 & 624 \\
+    Tái sử dụng cặp Geometry & 2,411 & 1,831 & 623 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Khi tái sử dụng các cặp Geometry đủ điều kiện, thời gian trung bình giảm từ \textbf{3,807 xuống 2,411 giây mỗi cặp}, tương ứng \textbf{36,66\%}. Thời gian trung vị cũng giảm từ \textbf{2,711 xuống 1,831 giây mỗi cặp}. Kết quả Geometry trùng khớp giữa hai chế độ trên cả \textbf{500 cặp ảnh}. Ở nhánh Content, đầu ra khác nhau trên một mẫu: chế độ tái sử dụng tạo ít hơn một dự đoán tại mẫu 223\_alistapart\_com. Phép đo ghi nhận sự khác biệt về đầu ra. Để xác định dự đoán này có ảnh hưởng đến độ phủ Content hay không, cần đối chiếu nó với vùng chú thích.
+
+Thời gian trong Bảng~\ref{tab:5-8} bao gồm \textbf{đọc ảnh và JSON phát hiện, đối sánh phần tử và tạo đầu ra định vị}. Phạm vi đo bắt đầu sau khi đã có kết quả nhận diện từ YOLO26, OCR và OpenCV, nên mức giảm \textbf{36,66\%} áp dụng cho phần xử lý sau nhận diện.
+
+\textit{Ghi chú khi chốt bản thảo.} Hồ sơ benchmark ghi cấu hình \textbf{4 worker}. Thông tin CPU, RAM và GPU của lượt đo vẫn cần được xác minh riêng.
+
+\section{Tóm tắt kết quả thực nghiệm}
+
+Phương pháp đề xuất định vị được \textbf{533 trong số 691 vùng thay đổi hình học được chú thích (77,13\%)} trên 296 cặp ảnh và \textbf{93 trong số 122 vùng thay đổi nội dung văn bản (76,23\%)} trên 500 cặp ảnh đầu tiên. Đối với thay đổi trạng thái hiển thị, cấu hình Regions đạt \textbf{Recall 72,97\%} và \textbf{Precision 11,99\%} trên toàn bộ 500 cặp được đánh giá. Kết quả cho thấy cấu hình này tìm được phần lớn vùng chú thích, đồng thời tạo ra nhiều vùng dự đoán cần người kiểm thử rà soát. Đối chiếu với Pixelmatch được thực hiện trên mẫu Britannica, còn mức cải thiện về độ phủ hình học so với phương pháp đối chứng vẫn cần được kiểm tra trên cùng tập ảnh và cùng giao thức chấm.
+
+Ở cấp độ nhận diện phần tử, YOLO26m đạt \textbf{\(\mathrm{mAP}_{50:95}\) là 72,9\%} trên 997 ảnh xác thực PixelWeb. Trên tập đánh giá hình học thứ nhất, việc bổ sung các vùng dự đoán theo nhóm giúp định vị thêm \textbf{10 vùng chú thích}, nâng độ phủ từ \textbf{77,78\% lên 81,48\%}. Trong phép đo trên 500 cặp ảnh, việc tái sử dụng các cặp Geometry đủ điều kiện cho Content giảm \textbf{36,66\% thời gian xử lý trung bình sau bước nhận diện}, từ \textbf{3,807 xuống 2,411 giây mỗi cặp}. Chương 6 phân tích các trường hợp định vị đúng, ghép sai và bỏ sót để làm rõ những yếu tố ảnh hưởng đến các kết quả này.

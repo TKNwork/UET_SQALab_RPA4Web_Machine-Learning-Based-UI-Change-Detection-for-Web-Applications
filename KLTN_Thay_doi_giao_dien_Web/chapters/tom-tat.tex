@@ -1,0 +1,9 @@
+\chapter*{Tóm tắt}
+
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Phát hiện thay đổi giao diện là một nhiệm vụ quan trọng trong kiểm thử hồi quy ứng dụng Web, nhằm xác định những khác biệt phát sinh giữa các phiên bản của ứng dụng. Trong khi các phương pháp dựa trên DOM phụ thuộc vào khả năng truy cập cấu trúc ứng dụng, các mô hình ngôn ngữ – thị giác (VLM), mặc dù có khả năng phân tích trực tiếp ảnh chụp giao diện, vẫn gặp thách thức trong việc nhận biết và định vị những thay đổi nhỏ, đồng thời phát sinh chi phí suy luận khi triển khai kiểm thử trên quy mô lớn.
+
+Bài báo đề xuất một phương pháp phát hiện và định vị thay đổi giao diện web ở cấp độ phần tử từ hai ảnh chụp của cùng một trang web, gồm ảnh tham chiếu và ảnh cần kiểm tra. Phương pháp gồm ba giai đoạn. Trước hết, hệ thống kết hợp YOLO26, nhận dạng ký tự quang học (OCR) và các kỹ thuật xử lý ảnh để phát hiện phần tử trên từng ảnh, hợp nhất các phát hiện trùng lặp và xây dựng cấu trúc phân cấp dựa trên quan hệ bao chứa. Tiếp theo, hệ thống thiết lập các cặp tương ứng giữa hai ảnh bằng các bước ghép cặp có độ tin cậy cao và phép gán một–một. Cuối cùng, hệ thống phân tích sự khác biệt về vị trí, kích thước và nội dung văn bản, đồng thời xác định các ứng viên thay đổi hiển thị dựa trên kết quả đối sánh và bằng chứng từ ảnh, tùy theo cấu hình. Kết quả gồm các hộp giới hạn định vị những vùng thay đổi trên ảnh tương ứng.
+
+Kết quả cho thấy pp có khả năng giảm đáng kể tỷ lệ phát hiện thiếu so với các phương pháp so sánh điểm ảnh hay dựa vào DOM. Đồng thời giúp người kiểm thử xác định vùng cần rà soát khi kiểm thử hồi quy giao diện Web

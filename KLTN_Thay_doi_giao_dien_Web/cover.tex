@@ -1,0 +1,36 @@
+% Điền thông tin bìa tại đây. Bản Word nguồn chưa có trang bìa.
+\newcommand{\thesistitle}{Phát hiện và định vị thay đổi giao diện Web từ hai ảnh chụp màn hình}
+\newcommand{\thesisauthor}{[Họ và tên sinh viên]}
+\newcommand{\thesismajor}{[Ngành]}
+\newcommand{\thesisadvisor}{[Họ và tên cán bộ hướng dẫn]}
+\newcommand{\thesisyear}{[Năm]}
+
+\newcommand{\makeuetcover}{%
+  \begin{titlepage}
+    \centering
+    \begin{tikzpicture}[overlay,remember picture]
+      \draw[line width=3pt]
+        ($(current page.north west)+(25mm,-25mm)$)
+        rectangle ($(current page.south east)+(-15mm,25mm)$);
+      \draw[line width=1pt]
+        ($(current page.north west)+(26.5mm,-26.5mm)$)
+        rectangle ($(current page.south east)+(-16.5mm,26.5mm)$);
+    \end{tikzpicture}\par
+    \vspace*{5mm}
+    {\large\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI\par
+      TRƯỜNG ĐẠI HỌC CÔNG NGHỆ\par}
+    \vspace{1cm}
+    \includegraphics[width=0.25\linewidth]{figures/uet-logo.png}\par
+    \vspace{1cm}
+    {\Large\bfseries \thesisauthor\par}
+    \vspace{1.5cm}
+    {\Large\bfseries \MakeUppercase{\thesistitle}\par}
+    \vspace{1.6cm}
+    {\large\bfseries KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY\par}
+    {\large Ngành: \thesismajor\par
+      Cán bộ hướng dẫn: \thesisadvisor\par}
+    \vfill
+    {\large\bfseries HÀ NỘI --- \thesisyear\par}
+    \vspace*{8mm}
+  \end{titlepage}%
+}

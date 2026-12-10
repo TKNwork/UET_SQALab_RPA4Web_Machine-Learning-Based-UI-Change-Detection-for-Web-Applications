@@ -1,0 +1,116 @@
+\chapter{Kiến thức nền tảng}
+
+\section{Bài toán và biểu diễn phần tử giao diện}
+
+Trong kiểm thử hồi quy trực quan, ảnh chuẩn ghi lại trạng thái giao diện dùng làm mốc, còn ảnh kiểm thử ghi lại trạng thái cần đánh giá. Gọi \(I_{\mathrm{ref}}\) và \(I_{\mathrm{test}}\) lần lượt là ảnh chuẩn và ảnh kiểm thử của cùng một trang Web. Bài toán trong nghiên cứu này là từ cặp ảnh \((I_{\mathrm{ref}},I_{\mathrm{test}})\), xác định các phần tử bị ảnh hưởng và trả về danh sách các vùng cần rà soát. Hai ảnh chụp là dữ liệu đầu vào của quá trình phát hiện và định vị. Thông tin về phần tử và quan hệ giữa chúng được suy ra từ nội dung hiển thị trên ảnh.
+
+\subsection*{Biểu diễn phần tử giao diện}
+
+Mỗi phần tử được biểu diễn bằng một hộp giới hạn (\textit{bounding box}) và nội dung văn bản nếu nhận diện được. Hộp giới hạn có dạng \(b=(x_{1},y_{1},x_{2},y_{2})\), trong đó \((x_{1},y_{1})\) và \((x_{2},y_{2})\) lần lượt là góc trên trái và góc dưới phải. Tọa độ được tính theo pixel từ góc trên trái của ảnh. Từ hộp giới hạn, có thể xác định chiều rộng \(w(b)\), chiều cao \(h(b)\) và tọa độ tâm \(c(b)\) như sau:
+
+\[
+w(b)=x_{2}-x_{1},h(b)=y_{2}-y_{1},c(b)=\left(\frac{x_{1}+x_{2}}{2},\frac{y_{1}+y_{2}}{2}\right).
+\]
+
+Mỗi ảnh được biểu diễn bởi một tập phần tử cùng các quan hệ chứa giữa chúng. Nếu hộp của phần tử \(i\) nằm hoàn toàn trong hộp của phần tử \(j\), quan hệ chứa về mặt hình học được biểu diễn là \(b_{i}\subseteq b_{j}\). Chẳng hạn, trong ví dụ Britannica ở Chương 2, hộp của nhãn “Subscribe Now!” nằm trong hộp nút, và hộp nút nằm trong hộp của khung quảng bá. Biểu diễn này giữ được cả ranh giới của nút và nội dung của nhãn để phục vụ đối sánh. Quan hệ chứa được suy ra từ bố cục quan sát được trên ảnh.
+
+\subsection*{Các loại thay đổi được khảo sát}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các loại thay đổi được khảo sát}
+  \label{tab:loai-thay-doi}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=0.42\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.58\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Loại thay đổi} & \textbf{Định nghĩa trong phạm vi nghiên cứu} \\
+    \midrule
+    \textbf{Hình học (Geometry)} & Cùng một phần tử có vị trí hoặc kích thước hiển thị khác nhau giữa hai ảnh. Chẳng hạn, nút đăng ký trong ví dụ Britannica dịch sang phải 400 px và giữ nguyên kích thước. \\
+    \textbf{Nội dung văn bản (Content)} & Nội dung chữ hiển thị của cùng một phần tử thay đổi giữa hai ảnh, chẳng hạn khi nhãn của một nút được sửa. \\
+    \textbf{Trạng thái hiển thị (Visibility)} & Một phần tử xuất hiện ở một trạng thái giao diện và vắng mặt ở trạng thái còn lại. Khi phần tử chỉ được bộ nhận diện tìm thấy trên một ảnh, kết quả đó là dấu hiệu cần xem xét, vì sai sót nhận diện cũng có thể tạo ra hiện tượng tương tự. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Đầu ra của phương pháp là danh sách các hộp giới hạn chỉ vị trí của những vùng thay đổi được phát hiện. Với thay đổi hình học, một vùng đầu ra có thể bao cả vị trí trước và sau của cùng một phần tử, như hộp P trong Hình~\ref{fig:britannica-doi-sanh}. Để xác định hai vị trí có thuộc cùng một phần tử hay không, trước hết cần thiết lập quan hệ tương ứng giữa hai tập phần tử. Đây là bài toán đối sánh được trình bày ở Mục 3.2.
+
+\section{Đối sánh phần tử giữa hai ảnh}
+
+Đối sánh phần tử là bài toán xác định những phát hiện trên ảnh chuẩn và ảnh kiểm thử cùng mô tả một phần tử giao diện. Gọi \(E_{\mathrm{ref}}=\{e_{1},\ldots ,e_{m}\}\) và \(E_{\mathrm{test}}=\{f_{1},\ldots ,f_{n}\}\) lần lượt là hai tập phần tử được nhận diện. Một cặp \((e_{i},f_{j})\) cho biết \(e_{i}\) và \(f_{j}\) được xem là hai biểu diễn của cùng một phần tử. Nghiên cứu sử dụng ràng buộc \textbf{một–một}: mỗi phần tử trên một ảnh được ghép với nhiều nhất một phần tử trên ảnh còn lại.
+
+\subsection*{Biểu diễn dưới dạng bài toán gán}
+
+Gọi \(C_{ij}\) là chi phí ghép \(e_{i}\) với \(f_{j}\), trong đó chi phí thấp biểu thị cặp có nhiều bằng chứng tương ứng hơn. Gọi \(x_{ij}\in \{0,1\}\) là biến quyết định, với \(x_{ij}=1\) khi cặp \((e_{i},f_{j})\) được chọn. Ràng buộc một–một được viết như sau:
+
+\[
+\sum_{j=1}^{n} x_{ij}\leq 1 \quad (i=1,\ldots,m),\qquad
+\sum_{i=1}^{m} x_{ij}\leq 1 \quad (j=1,\ldots,n).
+\]
+
+Để cho phép phần tử không có đối ứng, có thể biểu diễn lựa chọn \textbf{không ghép} bằng các phần tử giả mang chi phí tương ứng trong bài toán gán. Thuật toán Hungarian tìm một phương án có tổng chi phí nhỏ nhất cho toàn bộ phép gán. Cách tiếp cận này xét các cặp cùng nhau: khi một ứng viên có thể ghép với nhiều phần tử, việc chọn một cặp sẽ ảnh hưởng đến các lựa chọn còn lại. Một phần tử không được ghép là dấu hiệu cần xem xét khi phân tích thay đổi trạng thái hiển thị, vì kết quả này cũng có thể xuất phát từ việc bộ nhận diện bỏ sót phần tử trên một ảnh.
+
+\subsection*{Tín hiệu đối sánh và độ ổn định của cặp ghép}
+
+Chi phí ghép có thể kết hợp vị trí, kích thước, nội dung văn bản và đặc trưng vùng ảnh. Quan hệ chứa cung cấp thêm ngữ cảnh thông qua nội dung và vị trí tương đối của các phần tử con. Chẳng hạn, ở mẫu Britannica, nút “Subscribe Now!” thay đổi vị trí tuyệt đối, nhưng nhãn bên trong giữ nguyên nội dung và gần như giữ nguyên vị trí tương đối so với biên nút. Hai dấu hiệu này bổ sung thông tin cho phép đối sánh khi khoảng cách giữa hai hộp nút lớn.
+
+Độ ổn định của một cặp được chọn có thể được xem xét bằng cách so sánh \textbf{chi phí tối ưu ban đầu} \(J^{\ast}\) với \textbf{chi phí tối ưu khi cấm cặp đó} \(J_{-ij}^{\ast}\). Chênh lệch được biểu diễn như sau:
+
+\[
+\Delta_{ij}=J_{-ij}^{\ast}-J^{\ast}.
+\]
+
+Với cùng một cấu hình tính chi phí, giá trị \(\Delta_{ij}\) nhỏ cho thấy vẫn có phương án thay thế với chi phí gần tương đương. Giá trị lớn hơn cho thấy việc loại cặp đã chọn làm chi phí tổng thể tăng nhiều hơn. Kết quả đối sánh và thông tin về độ ổn định của cặp ghép là cơ sở để hệ thống khoanh vùng thay đổi và để người kiểm thử truy vết các trường hợp cần rà soát.
+
+\section{Độ đo đánh giá}
+
+Nghiên cứu đánh giá hai nhiệm vụ: \textbf{nhận diện phần tử trên từng ảnh} và \textbf{định vị vùng thay đổi giữa hai ảnh}. Ở nhiệm vụ thứ nhất, hộp dự đoán được đối chiếu với hộp chú thích của phần tử. Ở nhiệm vụ thứ hai, vùng dự đoán được đối chiếu với vùng thay đổi được chú thích. Hai nhiệm vụ có đơn vị đánh giá khác nhau: \textbf{phần tử giao diện} và \textbf{vùng thay đổi}.
+
+\subsection{Tỷ lệ giao trên hợp (IoU)}
+
+Cho \(P\) là vùng dự đoán và \(G\) là vùng được chú thích. Độ đo \textit{Intersection over Union} (IoU) được tính bằng tỷ lệ giữa diện tích phần giao và diện tích phần hợp của hai vùng:
+
+\[ \operatorname{IoU}(P,G)=\frac{|P\cap G|}{|P\cup G|}, \]
+
+trong đó \(|\cdot |\) ký hiệu diện tích. IoU nằm trong khoảng \([0,1]\). Giá trị bằng 0 khi hai vùng không giao nhau và bằng 1 khi hai vùng trùng khít. Do mẫu số bao gồm cả phần dự đoán nằm ngoài vùng chú thích, IoU giảm khi hộp dự đoán mở rộng quá nhiều, kể cả khi hộp đó chứa toàn bộ vùng chú thích.
+
+Đối với nhiệm vụ nhận diện phần tử, nghiên cứu sử dụng \textbf{\(\mathrm{mAP}_{50:95}\)}, được tính bằng cách lấy trung bình AP theo các lớp và theo 10 ngưỡng IoU từ 0,50 đến 0,95 với bước 0,05. AP tổng hợp quan hệ giữa độ chính xác (\textit{precision}) và độ bao phủ (\textit{recall}) khi thay đổi ngưỡng điểm tin cậy của dự đoán. Việc sử dụng nhiều ngưỡng IoU giúp đánh giá khả năng nhận diện ở các mức yêu cầu khác nhau về độ khớp của hộp.
+
+\subsection{Tỷ lệ bao phủ vùng chú thích (CCR)}
+
+Trong bài toán định vị thay đổi hình học, một hộp bao dự đoán có thể chứa cả vị trí trước và sau của phần tử. Khi hai vị trí cách xa nhau, hộp bao còn chứa khoảng trống ở giữa và có thể có IoU thấp khi so với từng vùng chú thích. Để đo phần diện tích chú thích được dự đoán bao phủ, nghiên cứu sử dụng CCR:
+
+\[ \operatorname{CCR}(P,G)=\frac{|P\cap G|}{|G|}. \]
+
+CCR bằng 1 khi vùng dự đoán chứa toàn bộ vùng chú thích. Trong ví dụ Britannica, hộp bao \(P\) có IoU khoảng \(0,261\) với mỗi vùng chú thích G0 và G1, đồng thời có CCR bằng \(1,000\) ở cả hai vị trí. Hai giá trị này cho biết hộp bao chứa đầy đủ từng vùng chú thích và có diện tích lớn hơn đáng kể do bao cả hai vị trí.
+
+\subsection{Độ phủ vùng thay đổi được chú thích}
+
+Trong đánh giá thay đổi hình học, một vùng chú thích được tính là đã được định vị nếu có vùng dự đoán hoặc vùng tổng hợp theo quy tắc chấm thỏa mãn ít nhất một trong hai điều kiện:
+
+\[ \operatorname{IoU}(P,G)\geq 0{,}30 \qquad \text{hoặc} \qquad \operatorname{CCR}(P,G)\geq 0{,}50. \]
+
+Độ phủ được tính trên toàn bộ các vùng chú thích thuộc tập đánh giá:
+
+\[ \operatorname{Coverage} = \frac{\text{Số vùng chú thích được định vị theo quy tắc chấm}} {\text{Tổng số vùng chú thích trong tập đánh giá}}. \]
+
+Mỗi vùng chú thích được đếm tối đa một lần. Một hộp bao có thể phủ nhiều vùng chú thích, như hộp \(P\) phủ cả G0 và G1 trong ví dụ Britannica. Theo cách tính này, kết quả \textbf{533/691 (77,13\%)} là tỷ lệ vùng thay đổi hình học được định vị trên tập đánh giá. Chỉ số này đo mức độ tìm thấy các vùng chú thích. Để đánh giá mức độ báo nhầm, cần thêm thông tin về số vùng dự đoán được chấm đúng trên tổng số vùng dự đoán.
+
+\textit{Mục này ghi ngưỡng IoU và CCR cho Geometry. Quy tắc chấm Content và Visibility cần được xác nhận riêng trước khi đưa vào bản thảo.}
+
+\section{Các phương pháp đối chiếu}
+
+Nghiên cứu sử dụng \textbf{Pixelmatch} để minh họa cách so sánh ở cấp điểm ảnh trên mẫu Britannica và tham chiếu \textbf{phương pháp dựa trên DOM của Nguyễn Khánh Linh (2026)} để làm rõ vai trò của thông tin cấu trúc trang. Hai hướng này giúp đối chiếu hai khía cạnh của phương pháp đề xuất: \textbf{thông tin mà đầu ra cung cấp} và \textbf{dữ liệu cần có để định vị thay đổi ở cấp phần tử}.
+
+\subsection{So sánh điểm ảnh bằng Pixelmatch}
+
+Pixelmatch là thư viện so sánh ảnh được Playwright sử dụng trong kiểm thử giao diện bằng ảnh chụp. Với hai ảnh cùng kích thước, thư viện so sánh màu của các điểm ảnh tại cùng tọa độ, áp dụng ngưỡng sai khác và có thể loại trừ các điểm ảnh được nhận diện là khử răng cưa. Đầu ra là bản đồ đánh dấu các vị trí sai khác cùng số điểm ảnh được đánh dấu. \href{https://playwright.dev/docs/test-snapshots?utm_source=chatgpt.com}{playwright.dev}
+
+Trong ví dụ ở Chương 2, bản đồ sai khác đánh dấu cả vị trí trước và sau của nút “Subscribe Now!”. Phương pháp đề xuất bổ sung thông tin ở cấp phần tử bằng cách liên kết hai hộp nút thành một cặp tương ứng và tạo hộp bao cho cùng một lần dịch chuyển. Phép đối chiếu này được thực hiện trên mẫu Britannica để minh họa sự khác nhau giữa \textbf{đầu ra theo điểm ảnh} và \textbf{đầu ra theo phần tử}.
+
+\subsection{Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm}
+
+Phương pháp của Nguyễn Khánh Linh (2026) sử dụng ảnh chuẩn, ảnh kiểm thử và danh sách phần tử DOM tương ứng. Thông tin DOM giúp gắn vùng ảnh với phần tử của trang, cung cấp căn cứ để đối sánh phần tử giữa hai trạng thái. Phương pháp kết hợp thông tin này với xử lý ảnh và đặc trưng thị giác để trả về các hộp giới hạn của vùng thay đổi.
+
+Phương pháp đề xuất trong nghiên cứu này giữ mục tiêu định vị thay đổi ở cấp phần tử trong điều kiện đầu vào chỉ gồm hai ảnh chụp. Vì vậy, ranh giới phần tử, nội dung chữ và quan hệ chứa cần được suy ra từ ảnh trước khi đối sánh. Kết quả của nghiên cứu tiền nhiệm được dùng làm mốc tham chiếu. Do tập mẫu và quy tắc chấm khác nhau, hai kết quả được diễn giải theo giao thức đánh giá của từng nghiên cứu.
+
+Các mô hình ngôn ngữ–thị giác được đề cập ở phần công trình liên quan. Chẳng hạn, DiffSpot đánh giá khả năng mô tả thay đổi giữa hai ảnh giao diện Web bằng văn bản. Trong báo cáo này, phần đối chiếu tập trung vào bản đồ sai khác của Pixelmatch và phương pháp định vị dựa trên DOM.
