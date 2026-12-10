@@ -1,0 +1,27 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt},
+  col/.style={box,text width=3.95cm,minimum height=2.85cm},
+  flow/.style={->, >=stealth}
+]
+  \node[box,fill=black!9,text width=8.35cm] (matching) at (-2.3,0)
+    {Phần tử Geometry chưa ghép và các cặp Content};
+  \node[box,fill=black!9,text width=3.95cm] (images) at (4.6,0)
+    {Hai ảnh chụp};
+  \node[col] (base) at (-4.6,-2.42)
+    {\textbf{Baseline} \\ Loại phần tử đã ghép ở Content. \\ Giữ hộp ở phía ảnh có phần tử};
+  \node[col] (image) at (0,-2.42)
+    {\textbf{Image V2} \\ Bỏ ứng viên Baseline khi độ tương đồng \(\ge0{,}85\). \\ Thêm vùng nét cục bộ khi độ tương đồng \(<0{,}25\)};
+  \node[col] (regions) at (4.6,-2.42)
+    {\textbf{Regions} \\ Sai khác RGB, ngưỡng 20, đóng \(9\times5\).
+     \\ Lọc thành phần theo kích thước. Giữ vùng khi tương quan tốt nhất \(<0{,}65\)};
+  \node[box,fill=black!9,text width=12.85cm] (output) at (0,-4.67)
+    {Đầu ra mỗi cấu hình: danh sách hộp và phía ảnh quan sát được vùng};
+  \draw[flow] (matching.south -| base) -- (base.north);
+  \draw[flow] (base.east) -- (image.west);
+  \draw[flow] (images.south -| regions) -- (regions.north);
+  \draw[flow] (images.south west) -- ++(0,-.39) -| (image.north);
+  \draw[flow] (base.south) -- (output.north -| base);
+  \draw[flow] (image.south) -- (output.north);
+  \draw[flow] (regions.south) -- (output.north -| regions);
+\end{tikzpicture}

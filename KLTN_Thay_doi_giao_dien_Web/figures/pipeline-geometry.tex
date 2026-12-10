@@ -1,0 +1,29 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=11.7cm},
+  flow/.style={->, >=stealth}
+]
+  \node[box,fill=black!9] (input) at (0,0)
+    {Hai ảnh và hai tệp JSON chứa hộp sau WBF};
+  \node[box] (normalize) at (0,-1.15)
+    {\textbf{Chuẩn hóa} tọa độ, tâm, kích thước và văn bản OCR};
+  \node[box] (representative) at (0,-2.51)
+    {\textbf{Chọn hộp đại diện} \\ IoU \(\ge 0{,}70\), cùng trạng thái OCR, tương đồng chữ \(\ge 0{,}92\) nếu cả hai có chữ};
+  \node[box] (anchors) at (0,-4.10)
+    {\textbf{Khóa mốc OCR} \\ Chữ trùng, duy nhất, dài \(\ge 3\) ký tự. Dùng mốc chung hỗ trợ ghép hộp chứa};
+  \node[box] (cost) at (0,-5.68)
+    {\textbf{Lập ma trận gán cho các hộp còn lại} \\ Chi phí \(C^G_{ij}\), cạnh bị loại và hàng/cột giả với \(\lambda_G=2{,}5\)};
+  \node[box] (solve) at (0,-7.05)
+    {\textbf{Hungarian} tìm nghiệm chi phí nhỏ nhất \(J^*\)};
+  \node[box] (stability) at (0,-8.60)
+    {\textbf{Kiểm tra độ ổn định} \\ Cấm từng cạnh thật được chọn rồi giải lại. Đánh dấu thiếu chắc chắn nếu \(\Delta_{ij}<0{,}05\)};
+  \node[box,fill=black!9] (output) at (0,-10.24)
+    {Cặp đã ghép, cặp thiếu chắc chắn và phần tử chưa có đối ứng};
+  \draw[flow] (input) -- (normalize);
+  \draw[flow] (normalize) -- (representative);
+  \draw[flow] (representative) -- (anchors);
+  \draw[flow] (anchors) -- (cost);
+  \draw[flow] (cost) -- (solve);
+  \draw[flow] (solve) -- (stability);
+  \draw[flow] (stability) -- (output);
+\end{tikzpicture}

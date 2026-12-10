@@ -4,7 +4,7 @@
 
 Để định vị thay đổi giao diện Web ở cấp độ phần tử từ hai ảnh chụp, phương pháp trước hết xây dựng biểu diễn phần tử trên từng ảnh, sau đó xác lập các cặp tương ứng phục vụ phát hiện thay đổi. Đầu vào gồm ảnh chuẩn và ảnh kiểm thử của cùng một trang Web. Đầu ra là danh sách các hộp giới hạn đánh dấu vùng thay đổi trên giao diện.
 
-Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý từng ảnh độc lập để tạo tập hộp phần tử. Bước tiếp theo dùng các tập hộp để đối sánh phần tử cho Geometry và Content. Bước cuối sử dụng kết quả đối sánh hoặc bằng chứng trực tiếp từ ảnh, tùy loại thay đổi và cấu hình, để xác định các vùng cần rà soát.
+Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý từng ảnh độc lập để tạo tập hộp phần tử (Hình~\ref{fig:pipeline-perception}). Bước tiếp theo dùng các tập hộp để đối sánh phần tử cho Geometry và Content. Hình~\ref{fig:pipeline-geometry} mô tả phép gán của Geometry. Bước cuối sử dụng kết quả đối sánh hoặc bằng chứng trực tiếp từ ảnh để định vị vùng thay đổi. Hình~\ref{fig:pipeline-visibility} trình bày ba cấu hình Visibility.
 
 \begin{figure}[htbp]
   \centering
@@ -46,6 +46,13 @@ trong đó \(s_{i}\) là điểm tin cậy của phát hiện và \(\alpha_{i}\)
 
 Tệp JSON của luồng theo lô lưu danh sách hộp sau WBF, văn bản nếu có, thông tin nguồn và số liệu tổng hợp về các quan hệ đã xác định. Khi chuyển sang đối sánh, hệ thống sử dụng các hộp này để tính lại những quan hệ chứa cần thiết. Với mẫu Britannica, JSON có 49 hộp ở mỗi ảnh sau WBF. Việc giảm từ 49 xuống 48 hộp đại diện xảy ra ở bước chuẩn bị đối sánh trình bày trong Mục 4.3.
 
+\begin{figure}[htbp]
+  \centering
+  \input{figures/pipeline-perception.tex}
+  \caption{Tạo và tổ chức hộp trên mỗi ảnh trong cấu hình xử lý theo lô.}
+  \label{fig:pipeline-perception}
+\end{figure}
+
 \section{Đối sánh phần tử giữa hai ảnh}
 
 \subsection{Chuẩn hóa và chọn hộp đại diện}
@@ -54,6 +61,15 @@ Tệp JSON của luồng theo lô lưu danh sách hộp sau WBF, văn bản nế
 Geometry và Content chuẩn hóa tọa độ, kích thước, tâm hộp và thông tin OCR trên tập ứng viên của từng nhánh. Sau đó, hệ thống xét lại các hộp chồng lấn để chọn phần tử đại diện cho phép ghép. Trong lượt kiểm chứng Geometry, các hộp có IoU từ 0,70 trở lên có thể được gom nếu cùng trạng thái có hoặc không có văn bản OCR. Khi cả hai có chữ, độ tương đồng văn bản phải đạt ít nhất 0,92. Mỗi nhóm giữ \textbf{hộp thành viên có diện tích lớn nhất} làm đại diện và lưu lại các hộp gốc. Đây là thao tác chọn một hộp hiện có sau WBF.
 
 Quan hệ chứa được xét riêng khi một hộp có ít nhất 85\% diện tích nằm trong hộp còn lại và IoU giữa chúng dưới 0,70. Trong mẫu Britannica, phép kiểm tra hình học ghi nhận chuỗi \textbf{khung quảng bá} \(C\) \textbf{\(\to\) nút} \(B\) \textbf{\(\to\) nhãn} \(T\) ở cả hai ảnh. Một nhóm trùng khác trên cùng mẫu gồm hộp OpenCV và hộp YOLO có IoU xấp xỉ 0,833. Bước chuẩn bị đối sánh giữ hộp OpenCV có diện tích lớn hơn, làm số đại diện giảm còn 48 trên mỗi ảnh.
+
+Hình~\ref{fig:britannica-hierarchy} trích ba nút và hai cạnh chứa của mẫu Britannica. Tọa độ biên trái tính theo pixel cho thấy nút và nhãn dịch 400 px, trong khi biên trái khung giữ nguyên. Cả 49 cụm WBF trên từng ảnh đều có một thành viên.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/britannica-hierarchy.tex}
+  \caption{Nhánh chứa \(C\to B\to T\) của mẫu Britannica và số hộp ở từng bước.}
+  \label{fig:britannica-hierarchy}
+\end{figure}
 
 \subsection{Đối sánh cho thay đổi hình học}
 \label{sec:param-geometry-match}
@@ -78,6 +94,22 @@ Các hạng chữ, ảnh cắt, dịch chuyển và hộp chứa chỉ được 
 Trong ví dụ Britannica, hai hộp nút cách nhau 400 px, có IoU bằng 0 và cùng chứa nhãn “Subscribe Now!”. Hạng hộp chứa là \(-1{,}9937\), cho chi phí của cạnh nút bằng \(-0{,}1497\) khi đầy đủ và \(1{,}7294\) khi tắt mốc cùng hộp chứa. Từ ma trận ở \eqref{eq:assignment-dummies}, nghiệm tối ưu đầy đủ có \(J^*=-1{,}8149\), còn nghiệm khi cấm cạnh nút có \(J_{-ij}^*=0{,}8348\). Khi tắt hai tín hiệu, hai giá trị là \(3{,}9881\) và \(4{,}7587\). Tính hiệu trên giá trị chưa làm tròn cho \(\Delta_{ij}=2{,}6497\) và \(0{,}7706\), tương ứng với Bảng~\ref{tab:5-6}.
 
 Đối với các cặp được kiểm tra độ ổn định, hệ thống tính lại phương án gán sau khi cấm cặp đã chọn. Chênh lệch chi phí nhỏ cho thấy vẫn có phương án gần tương đương và là căn cứ để đánh dấu cặp thiếu chắc chắn. Đầu ra ghi các cặp đã ghép, các cặp thiếu chắc chắn và các phần tử chưa có đối ứng ở hai phía.
+
+Hình~\ref{fig:pipeline-geometry} tóm tắt luồng Geometry. Hình~\ref{fig:assignment-example} minh họa ma trận mở rộng bằng ba hộp trước và ba hộp sau với chi phí giả lập. Với \(\lambda_G=2{,}5\), mỗi đầu chưa ghép chịu \(\lambda_G/2=1{,}25\), còn \(M=10^9\) biểu diễn cạnh bị cấm. Nghiệm chọn \(b_1\to a_2\) và \(b_2\to a_1\), để \(b_3\) và \(a_3\) chưa ghép, cho tổng chi phí \(3{,}60\). Chọn riêng cạnh rẻ nhất \(b_1\to a_1\) làm mất đối ứng của \(b_2\), nâng tổng chi phí lên \(5{,}40\).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/pipeline-geometry.tex}
+  \caption{Các bước đối sánh Geometry và kiểm tra độ ổn định của cặp ghép.}
+  \label{fig:pipeline-geometry}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/assignment-example.tex}
+  \caption{Ví dụ ma trận chi phí mở rộng. Hàng \(\bar a_j\) và cột \(\bar b_i\) là phần tử giả. Các ô in đậm tạo một nghiệm tối ưu.}
+  \label{fig:assignment-example}
+\end{figure}
 
 \subsection{Đối sánh cho thay đổi nội dung văn bản}
 \label{sec:param-content-match}
@@ -120,10 +152,17 @@ Trong luồng tích hợp đã kiểm chứng, hệ thống xét các cặp Cont
 \subsection{Định vị thay đổi trạng thái hiển thị}
 \label{sec:param-visibility}
 
-Nhánh Visibility có ba cấu hình. Với \textbf{Baseline}, hệ thống lấy các phần tử Geometry chưa có đối ứng và loại những ứng viên đã được ghép ở Content. Hộp đầu ra lấy từ ảnh quan sát được phần tử. Với \textbf{Image}, hệ thống kiểm tra thêm vùng ảnh cắt trong một cửa sổ tìm kiếm quanh vị trí ứng viên. Nếu tìm thấy vùng đủ tương đồng ở ảnh còn lại, ứng viên có thể bị loại. Cấu hình này cũng có thể bổ sung ứng viên từ các vùng sai khác trên ảnh.
+Nhánh Visibility có ba cấu hình. Với \textbf{Baseline}, hệ thống lấy các phần tử Geometry chưa có đối ứng và loại những ứng viên đã được ghép ở Content. Hộp đầu ra lấy từ ảnh quan sát được phần tử. Với \textbf{Image V2}, hệ thống kiểm tra thêm vùng ảnh cắt trong một cửa sổ tìm kiếm quanh vị trí ứng viên. Nếu tìm thấy vùng đủ tương đồng ở ảnh còn lại, ứng viên có thể bị loại. Cấu hình này cũng tạo ứng viên từ các cụm nét theo độ tương phản cục bộ trên từng ảnh và giữ vùng có độ tương đồng thấp ở ảnh còn lại.
 
 Với \textbf{Regions}, ứng viên được tạo trực tiếp từ hai ảnh, độc lập với đầu ra YOLO, OCR và phép đối sánh phần tử. Cấu hình difference\_9x5 lấy độ lệch lớn nhất giữa ba kênh RGB ở mỗi điểm ảnh, áp dụng ngưỡng 20 và phép đóng hình thái với phần tử cấu trúc \(9\times 5\). Từ các thành phần liên thông, hệ thống lọc vùng quá nhỏ hoặc quá lớn và tạo các hộp ứng viên. Với mỗi ứng viên, hệ thống tìm vùng cắt tương ứng trong ảnh còn lại và giữ ứng viên khi độ tương quan tốt nhất nhỏ hơn 0,65. Đầu ra gồm hộp giới hạn và phía ảnh quan sát được vùng. Nhánh này tương ứng với đường xử lý trực tiếp từ cặp ảnh trong Hình~\ref{fig:quy-trinh}.
 
 Image V2 và Regions đều tìm crop trong cửa sổ đệm 80 px theo chiều ngang và 180 px theo chiều dọc. Image V2 lọc ứng viên baseline ở mức tương đồng từ 0,85 và thêm vùng ảnh ở mức dưới 0,25. Regions giữ thành phần có ít nhất 8 pixel và mỗi cạnh từ 3 px, bỏ hộp vượt 35\% diện tích ảnh và nới hộp 2 px trước khi so crop. Phụ lục~\ref{app:assignment-config} ghi cấu hình các nhánh và nguồn xác định từng ngưỡng.
 
 Mục~\ref{sec:ket-qua-dinh-vi} báo cáo kết quả định vị của từng cấu hình theo cùng giao thức. Kết quả của Regions phản ánh khả năng định vị vùng thay đổi hiển thị của nhánh xử lý ảnh.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/pipeline-visibility.tex}
+  \caption{Đầu vào, các bước lọc và đầu ra của ba cấu hình Visibility.}
+  \label{fig:pipeline-visibility}
+\end{figure}

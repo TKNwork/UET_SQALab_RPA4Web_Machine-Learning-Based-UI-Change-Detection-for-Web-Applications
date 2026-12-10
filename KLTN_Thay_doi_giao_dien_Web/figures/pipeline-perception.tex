@@ -1,0 +1,32 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt},
+  flow/.style={->, >=stealth},
+  source/.style={box, text width=3.65cm, minimum height=1.16cm},
+  stage/.style={box, text width=11.9cm}
+]
+  \node[box,fill=black!9] (input) at (0,0) {Một ảnh chụp (chuẩn hoặc kiểm thử)};
+  \node[source,minimum height=2.4cm] (yolo) at (-4.3,-2.08)
+    {\textbf{YOLO26} \\ Điểm theo diện tích \\ \(0{,}10\,/\,0{,}50\,/\,0{,}85\)};
+  \node[source,minimum height=2.4cm] (ocr) at (0,-2.08)
+    {\textbf{OCR} \\ Hộp và văn bản \\ Điểm tối thiểu \(0{,}80\)};
+  \node[source,minimum height=2.4cm] (cv) at (4.3,-2.08)
+    {\textbf{OpenCV} \\ Chữ nhật / phân cách \\ \(0{,}90\,/\,0{,}85\)};
+  \node[stage] (hierarchy) at (0,-4.34)
+    {\textbf{Quan hệ chứa} \\ Chọn vùng chứa hợp lệ có diện tích nhỏ nhất làm cha trực tiếp};
+  \node[stage] (wbf) at (0,-6.00)
+    {\textbf{WBF} \\ IoU \(\ge 0{,}85\) và cặp nguồn hợp lệ \\ Hệ số nguồn \(\alpha_i=1{,}2\) (YOLO), \(1{,}0\) (OCR/OpenCV)};
+  \node[stage,fill=black!9] (output) at (0,-7.69)
+    {\textbf{JSON mỗi ảnh} \\ Hộp sau WBF, văn bản, nguồn đóng góp và thống kê quan hệ};
+  \coordinate (split) at (0,-.62);
+  \coordinate (join) at (0,-3.53);
+  \draw (input.south) -- (split);
+  \draw[flow] (split) -| (yolo.north);
+  \draw[flow] (split) -- (ocr.north);
+  \draw[flow] (split) -| (cv.north);
+  \draw (yolo.south) |- (join) -| (cv.south);
+  \draw (ocr.south) -- (join);
+  \draw[flow] (join) -- (hierarchy.north);
+  \draw[flow] (hierarchy) -- (wbf);
+  \draw[flow] (wbf) -- (output);
+\end{tikzpicture}

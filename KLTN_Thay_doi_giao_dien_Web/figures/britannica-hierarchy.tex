@@ -1,0 +1,22 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=5.8cm},
+  edge/.style={->, >=stealth}
+]
+  \foreach \x/\title/\bx/\tx in {-3.45/Ảnh chuẩn/661/683,3.45/Ảnh kiểm thử/1061/1083} {
+    \begin{scope}[xshift=\x cm]
+      \node[font=\footnotesize\bfseries] at (0,0) {\title};
+      \node[box,fill=black!8] (c) at (0,-.95)
+        {\textbf{\(C\) — Khung quảng bá} \\ OpenCV, \texttt{fused\_6}, \(x_{\min}=225\)};
+      \node[box] (b) at (0,-2.64)
+        {\textbf{\(B\) — Nút} \\ OpenCV, \texttt{fused\_33}, \(x_{\min}=\bx\)};
+      \node[box] (t) at (0,-4.33)
+        {\textbf{\(T\) — Nhãn “Subscribe Now!”} \\ OCR, \texttt{fused\_15}, \(x_{\min}=\tx\)};
+      \draw[edge] (c) -- node[right]{chứa} (b);
+      \draw[edge] (b) -- node[right]{chứa} (t);
+    \end{scope}
+  }
+  \node[box,fill=black!8,text width=12.7cm] at (0,-6.08)
+    {Mỗi ảnh: \(49\) hộp sau WBF, mỗi cụm có một hộp. \\ Trong bước chọn đại diện, nhóm
+     \texttt{fused\_31} (OpenCV) và \texttt{fused\_43} (YOLO) giữ hộp OpenCV, còn \(48\) đại diện.};
+\end{tikzpicture}
