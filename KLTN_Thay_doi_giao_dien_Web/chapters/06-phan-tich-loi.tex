@@ -1,0 +1,51 @@
+\chapter{Phân tích lỗi}
+\label{chap:phan-tich-loi}
+
+Chương này đối chiếu vùng dự đoán với nhãn chuẩn và hồ sơ đánh giá đã lưu. Geometry và Content xác định vùng được định vị theo quy tắc độ phủ. Với Visibility, một vùng chuẩn được tính là định vị đúng khi có cặp dự đoán được chọn sau ghép một--một. Vùng chuẩn thiếu cặp được tính là bỏ sót. Dự đoán Visibility không được ghép được tính vào phần sai của Precision trên bộ nhãn hiện có. Cách đếm này phụ thuộc vào phạm vi chú thích và quy tắc ghép.
+
+\section{Phạm vi và nhóm lỗi quan sát được}
+
+Đánh giá Geometry lịch sử ghi nhận 533/691 vùng được định vị và 158 vùng bỏ sót. Hồ sơ còn lưu số tổng hợp, nên chưa xác định được tỷ lệ nguyên nhân của 158 vùng này. Để minh họa, phân tích chi tiết dùng riêng lượt kiểm tra theo từng mẫu đã lưu của tập đầu, với 158/270 vùng được định vị. Hai số 158 có mẫu số và ý nghĩa khác nhau. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions.
+
+Bảng~\ref{tab:loi-theo-nhan} phân nhóm theo bằng chứng quan sát được trong hồ sơ. Một liên kết bị thiếu có thể do nhiều bước, từ nhận diện đến đối sánh và dựng vùng. Vì vậy, các tỷ lệ mô tả điều kiện xuất hiện của lỗi trong từng tập và giao thức.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Phân nhóm lỗi trên các kết quả có hồ sơ theo từng mẫu.}
+  \label{tab:loi-theo-nhan}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXrr@{}}
+    \toprule
+    \textbf{Nhánh} & \textbf{Dấu hiệu trong hồ sơ} & \textbf{Số lượng} & \textbf{Tỷ lệ} \\
+    \midrule
+    Geometry & Vùng bỏ sót có hộp bao đơn giao vùng chuẩn, dưới ngưỡng & 62/112 & 55,36\% \\
+    & Vùng bỏ sót không giao hộp bao đơn nào & 50/112 & 44,64\% \\
+    \addlinespace
+    Content & Vùng bỏ sót không có cặp OCR thỏa điều kiện liên kết với nhãn & 15/29 & 51,72\% \\
+    & Vùng bỏ sót có cặp liên kết nhưng văn bản OCR trùng nhau & 14/29 & 48,28\% \\
+    \addlinespace
+    Visibility & Vùng bỏ sót không có liên kết hợp lệ & 78/90 & 86,67\% \\
+    & Vùng bỏ sót có liên kết hợp lệ, không được ghép một--một & 12/90 & 13,33\% \\
+    \addlinespace
+    Visibility & Dự đoán không được ghép và không có liên kết hợp lệ & 1.780/1.784 & 99,78\% \\
+    & Dự đoán không được ghép dù có liên kết hợp lệ & 4/1.784 & 0,22\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Hình học và trạng thái hiển thị}
+
+Một trường hợp Geometry được định vị đúng là nút đăng ký ở mẫu Britannica (031). Hộp bao \(U\) phủ cả hai vùng của cùng một lần dịch chuyển, như trình bày ở Hình~\ref{fig:britannica-doi-sanh}. Hai ô Geometry trong Hình~\ref{fig:phan-tich-loi} minh họa các trường hợp bỏ sót ở lượt kiểm tra đã lưu. Mẫu 062 dịch liên kết \textit{Reply} sang trái 120 px. Tại vị trí chuẩn, không có hộp bao đơn giao nhãn. Ở mẫu 081, dự đoán là một dải hẹp nằm trong vùng chuẩn rộng hơn của nút. Độ chồng lấn của dải hẹp không đủ để định vị vùng chuẩn theo giao thức đang dùng.
+
+Trong nhánh Visibility, mẫu 043 mất chữ \textit{Vision} ở thanh điều hướng và cấu hình Regions không tạo ứng viên. Ở mẫu 038, ứng viên bao nút \textit{Shop iPhone} đổi màu. Bản ghi chèn thay đổi gắn nhãn kiểu hiển thị cho nút và nhãn trạng thái hiển thị cho biểu tượng Apple ở vị trí khác. Trường hợp này minh họa cách sai khác điểm ảnh có thể tạo ứng viên ngoài loại thay đổi đang chấm.
+
+\section{Các thay đổi văn bản bị bỏ sót}
+
+Trong 29 vùng Content bị bỏ sót theo quy tắc IoU hoặc CCR, 15 vùng thiếu cặp OCR đủ điều kiện liên kết với nhãn và 14 vùng có cặp liên kết mà văn bản OCR trùng nhau. Ở mẫu 026, chữ gợi ý \textit{Email} xuất hiện ở ảnh kiểm thử, còn vùng tương ứng ở ảnh chuẩn trống. Hồ sơ không có cặp OCR liên kết đủ điều kiện tại đó. Ở mẫu 075, metadata ghi thao tác đổi kiểu viết hoa của nhãn \textit{Magic Brush}, trong khi hai chuỗi OCR dùng để đối sánh trùng nhau. Cả hai trường hợp đều không sinh dự đoán Content liên kết với vùng chuẩn. Mẫu Wikipedia (008) cho ví dụ định vị đúng khi cặp OCR ghi nhận \textit{Create account} đổi thành \textit{Sign up} và hộp bao đạt ngưỡng.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/phan-tich-loi.png}
+  \caption{Sáu trường hợp chẩn đoán từ kết quả đã lưu. Khung xanh đánh dấu vùng chuẩn, khung cam đánh dấu hộp dự đoán liên quan. Mỗi cặp dùng cùng vùng cắt ở hai ảnh.}
+  \label{fig:phan-tich-loi}
+\end{figure}

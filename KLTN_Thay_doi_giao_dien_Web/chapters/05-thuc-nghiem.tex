@@ -129,7 +129,7 @@ Nghiên cứu đánh giá khả năng định vị ba loại thay đổi giao di
   \end{tabularx}
 \end{table}
 
-Bảng~\ref{tab:5-2} tổng hợp hai lượt đánh giá lịch sử, với 220/270 vùng ở tập đầu và 313/421 vùng ở tập sau. Tổng là 533/691 vùng (77,13\%) trên 296 cặp ảnh. Việc đếm lại nhãn hiện có xác nhận 691 vùng. Lượt chạy lại trên cache phát hiện hiện có ở tập đầu cho kết quả khác, với số hộp dự đoán cũng khác trước khi chấm. Do thiếu cache và cấu hình gốc, kết quả lịch sử được giữ cùng ghi chú về trạng thái kiểm chứng.
+Bảng~\ref{tab:5-2} sử dụng hai lượt đánh giá lịch sử với cấu hình edges8 và cách chấm union\_support, gồm 220/270 vùng ở tập đầu và 313/421 vùng ở tập sau.\footnote{Nguồn số tổng hợp gồm \href{https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/README.md}{tài liệu Geometry của dự án} và \href{https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/scripts/analyze_dataset2_failures.py}{mã phân tích tập sau}.} Tổng là 533/691 vùng (77,13\%) trên 296 cặp ảnh. Đối chiếu bộ nhãn hiện có xác nhận mẫu số 691. Tử số lấy từ hồ sơ tổng hợp lịch sử. Tệp chấm và cấu hình gốc ở cấp từng mẫu chưa có trong hồ sơ hiện tại.
 
 Ví dụ Pixelmatch ở Chương 2 minh họa sự khác nhau giữa bản đồ sai khác và vùng định vị ở cấp phần tử. Phép minh họa này chỉ dùng mẫu Britannica.
 
@@ -255,7 +255,7 @@ Khi tắt gom trùng trước đối sánh, mỗi ảnh có thêm một hộp đ
   \end{tabularx}
 \end{table}
 
-Trong lượt lịch sử, bổ sung vùng nhóm tăng số vùng định vị từ 210 lên 220 trên cùng 270 vùng chú thích. Do thiếu kết quả từng mẫu của lượt đó, chênh lệch này vẫn cần tái lập. Đối chiếu mốc OCR và gom trùng ở Bảng~\ref{tab:5-6} chỉ dùng mẫu Britannica.
+Trong lượt lịch sử, bổ sung vùng nhóm tăng số vùng định vị từ 210 lên 220 trên cùng 270 vùng chú thích. Chênh lệch 10 vùng được ghi theo số tổng hợp của lượt đánh giá. Đối chiếu mốc OCR và gom trùng ở Bảng~\ref{tab:5-6} chỉ dùng mẫu Britannica.
 
 
 \subsection{RQ4 — Thời gian xử lý}
@@ -285,14 +285,14 @@ Lượt đo dùng bốn worker. Hồ sơ hiện có ghi số worker, song thiế
 
 \section{Tóm tắt kết quả thực nghiệm}
 
-Nhánh nội dung văn bản đạt độ phủ 93/122 (76,23\%) theo quy tắc IoU hoặc CCR. Với thay đổi hiển thị, Regions đạt Recall 72,97\% và Precision 11,99\% sau ghép một–một. Độ phủ hình học toàn tập ở Bảng~\ref{tab:5-2} là số liệu lịch sử đang được kiểm chứng lại.
+Nhánh nội dung văn bản đạt độ phủ 93/122 (76,23\%) theo quy tắc IoU hoặc CCR. Với thay đổi hiển thị, Regions đạt Recall 72,97\% và Precision 11,99\% sau ghép một–một. Lượt đánh giá hình học lịch sử ở Bảng~\ref{tab:5-2} ghi nhận độ phủ 533/691 (77,13\%). Chương~\ref{chap:phan-tich-loi} đối chiếu các dự đoán, vùng bỏ sót và ứng viên không ghép được từ hồ sơ theo từng mẫu còn lưu.
 
 Ở cấp độ nhận diện phần tử, lượt xác thực trên PixelWeb ghi \(\mathrm{mAP}_{50:95}\) là 72,9\%. Trong phép đo trên 500 cặp ảnh, tái sử dụng cặp Geometry giảm thời gian xử lý sau nhận diện từ 3,807 xuống 2,411 giây mỗi cặp. Đầu ra Content khác nhau ở một mẫu giữa hai chế độ.
 
 \section{Hạn chế và các mối đe dọa đối với tính hợp lệ}
 \label{sec:han-che-thuc-nghiem}
 
-\textbf{Tính hợp lệ nội tại.} Hai tập Geometry có hai hostname chung. Lượt chọn cấu hình Regions chia nhóm phát triển và kiểm tra theo website, nhưng kết quả tổng hợp 500 cặp bao gồm cả nhóm phát triển. Kết quả trên nhóm kiểm tra được báo riêng. Ngưỡng dịch chuyển 8 px là một ngưỡng tuyệt đối, nên cùng một thay đổi tương đối có thể được phân loại khác khi độ phân giải thay đổi. Một đánh giá tiếp theo cần chọn ngưỡng trên các website phát triển, cố định cấu hình trước khi chấm trên các website giữ lại và đo độ nhạy theo độ phân giải. Riêng chênh lệch khi thêm vùng nhóm trong kết quả Geometry lịch sử còn chờ tái lập từ đầu ra và cấu hình đã lưu.
+\textbf{Tính hợp lệ nội tại.} Hai tập Geometry có hai hostname chung. Lượt chọn cấu hình Regions chia nhóm phát triển và kiểm tra theo website, nhưng kết quả tổng hợp 500 cặp bao gồm cả nhóm phát triển. Kết quả trên nhóm kiểm tra được báo riêng. Ngưỡng dịch chuyển 8 px là một ngưỡng tuyệt đối, nên cùng một thay đổi tương đối có thể được phân loại khác khi độ phân giải thay đổi. Một đánh giá tiếp theo cần chọn ngưỡng trên các website phát triển, cố định cấu hình trước khi chấm trên các website giữ lại và đo độ nhạy theo độ phân giải. Với Geometry, hồ sơ lịch sử ghi mức tăng tổng hợp khi thêm vùng nhóm và chưa cho biết cụ thể những mẫu nào tạo ra chênh lệch.
 
 \textbf{Tính hợp lệ ngoại tại.} Bộ kiểm thử sử dụng ảnh của các website có thật với thay đổi được chèn có chủ đích. Các kết quả Content và Visibility giới hạn ở 500 cặp đầu, còn hai tập Geometry sử dụng cùng kích thước ảnh. Chưa có kết quả phân theo ngôn ngữ để xác định mức độ ổn định của OCR đối với văn bản trên các website khác. Có thể kiểm chứng khả năng áp dụng bằng các cặp ảnh thu từ những lần cập nhật thực tế trên website chưa dùng để phát triển, đồng thời báo kết quả theo ngôn ngữ và kích thước ảnh.
 

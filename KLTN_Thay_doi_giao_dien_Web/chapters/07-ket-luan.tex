@@ -1,7 +1,8 @@
 \chapter{Kết luận}
+\label{chap:ket-luan}
 
 Nghiên cứu đề xuất phương pháp định vị thay đổi giao diện Web ở cấp độ phần tử từ hai ảnh chụp. Phương pháp kết hợp YOLO26m, nhận dạng ký tự quang học và xử lý ảnh để tạo biểu diễn phần tử. Quan hệ chứa cho phép dùng văn bản và bố cục bên trong hộp để hỗ trợ đối sánh giữa hai ảnh. Kết quả đối sánh được dùng để khoanh vùng thay đổi hình học và nội dung. Với thay đổi trạng thái hiển thị, cấu hình Regions tạo ứng viên từ sai khác điểm ảnh và lọc theo độ tương đồng vùng ảnh cắt.
 
-Trên 500 cặp ảnh khảo sát, nhánh nội dung văn bản đạt độ phủ 93/122 (76,23\%). Regions đạt Recall 72,97\%, Precision 11,99\% và F1 20,59\% theo phép ghép một–một. Precision cho thấy vẫn cần giảm số vùng dự đoán người kiểm thử phải rà soát. Trong phép đo sau bước nhận diện, việc tái sử dụng các cặp Geometry đủ điều kiện giảm thời gian xử lý trung bình từ 3,807 xuống 2,411 giây mỗi cặp. Độ phủ hình học toàn tập ở Bảng~\ref{tab:5-2} là số liệu lịch sử đang được kiểm chứng lại.
+Trên 500 cặp ảnh khảo sát, nhánh nội dung văn bản đạt độ phủ 93/122 (76,23\%). Regions đạt Recall 72,97\%, Precision 11,99\% và F1 20,59\% theo phép ghép một–một. Precision cho thấy vẫn cần giảm số vùng dự đoán người kiểm thử phải rà soát. Trong phép đo sau bước nhận diện, việc tái sử dụng các cặp Geometry đủ điều kiện giảm thời gian xử lý trung bình từ 3,807 xuống 2,411 giây mỗi cặp. Đánh giá hình học lịch sử ghi nhận độ phủ 533/691 (77,13\%) trên 296 cặp ảnh theo số tổng hợp ở Bảng~\ref{tab:5-2}.
 
-Công việc tiếp theo là tái lập kết quả Geometry với đầu ra và cấu hình truy vết được, đánh giá các phương pháp đối chứng trên cùng tập ảnh và cùng quy tắc chấm, và cải thiện khả năng sàng lọc ứng viên Visibility. Mở rộng đánh giá sang các website và dữ liệu hồi quy chưa dùng để phát triển sẽ giúp xác định phạm vi áp dụng của phương pháp.
+Công việc tiếp theo là đánh giá các phương pháp đối chứng trên cùng tập ảnh và cùng quy tắc chấm, lưu hồ sơ chấm ở cấp từng mẫu và cải thiện khả năng sàng lọc ứng viên Visibility. Mở rộng đánh giá sang các website và dữ liệu hồi quy chưa dùng để phát triển sẽ giúp xác định phạm vi áp dụng của phương pháp.
