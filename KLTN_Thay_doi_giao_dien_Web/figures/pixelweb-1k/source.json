@@ -1,0 +1,80 @@
+{
+  "dataset": "PixelWeb-1K",
+  "dataset_card": "https://huggingface.co/datasets/cyberalchemist/PixelWeb",
+  "paper": "https://arxiv.org/abs/2504.16419v2",
+  "dataset_license": "Apache-2.0",
+  "revision": "0d7bdc600fa0ecdec1179c0221425bf01e228a2b",
+  "archive": "https://huggingface.co/datasets/cyberalchemist/PixelWeb/blob/0d7bdc600fa0ecdec1179c0221425bf01e228a2b/pixelweb_1k/pixelweb_1k_annotated.tar.gz",
+  "published_archive_sha256": "177c31c820d90ec6874b8e4effb4ed2fdcbb4aac0654f7f5df6cc1d406b58187",
+  "bbox_format": "left, top, width, height (pixels)",
+  "box_indices_base": 0,
+  "samples": [
+    {
+      "id": "297",
+      "box_indices": [
+        2,
+        4,
+        5
+      ],
+      "files": {
+        "297-screenshot.png": {
+          "archive_member": "pixelweb_1k_annotated/297-screenshot.png",
+          "sha256": "81449ed3425c83cc2095c6267799ae0c779c841df73f44f14be3cd48ec0f8ad2"
+        },
+        "297-bbox.json": {
+          "archive_member": "pixelweb_1k_annotated/297-bbox.json",
+          "sha256": "48a49cd0b92c428354318682f36d54bb6ef2b87581b8eec0e908a51efecf79b6"
+        },
+        "297-class.json": {
+          "archive_member": "pixelweb_1k_annotated/297-class.json",
+          "sha256": "3cb2e7661963d5d7e842e08fac8a71ce4fd3ebb623c3509d9d10fc05b4e0a684"
+        }
+      },
+      "labels_below": [
+        5
+      ]
+    },
+    {
+      "id": "512",
+      "box_indices": [
+        9
+      ],
+      "files": {
+        "512-screenshot.png": {
+          "archive_member": "pixelweb_1k_annotated/512-screenshot.png",
+          "sha256": "1d096a67ea8e8166b6b6338ff35d3c73b1dfaf44c4c57dc35111222c8a38713f"
+        },
+        "512-bbox.json": {
+          "archive_member": "pixelweb_1k_annotated/512-bbox.json",
+          "sha256": "5b29f85a86a5c262840127009a45610b204bae21ad462e75aa0e17b0314c736b"
+        },
+        "512-class.json": {
+          "archive_member": "pixelweb_1k_annotated/512-class.json",
+          "sha256": "e3e99369be07caf72d067a34c9e096ab4c45f183343c2347d9ad975b18af1908"
+        }
+      }
+    },
+    {
+      "id": "991",
+      "box_indices": [
+        11,
+        13,
+        15
+      ],
+      "files": {
+        "991-screenshot.png": {
+          "archive_member": "pixelweb_1k_annotated/991-screenshot.png",
+          "sha256": "8fb268fc0ab7c5cd7dc9cb5df7b73d023082f9844b224ead7dafac0dc4275be2"
+        },
+        "991-bbox.json": {
+          "archive_member": "pixelweb_1k_annotated/991-bbox.json",
+          "sha256": "f763123b390f4da19f2cecdee4569d58137110181c1965af5407695547a47928"
+        },
+        "991-class.json": {
+          "archive_member": "pixelweb_1k_annotated/991-class.json",
+          "sha256": "23582c0fc11ec75a25e43573ba34fadd8f30b829387339447049bb3ffb779902"
+        }
+      }
+    }
+  ]
+}

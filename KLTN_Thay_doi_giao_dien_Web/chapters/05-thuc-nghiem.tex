@@ -24,7 +24,7 @@ Thực nghiệm được tổ chức ở hai cấp độ. Ở cấp độ thứ 
 
 \subsection{Bộ dữ liệu}
 
-\textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do Yang và cộng sự (2025) công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. \href{https://arxiv.org/html/2504.16419v2?utm_source=chatgpt.com}{arxiv.org}
+\textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do \href{https://arxiv.org/abs/2504.16419v2}{Yang và cộng sự (2025)} công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. Hình~\ref{fig:vi-du-pixelweb} minh họa cách chú thích hộp trên ba ảnh của bản phát hành công khai \textbf{PixelWeb-1K}.
 
 Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương được chuyển sang biểu diễn tọa độ tâm và kích thước chuẩn hóa theo kích thước ảnh. Tất cả phần tử được quy về một lớp chung là ui\_element. Sau tiền xử lý, dữ liệu gồm \textbf{9.997 ảnh hợp lệ}, được chia ngẫu nhiên theo ảnh với tỷ lệ mục tiêu 90\% huấn luyện và 10\% xác thực. Lượt chạy sử dụng \textbf{9.000 ảnh huấn luyện} và \textbf{997 ảnh xác thực}, trong đó tập xác thực có \textbf{22.032 hộp giới hạn được chú thích}.
 
@@ -79,6 +79,14 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
   \label{fig:vi-du-du-lieu-kiem-thu}
 \end{figure}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{figures/pixelweb-1k-examples.png}
+  \caption[Ba mẫu ảnh có chú thích hộp giới hạn từ PixelWeb-1K]{Ba mẫu 297, 512 và 991 từ \href{https://huggingface.co/datasets/cyberalchemist/PixelWeb/tree/0d7bdc600fa0ecdec1179c0221425bf01e228a2b/pixelweb_1k}{PixelWeb-1K} (Yang và cộng sự, 2025). Khung vàng và tên lớp thể hiện một số chú thích gốc của bộ dữ liệu.}
+  \label{fig:vi-du-pixelweb}
+\end{figure}
+
+\clearpage
 \subsection{Cấu hình thực nghiệm và phương pháp đối chiếu}
 
 \textbf{Tinh chỉnh bộ phát hiện.} YOLO26m được khởi tạo từ trọng số huấn luyện trước yolo26m.pt và tinh chỉnh trong \textbf{50 epoch} trên Kaggle với \textbf{hai GPU NVIDIA Tesla T4}. Cấu hình sử dụng kích thước đầu vào \textbf{640 px}, kích thước lô huấn luyện tổng \textbf{32 ảnh} và bộ tối ưu \textbf{AdamW} với tốc độ học ban đầu \textbf{0,002}. Checkpoint best.pt được đánh giá trên tập xác thực.
