@@ -64,3 +64,17 @@ Cài hai package đã khóa phiên bản rồi dùng [script đối chứng](../
     python tools/evaluate_pixelmatch_baseline.py --repo . --packages tools/pixelmatch --frozen results/paper-inputs --work results/pixelmatch-masks --output results/pixelmatch-baseline.json
 
 [Kết quả đã lưu](pixelmatch-baseline-results.json) ghi đủ chín tổ hợp gom vùng trên dev, cấu hình cố định và chỉ số test. Kết quả so sánh Geometry dùng tập đầu có dự đoán đã lưu. Bảng riêng của tập sau chỉ có kết quả Pixelmatch và chưa có đối chứng cho phương pháp Geometry. Các nhánh được so sánh trên dữ liệu đã quan sát, theo cùng split và phép chấm. Pixelmatch yêu cầu hai ảnh cùng kích thước và báo lỗi nếu không trùng.
+
+## Độ nhạy với IoU và CCR
+
+[CSV độ nhạy](paper-overlap-sensitivity.csv) ghi 25 tổ hợp cho mỗi nhánh trên dev. IoU được tăng từ 0,10 đến 0,50 và CCR từ 0,30 đến 0,70, theo bước 0,10. Dự đoán và phạm vi dữ liệu giữ cố định trong toàn bộ phép đối chiếu. Geometry dùng hồ sơ lượt kiểm tra tập đầu, Content dùng dự đoán OCR đã lưu và Visibility dùng Regions. Trên test, chỉ báo kết quả theo cặp ngưỡng IoU 0,30 và CCR 0,50 đã dùng trong báo cáo.
+
+| Nhánh | Khoảng độ phủ trên dev | Khoảng Precision trên dev | Khoảng Recall trên dev |
+|---|---:|---:|---:|
+| Geometry tập đầu | 55,00–76,25% | 11,61–15,86% | 51,25–70,00% |
+| Content | 74,07–77,78% | 14,50–15,27% | 70,37–74,07% |
+| Visibility | 77,27–78,79% | 12,14–12,38% | 75,76–77,27% |
+
+Giữ cặp ngưỡng 0,30/0,50 để đối chiếu với đánh giá trước đây. Lưới này cho biết độ nhạy của phép chấm, còn tác động của ngưỡng phát hiện, WBF và đối sánh văn bản cần thay cấu hình tạo dự đoán.
+
+    python tools/sweep_paper_overlap.py --frozen results/paper-inputs --output results/paper-overlap-sensitivity.csv
