@@ -76,7 +76,9 @@ Chi phí ghép có thể kết hợp vị trí, kích thước, nội dung văn 
 \label{eq:assignment-gap}
 \end{equation}
 
-Với cùng một cấu hình tính chi phí, giá trị \(\Delta_{ij}\) nhỏ cho thấy vẫn có phương án thay thế với chi phí gần tương đương. Giá trị lớn hơn cho thấy việc loại cặp đã chọn làm chi phí tổng thể tăng nhiều hơn. Kết quả đối sánh và thông tin về độ ổn định của cặp ghép là cơ sở để hệ thống khoanh vùng thay đổi và để người kiểm thử truy vết các trường hợp cần rà soát.
+Với cùng một cấu hình tính chi phí, giá trị \(\Delta_{ij}\) nhỏ cho thấy vẫn có phương án thay thế với chi phí gần tương đương. Giá trị lớn hơn cho thấy việc loại cặp đã chọn làm chi phí tổng thể tăng nhiều hơn. Giá trị này biểu thị độ nhạy của lời giải đối với hàm chi phí hiện hành. Muốn dùng \(\Delta_{ij}\) để dự báo cặp ghép sai, cần đối chiếu với nhãn đúng sai ở cấp phần tử.
+
+Với \(N=m+n\) là số hàng của ma trận mở rộng, mô hình chi phí của một lần giải gán dày kiểu Hungarian là \(O(N^3)\) thời gian và \(O(N^2)\) bộ nhớ cho ma trận. Mã triển khai dùng biến thể Jonker--Volgenant của SciPy. Sau khi giải lần đầu để có \(J^*\), mã sao chép ma trận và giải lại cho từng cạnh bị cấm. Với \(k\) cạnh cần kiểm tra, các lượt giải chiếm \(O((k+1)N^3)\) theo mô hình trên, cùng \(O(kN^2)\) thao tác sao chép. Mỗi lượt chỉ giữ một bản sao. Có thể giải riêng các thành phần liên thông của đồ thị cạnh thật hợp lệ khi các thành phần độc lập và chi phí bỏ ghép vẫn tách theo phần tử. Phép đo từng lượt giải được báo ở Mục~\ref{sec:geometry-solver-timing}.
 
 \section{Độ đo đánh giá}
 

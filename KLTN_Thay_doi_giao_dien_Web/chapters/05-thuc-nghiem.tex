@@ -54,23 +54,44 @@ Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương đư�
     \textbf{Chỉ số} & \textbf{Tập đầu} & \textbf{Tập sau} \\
     \midrule
     Website theo hostname & 72 & 109 \\
-    Bản ghi chèn có nhãn Geometry & 131 & 165 \\
+    Kích thước ảnh trước và sau (px) & \(1536\times826\) & \(1536\times826\) \\
+    Bản ghi chèn Geometry & 131 & 165 \\
+    Vùng chú thích Geometry & 270 & 421 \\
     Vùng Geometry dùng hộp DOM dự phòng & 8 & 21 \\
     Vùng Geometry có nhiều nhãn & 13 & 0 \\
-    Cặp có nhiều vùng Geometry & 52 & 72 \\
+    Cặp có nhiều vùng Geometry & 52 (39,69\%) & 72 (43,64\%) \\
     Cặp có nhiều loại nhãn vùng & 18 & 49 \\
     Cặp có nhiều bản ghi chèn thay đổi & 12 & 55 \\
-    Bản ghi chèn thay đổi hình học & 131 & 165 \\
-    Bản ghi đo được độ dịch tâm từ DOM & 21 & 60 \\
+    Vùng Geometry có selector trùng đích chèn & 266 & 418 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 Hai tập Geometry gồm các cặp có nhãn hình học trong dải mã 000–500 và 502–1005. Tất cả ảnh trong hai tập có kích thước \(1536\times826\) px. Website được đếm theo hostname trong URL, bỏ tiền tố \texttt{www.}. Hai tập có hai hostname chung. Các lượt đánh giá nội dung văn bản và trạng thái hiển thị dùng cùng 500 cặp đầu tiên (000–499), có giao với tập Geometry thứ nhất.
 
-Metadata ghi 296 sự kiện theo đơn vị \textbf{bản ghi chèn có nhãn hình học}. Nhãn chuẩn ghi 691 vùng hình học. Một bản ghi có thể sinh nhiều vùng. Ở mẫu Britannica, G0 và G1 đánh dấu hai vị trí của cùng một nút. Khi không tìm được sai khác điểm ảnh để xác định vùng, bộ nhãn có thể dùng hộp DOM dự phòng. Độ phủ trong nghiên cứu tính theo vùng chú thích. Ánh xạ từng vùng về sự kiện và độ đồng thuận giữa người chú thích chưa được kiểm chứng.
+Metadata ghi \textbf{296 lần chèn Geometry}, mỗi cặp có đúng một bản ghi Geometry, và bộ nhãn có \textbf{691 vùng}. Khóa luận nguồn mô tả việc sinh hộp nhãn từ sai khác điểm ảnh bên trong phần tử chịu tác động, sau đó kiểm tra trực quan trên hai ảnh và chỉnh các hộp bất thường \cite[Mục 3.1.2]{linh2026}. Hồ sơ lưu không ghi người kiểm tra trên từng mẫu. Trường \texttt{fallback} đánh dấu vùng dùng hộp DOM khi không tìm được sai khác điểm ảnh. Một lần chèn có thể tạo nhiều vùng. Ở mẫu Britannica 031, G0 và G1 đánh dấu vị trí trước và sau của cùng một nút dịch chuyển. Trong toàn tập, 684/691 vùng có selector trùng nguyên văn với selector đích của bản ghi Geometry tương ứng. Kiểm tra này đối chiếu chuỗi selector. Tập nhãn vẫn thiếu ID sự kiện đã kiểm duyệt cho từng vùng, nên độ phủ trong nghiên cứu được tính theo vùng.
 
-Mức dịch tâm trên DOM được tính cho 21/131 bản ghi chèn của tập đầu và 60/165 của tập sau. Các bản ghi này có selector khớp duy nhất ở hai phía, hộp hợp lệ và cùng vị trí cuộn. Trung vị dịch tâm là 30 px ở mỗi nhóm. Khoảng tứ phân vị là 15–50 px ở tập đầu và 20,73–40 px ở tập sau. Những khoảng này mô tả các bản ghi đo được.
+Mức dịch tâm trên DOM được tính cho các bản ghi có selector khớp duy nhất ở hai phía, hộp hợp lệ và cùng vị trí cuộn. Bảng~\ref{tab:geometry-dom-distribution} mô tả 21/131 bản ghi chèn của tập đầu và 60/165 của tập sau. Với các mẫu đo được, thẻ \texttt{div} xuất hiện nhiều nhất ở hai tập (8 và 29 bản ghi), tiếp theo theo số lượng ở tập sau là \texttt{li} (12 bản ghi). Phân bố này chỉ mô tả nhóm đủ điều kiện đo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dịch tâm và đổi kích thước trên phần bản ghi Geometry đo được bằng DOM.}
+  \label{tab:geometry-dom-distribution}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+    \toprule
+    \textbf{Chỉ số} & \textbf{Tập đầu} & \textbf{Tập sau} \\
+    \midrule
+    Bản ghi đo được / tổng số bản ghi Geometry & 21/131 & 60/165 \\
+    Dịch tâm 0–8 px & 3 & 3 \\
+    Dịch tâm trên 8 đến 32 px & 11 & 32 \\
+    Dịch tâm trên 32 đến 100 px & 3 & 24 \\
+    Dịch tâm trên 100 px & 4 & 1 \\
+    Trung vị dịch tâm và khoảng tứ phân vị (px) & 30 (15–50) & 30 (20,73–40) \\
+    Rộng hoặc cao thay đổi ít nhất 1 px & 3 & 11 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ dữ liệu. Kiểu hiển thị được đưa vào hình để phân biệt với ba loại thay đổi được chấm trong nghiên cứu.
 
@@ -429,6 +450,29 @@ Trên 382 cặp test, tái sử dụng các cặp Geometry đủ điều kiện 
 Thời gian trong Bảng~\ref{tab:5-8} bao gồm \textbf{đọc ảnh và JSON phát hiện, đối sánh phần tử và tạo đầu ra định vị}. Phạm vi đo bắt đầu sau khi đã có kết quả nhận diện từ YOLO26, OCR và OpenCV, nên mức giảm áp dụng cho phần xử lý sau nhận diện.
 
 Lượt đo dùng bốn worker. Hồ sơ hiện có ghi số worker, song thiếu thông tin phần cứng đủ để đối chiếu thời gian với các hệ thống khác.
+
+\subsubsection*{Thời gian giải lại phép gán khi tính độ ổn định}
+\label{sec:geometry-solver-timing}
+
+Phép đo riêng dùng 97 cặp test của tập Geometry đầu, trên một worker CPU và đầu vào phát hiện đã lưu. Có 1.245 cạnh được giải lại để tính \(\Delta_{ij}\), trung vị 11 cạnh mỗi cặp ảnh. Trung vị số hàng của ma trận gán mở rộng là 25. Bảng~\ref{tab:geometry-solver-timing} ghi thời gian trong hàm giải SciPy và thời gian suy luận Geometry sau khi đã giải mã ảnh và đọc hộp. Các lần giải thêm chiếm 1,99\% tổng thời gian suy luận đã đo. Số đo này chỉ tính thời gian bên trong hàm giải, còn thao tác sao chép ma trận và tính hiệu chi phí nằm trong tổng thời gian suy luận. Vì thế, đây là phần thời gian đo được trực tiếp của các lần giải lại.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thời gian đối sánh Geometry trên 97 cặp test với đầu vào đã lưu (ms/cặp).}
+  \label{tab:geometry-solver-timing}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{Phần đo} & \textbf{Trung bình} & \textbf{Trung vị} & \textbf{p95} \\
+    \midrule
+    Giải gán lần đầu & 0,092 & 0,043 & 0,184 \\
+    Các lần giải lại khi cấm cạnh & 4,761 & 0,294 & 5,245 \\
+    Toàn bộ suy luận Geometry trong bộ nhớ & 239,549 & 160,519 & 595,397 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cặp 276 có ma trận 178 hàng và 77 cạnh cần kiểm tra. Riêng các lần giải lại của cặp này mất 382,6 ms ở lượt đo trong bảng và 430,4 ms ở lượt lặp. Lượt lặp có cùng kích thước ma trận và số cạnh cần kiểm tra trên tất cả 97 cặp. Tỷ lệ thời gian giải lại trên tổng thời gian suy luận trong lượt lặp là 2,19\%. Kết quả cho thấy chi phí ở một số cặp nhiều phần tử có thể lớn hơn đáng kể so với trung vị.
 
 \section{Tóm tắt kết quả thực nghiệm}
 
