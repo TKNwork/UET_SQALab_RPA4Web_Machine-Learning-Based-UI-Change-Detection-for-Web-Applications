@@ -1,0 +1,8955 @@
+{
+  "meta_sha256": "8be8c4cd4920c2cd967ffed1e4a281da6cdacb6e2a7da571b91a7f16f4e082f2",
+  "anchors": {
+    "all": {
+      "pairs": 500,
+      "pairs_with_lock": 500,
+      "locked_pairs": 10734,
+      "matched_pairs": 16705
+    },
+    "geometry_first": {
+      "pairs": 131,
+      "pairs_with_lock": 131,
+      "locked_pairs": 2701,
+      "matched_pairs": 4267
+    },
+    "dev": {
+      "pairs": 34,
+      "pairs_with_lock": 34,
+      "locked_pairs": 752,
+      "matched_pairs": 1125
+    },
+    "test": {
+      "pairs": 97,
+      "pairs_with_lock": 97,
+      "locked_pairs": 1949,
+      "matched_pairs": 3142
+    }
+  },
+  "characters": {
+    "vietnamese_markers": {
+      "seen": 309,
+      "locked": 116
+    },
+    "cjk_characters": {
+      "seen": 57,
+      "locked": 16
+    }
+  },
+  "coverage": {
+    "geometry_first": {
+      "image_pair_anchors": {
+        "locked": {
+          "regions": 270,
+          "full": 158,
+          "without_anchors": 158
+        },
+        "none": {
+          "regions": 0,
+          "full": 0,
+          "without_anchors": 0
+        }
+      },
+      "ocr_in_region": {
+        "observed": {
+          "regions": 211,
+          "full": 136,
+          "without_anchors": 136
+        },
+        "absent": {
+          "regions": 59,
+          "full": 22,
+          "without_anchors": 22
+        }
+      },
+      "ocr_repetition": {
+        "repeated": {
+          "regions": 45,
+          "full": 22,
+          "without_anchors": 22
+        },
+        "unique": {
+          "regions": 154,
+          "full": 106,
+          "without_anchors": 106
+        },
+        "unavailable": {
+          "regions": 71,
+          "full": 30,
+          "without_anchors": 30
+        }
+      }
+    },
+    "dev": {
+      "image_pair_anchors": {
+        "locked": {
+          "regions": 80,
+          "full": 51,
+          "without_anchors": 51
+        },
+        "none": {
+          "regions": 0,
+          "full": 0,
+          "without_anchors": 0
+        }
+      },
+      "ocr_in_region": {
+        "observed": {
+          "regions": 67,
+          "full": 48,
+          "without_anchors": 48
+        },
+        "absent": {
+          "regions": 13,
+          "full": 3,
+          "without_anchors": 3
+        }
+      },
+      "ocr_repetition": {
+        "repeated": {
+          "regions": 19,
+          "full": 10,
+          "without_anchors": 10
+        },
+        "unique": {
+          "regions": 46,
+          "full": 37,
+          "without_anchors": 37
+        },
+        "unavailable": {
+          "regions": 15,
+          "full": 4,
+          "without_anchors": 4
+        }
+      }
+    },
+    "test": {
+      "image_pair_anchors": {
+        "locked": {
+          "regions": 190,
+          "full": 107,
+          "without_anchors": 107
+        },
+        "none": {
+          "regions": 0,
+          "full": 0,
+          "without_anchors": 0
+        }
+      },
+      "ocr_in_region": {
+        "observed": {
+          "regions": 144,
+          "full": 88,
+          "without_anchors": 88
+        },
+        "absent": {
+          "regions": 46,
+          "full": 19,
+          "without_anchors": 19
+        }
+      },
+      "ocr_repetition": {
+        "repeated": {
+          "regions": 26,
+          "full": 12,
+          "without_anchors": 12
+        },
+        "unique": {
+          "regions": 108,
+          "full": 69,
+          "without_anchors": 69
+        },
+        "unavailable": {
+          "regions": 56,
+          "full": 26,
+          "without_anchors": 26
+        }
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "sample": "000",
+      "locked": 28,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 8,
+        "locked": 3
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "001",
+      "locked": 37,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 12,
+        "locked": 3
+      }
+    },
+    {
+      "sample": "002",
+      "locked": 32,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 8,
+        "locked": 3
+      }
+    },
+    {
+      "sample": "003",
+      "locked": 45,
+      "matched": 56,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "004",
+      "locked": 43,
+      "matched": 54,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "005",
+      "locked": 57,
+      "matched": 79,
+      "vietnamese_markers": {
+        "seen": 2,
+        "locked": 1
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "006",
+      "locked": 56,
+      "matched": 68,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "007",
+      "locked": 36,
+      "matched": 53,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "008",
+      "locked": 38,
+      "matched": 60,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "009",
+      "locked": 38,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "010",
+      "locked": 20,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "011",
+      "locked": 17,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "012",
+      "locked": 22,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "013",
+      "locked": 69,
+      "matched": 103,
+      "vietnamese_markers": {
+        "seen": 1,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "014",
+      "locked": 14,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "015",
+      "locked": 27,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "016",
+      "locked": 19,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "017",
+      "locked": 20,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "018",
+      "locked": 21,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "019",
+      "locked": 3,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "020",
+      "locked": 7,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "021",
+      "locked": 8,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "022",
+      "locked": 5,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "023",
+      "locked": 8,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "024",
+      "locked": 18,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "025",
+      "locked": 20,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 2,
+        "locked": 1
+      }
+    },
+    {
+      "sample": "026",
+      "locked": 10,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "027",
+      "locked": 4,
+      "matched": 7,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "028",
+      "locked": 7,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "029",
+      "locked": 27,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "030",
+      "locked": 24,
+      "matched": 48,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "031",
+      "locked": 25,
+      "matched": 48,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "032",
+      "locked": 35,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 5,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "033",
+      "locked": 19,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "034",
+      "locked": 25,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "035",
+      "locked": 36,
+      "matched": 55,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "036",
+      "locked": 29,
+      "matched": 41,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "037",
+      "locked": 22,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "038",
+      "locked": 15,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 6,
+        "locked": 3
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "039",
+      "locked": 21,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 6,
+        "locked": 3
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "040",
+      "locked": 19,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 6,
+        "locked": 3
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "041",
+      "locked": 12,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "042",
+      "locked": 14,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "043",
+      "locked": 20,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 6,
+        "locked": 3
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "044",
+      "locked": 10,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "045",
+      "locked": 10,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "046",
+      "locked": 6,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "047",
+      "locked": 61,
+      "matched": 75,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "048",
+      "locked": 65,
+      "matched": 89,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "049",
+      "locked": 61,
+      "matched": 84,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 1,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "050",
+      "locked": 47,
+      "matched": 71,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "051",
+      "locked": 62,
+      "matched": 86,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "052",
+      "locked": 38,
+      "matched": 44,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "053",
+      "locked": 22,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "054",
+      "locked": 10,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "055",
+      "locked": 25,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "056",
+      "locked": 16,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "057",
+      "locked": 27,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "058",
+      "locked": 15,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "059",
+      "locked": 18,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "060",
+      "locked": 6,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "061",
+      "locked": 16,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "062",
+      "locked": 15,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 6,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 7,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 8,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 9,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "063",
+      "locked": 9,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "064",
+      "locked": 8,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "065",
+      "locked": 2,
+      "matched": 5,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "066",
+      "locked": 12,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "067",
+      "locked": 13,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "068",
+      "locked": 21,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "069",
+      "locked": 7,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "070",
+      "locked": 48,
+      "matched": 54,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "071",
+      "locked": 4,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "072",
+      "locked": 21,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "073",
+      "locked": 23,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "074",
+      "locked": 23,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "075",
+      "locked": 20,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "076",
+      "locked": 10,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "077",
+      "locked": 14,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "078",
+      "locked": 11,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "079",
+      "locked": 12,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "080",
+      "locked": 22,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "081",
+      "locked": 32,
+      "matched": 43,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "082",
+      "locked": 14,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "083",
+      "locked": 15,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "084",
+      "locked": 26,
+      "matched": 43,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "085",
+      "locked": 18,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "086",
+      "locked": 27,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "087",
+      "locked": 13,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "088",
+      "locked": 12,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "089",
+      "locked": 5,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "090",
+      "locked": 16,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "091",
+      "locked": 7,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "092",
+      "locked": 13,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "093",
+      "locked": 15,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "094",
+      "locked": 13,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 17,
+        "locked": 6
+      },
+      "cjk_characters": {
+        "seen": 2,
+        "locked": 1
+      }
+    },
+    {
+      "sample": "095",
+      "locked": 17,
+      "matched": 48,
+      "vietnamese_markers": {
+        "seen": 19,
+        "locked": 7
+      },
+      "cjk_characters": {
+        "seen": 2,
+        "locked": 1
+      }
+    },
+    {
+      "sample": "096",
+      "locked": 10,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 28,
+        "locked": 5
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "097",
+      "locked": 17,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 19,
+        "locked": 7
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "098",
+      "locked": 13,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 17,
+        "locked": 6
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "099",
+      "locked": 12,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 12,
+        "locked": 5
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "100",
+      "locked": 42,
+      "matched": 56,
+      "vietnamese_markers": {
+        "seen": 66,
+        "locked": 30
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "101",
+      "locked": 13,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 12,
+        "locked": 6
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "102",
+      "locked": 15,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 27,
+        "locked": 8
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "103",
+      "locked": 40,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "104",
+      "locked": 32,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "105",
+      "locked": 40,
+      "matched": 50,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "106",
+      "locked": 15,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "107",
+      "locked": 22,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "108",
+      "locked": 41,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "109",
+      "locked": 42,
+      "matched": 50,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "110",
+      "locked": 25,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "111",
+      "locked": 15,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "112",
+      "locked": 16,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "113",
+      "locked": 22,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "114",
+      "locked": 15,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "115",
+      "locked": 12,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "116",
+      "locked": 18,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "117",
+      "locked": 27,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "118",
+      "locked": 21,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "119",
+      "locked": 20,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "120",
+      "locked": 45,
+      "matched": 55,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "121",
+      "locked": 46,
+      "matched": 55,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "122",
+      "locked": 7,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "123",
+      "locked": 7,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "124",
+      "locked": 5,
+      "matched": 8,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "125",
+      "locked": 14,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "126",
+      "locked": 8,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "127",
+      "locked": 14,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "128",
+      "locked": 15,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "129",
+      "locked": 4,
+      "matched": 6,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "130",
+      "locked": 17,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "131",
+      "locked": 17,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "132",
+      "locked": 20,
+      "matched": 72,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "133",
+      "locked": 32,
+      "matched": 114,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "134",
+      "locked": 43,
+      "matched": 63,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "135",
+      "locked": 28,
+      "matched": 82,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "136",
+      "locked": 16,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "137",
+      "locked": 29,
+      "matched": 54,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "138",
+      "locked": 16,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "139",
+      "locked": 31,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "140",
+      "locked": 26,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "141",
+      "locked": 15,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "142",
+      "locked": 20,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "143",
+      "locked": 18,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "144",
+      "locked": 22,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "145",
+      "locked": 22,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "146",
+      "locked": 23,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "147",
+      "locked": 34,
+      "matched": 47,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "148",
+      "locked": 47,
+      "matched": 77,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "149",
+      "locked": 36,
+      "matched": 48,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "150",
+      "locked": 35,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "151",
+      "locked": 20,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "152",
+      "locked": 34,
+      "matched": 44,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "153",
+      "locked": 68,
+      "matched": 85,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "154",
+      "locked": 38,
+      "matched": 44,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "155",
+      "locked": 33,
+      "matched": 46,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "156",
+      "locked": 27,
+      "matched": 41,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "157",
+      "locked": 32,
+      "matched": 45,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "158",
+      "locked": 31,
+      "matched": 41,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "159",
+      "locked": 37,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "160",
+      "locked": 28,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "161",
+      "locked": 21,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "162",
+      "locked": 30,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "163",
+      "locked": 22,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "164",
+      "locked": 36,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "165",
+      "locked": 43,
+      "matched": 51,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "166",
+      "locked": 22,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "167",
+      "locked": 18,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "168",
+      "locked": 21,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "169",
+      "locked": 6,
+      "matched": 6,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "170",
+      "locked": 5,
+      "matched": 6,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "171",
+      "locked": 17,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "172",
+      "locked": 16,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "173",
+      "locked": 19,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "174",
+      "locked": 30,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "175",
+      "locked": 16,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "176",
+      "locked": 15,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "177",
+      "locked": 16,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "178",
+      "locked": 15,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "179",
+      "locked": 27,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "180",
+      "locked": 23,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "181",
+      "locked": 22,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "182",
+      "locked": 17,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "183",
+      "locked": 14,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "184",
+      "locked": 25,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "185",
+      "locked": 25,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "186",
+      "locked": 12,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "187",
+      "locked": 29,
+      "matched": 65,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "188",
+      "locked": 29,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "189",
+      "locked": 25,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "190",
+      "locked": 15,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "191",
+      "locked": 9,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "192",
+      "locked": 5,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "193",
+      "locked": 6,
+      "matched": 7,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "194",
+      "locked": 26,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "195",
+      "locked": 24,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "196",
+      "locked": 16,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "197",
+      "locked": 9,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "198",
+      "locked": 14,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "199",
+      "locked": 17,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "200",
+      "locked": 10,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "201",
+      "locked": 45,
+      "matched": 76,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "202",
+      "locked": 40,
+      "matched": 62,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "203",
+      "locked": 29,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "204",
+      "locked": 45,
+      "matched": 76,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "205",
+      "locked": 62,
+      "matched": 88,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "206",
+      "locked": 50,
+      "matched": 88,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "207",
+      "locked": 59,
+      "matched": 90,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "208",
+      "locked": 31,
+      "matched": 70,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "209",
+      "locked": 33,
+      "matched": 60,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "210",
+      "locked": 9,
+      "matched": 13,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "211",
+      "locked": 10,
+      "matched": 13,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "212",
+      "locked": 10,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "213",
+      "locked": 12,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "214",
+      "locked": 4,
+      "matched": 13,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "215",
+      "locked": 13,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "216",
+      "locked": 14,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "217",
+      "locked": 22,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "218",
+      "locked": 12,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "219",
+      "locked": 23,
+      "matched": 47,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "220",
+      "locked": 5,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "221",
+      "locked": 11,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "222",
+      "locked": 26,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "223",
+      "locked": 12,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "224",
+      "locked": 24,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "225",
+      "locked": 16,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "226",
+      "locked": 9,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "227",
+      "locked": 20,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "228",
+      "locked": 16,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "229",
+      "locked": 16,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "230",
+      "locked": 15,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "231",
+      "locked": 21,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "232",
+      "locked": 18,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "233",
+      "locked": 16,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "234",
+      "locked": 16,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "235",
+      "locked": 11,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "236",
+      "locked": 20,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "237",
+      "locked": 14,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "238",
+      "locked": 18,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "239",
+      "locked": 11,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "240",
+      "locked": 16,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "241",
+      "locked": 11,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "242",
+      "locked": 17,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "243",
+      "locked": 37,
+      "matched": 52,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "244",
+      "locked": 23,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "245",
+      "locked": 15,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "246",
+      "locked": 23,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "247",
+      "locked": 23,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "248",
+      "locked": 36,
+      "matched": 45,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "249",
+      "locked": 30,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "250",
+      "locked": 18,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "251",
+      "locked": 18,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "252",
+      "locked": 21,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "253",
+      "locked": 22,
+      "matched": 41,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 6,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 7,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 8,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 9,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 10,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 11,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 12,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "254",
+      "locked": 21,
+      "matched": 41,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "255",
+      "locked": 20,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 6,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 7,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 8,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "256",
+      "locked": 23,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "257",
+      "locked": 22,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "258",
+      "locked": 22,
+      "matched": 33,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "259",
+      "locked": 10,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "260",
+      "locked": 9,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "261",
+      "locked": 21,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "262",
+      "locked": 24,
+      "matched": 45,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "263",
+      "locked": 29,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "264",
+      "locked": 27,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "265",
+      "locked": 14,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "266",
+      "locked": 19,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "267",
+      "locked": 17,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "268",
+      "locked": 21,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "269",
+      "locked": 40,
+      "matched": 54,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "270",
+      "locked": 10,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "271",
+      "locked": 21,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "272",
+      "locked": 23,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "273",
+      "locked": 13,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "274",
+      "locked": 14,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "275",
+      "locked": 15,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "276",
+      "locked": 24,
+      "matched": 58,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "277",
+      "locked": 13,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "278",
+      "locked": 17,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "279",
+      "locked": 14,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "280",
+      "locked": 13,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "281",
+      "locked": 19,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "282",
+      "locked": 18,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "283",
+      "locked": 11,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "284",
+      "locked": 20,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "285",
+      "locked": 18,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "286",
+      "locked": 12,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "287",
+      "locked": 17,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "288",
+      "locked": 43,
+      "matched": 55,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "289",
+      "locked": 43,
+      "matched": 56,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "290",
+      "locked": 11,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "291",
+      "locked": 38,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "292",
+      "locked": 34,
+      "matched": 55,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "293",
+      "locked": 5,
+      "matched": 5,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "294",
+      "locked": 37,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "295",
+      "locked": 25,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "296",
+      "locked": 35,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "297",
+      "locked": 14,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "298",
+      "locked": 6,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "299",
+      "locked": 9,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "300",
+      "locked": 9,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "301",
+      "locked": 13,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "302",
+      "locked": 14,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "303",
+      "locked": 14,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "304",
+      "locked": 29,
+      "matched": 44,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "305",
+      "locked": 26,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "306",
+      "locked": 12,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "307",
+      "locked": 12,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "308",
+      "locked": 31,
+      "matched": 42,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "309",
+      "locked": 33,
+      "matched": 47,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "310",
+      "locked": 26,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "311",
+      "locked": 11,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "312",
+      "locked": 64,
+      "matched": 106,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "313",
+      "locked": 62,
+      "matched": 98,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "314",
+      "locked": 67,
+      "matched": 109,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "315",
+      "locked": 62,
+      "matched": 105,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "316",
+      "locked": 26,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "317",
+      "locked": 22,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "318",
+      "locked": 24,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "319",
+      "locked": 28,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "320",
+      "locked": 28,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "321",
+      "locked": 23,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "322",
+      "locked": 48,
+      "matched": 62,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "323",
+      "locked": 25,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "324",
+      "locked": 53,
+      "matched": 63,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "325",
+      "locked": 54,
+      "matched": 64,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "326",
+      "locked": 43,
+      "matched": 50,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "327",
+      "locked": 46,
+      "matched": 51,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "328",
+      "locked": 62,
+      "matched": 77,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "329",
+      "locked": 64,
+      "matched": 78,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "330",
+      "locked": 65,
+      "matched": 101,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "331",
+      "locked": 56,
+      "matched": 102,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 2,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "332",
+      "locked": 16,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "333",
+      "locked": 36,
+      "matched": 39,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "334",
+      "locked": 4,
+      "matched": 6,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "335",
+      "locked": 6,
+      "matched": 6,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "336",
+      "locked": 16,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "337",
+      "locked": 16,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "338",
+      "locked": 18,
+      "matched": 49,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "339",
+      "locked": 16,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "340",
+      "locked": 8,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "341",
+      "locked": 10,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "342",
+      "locked": 5,
+      "matched": 13,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "343",
+      "locked": 24,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "344",
+      "locked": 22,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "345",
+      "locked": 21,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "346",
+      "locked": 5,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "347",
+      "locked": 6,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "348",
+      "locked": 8,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "349",
+      "locked": 8,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "350",
+      "locked": 5,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "351",
+      "locked": 7,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "352",
+      "locked": 6,
+      "matched": 6,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "353",
+      "locked": 9,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "354",
+      "locked": 6,
+      "matched": 9,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "355",
+      "locked": 2,
+      "matched": 4,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "356",
+      "locked": 3,
+      "matched": 9,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "357",
+      "locked": 39,
+      "matched": 48,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "358",
+      "locked": 35,
+      "matched": 47,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "359",
+      "locked": 27,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "360",
+      "locked": 26,
+      "matched": 47,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "361",
+      "locked": 16,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "362",
+      "locked": 44,
+      "matched": 61,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "363",
+      "locked": 37,
+      "matched": 53,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "364",
+      "locked": 44,
+      "matched": 60,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "365",
+      "locked": 23,
+      "matched": 52,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 6,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 7,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 8,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 9,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "366",
+      "locked": 16,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "367",
+      "locked": 28,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "368",
+      "locked": 25,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 6,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 7,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 8,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 9,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 10,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 11,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 12,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 13,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 14,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "369",
+      "locked": 10,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "370",
+      "locked": 37,
+      "matched": 80,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "371",
+      "locked": 27,
+      "matched": 77,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "372",
+      "locked": 22,
+      "matched": 71,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "373",
+      "locked": 30,
+      "matched": 61,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "374",
+      "locked": 26,
+      "matched": 63,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "375",
+      "locked": 14,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "376",
+      "locked": 15,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "377",
+      "locked": 51,
+      "matched": 60,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "378",
+      "locked": 6,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "379",
+      "locked": 5,
+      "matched": 7,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "380",
+      "locked": 38,
+      "matched": 45,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "381",
+      "locked": 38,
+      "matched": 44,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "382",
+      "locked": 16,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "383",
+      "locked": 16,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "384",
+      "locked": 12,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "385",
+      "locked": 17,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "386",
+      "locked": 15,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "387",
+      "locked": 17,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "388",
+      "locked": 28,
+      "matched": 37,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "389",
+      "locked": 28,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "390",
+      "locked": 30,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "391",
+      "locked": 28,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "392",
+      "locked": 7,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "393",
+      "locked": 6,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "394",
+      "locked": 7,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "395",
+      "locked": 7,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "396",
+      "locked": 6,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "397",
+      "locked": 5,
+      "matched": 8,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 1,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "398",
+      "locked": 8,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 4,
+        "locked": 2
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "399",
+      "locked": 6,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "400",
+      "locked": 18,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "401",
+      "locked": 17,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "402",
+      "locked": 47,
+      "matched": 56,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "403",
+      "locked": 47,
+      "matched": 54,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "404",
+      "locked": 42,
+      "matched": 53,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "405",
+      "locked": 24,
+      "matched": 34,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "406",
+      "locked": 26,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "407",
+      "locked": 8,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "408",
+      "locked": 6,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "409",
+      "locked": 11,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "410",
+      "locked": 31,
+      "matched": 61,
+      "vietnamese_markers": {
+        "seen": 6,
+        "locked": 3
+      },
+      "cjk_characters": {
+        "seen": 2,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "411",
+      "locked": 34,
+      "matched": 50,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "412",
+      "locked": 33,
+      "matched": 51,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "413",
+      "locked": 8,
+      "matched": 12,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "414",
+      "locked": 12,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "415",
+      "locked": 5,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "416",
+      "locked": 13,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "417",
+      "locked": 11,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "418",
+      "locked": 11,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "419",
+      "locked": 11,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "420",
+      "locked": 11,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "421",
+      "locked": 11,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "422",
+      "locked": 24,
+      "matched": 46,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "423",
+      "locked": 7,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "424",
+      "locked": 10,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "425",
+      "locked": 11,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "426",
+      "locked": 13,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "427",
+      "locked": 19,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "428",
+      "locked": 17,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "429",
+      "locked": 16,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "430",
+      "locked": 8,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "431",
+      "locked": 2,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "432",
+      "locked": 5,
+      "matched": 9,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "433",
+      "locked": 10,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "434",
+      "locked": 19,
+      "matched": 30,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "435",
+      "locked": 45,
+      "matched": 92,
+      "vietnamese_markers": {
+        "seen": 16,
+        "locked": 5
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "436",
+      "locked": 58,
+      "matched": 110,
+      "vietnamese_markers": {
+        "seen": 16,
+        "locked": 8
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "437",
+      "locked": 47,
+      "matched": 90,
+      "vietnamese_markers": {
+        "seen": 16,
+        "locked": 4
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "438",
+      "locked": 42,
+      "matched": 81,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "439",
+      "locked": 7,
+      "matched": 13,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "440",
+      "locked": 15,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "441",
+      "locked": 19,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "442",
+      "locked": 9,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "443",
+      "locked": 13,
+      "matched": 15,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "444",
+      "locked": 28,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "445",
+      "locked": 21,
+      "matched": 36,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "446",
+      "locked": 16,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "447",
+      "locked": 6,
+      "matched": 11,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "448",
+      "locked": 13,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "449",
+      "locked": 23,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "450",
+      "locked": 24,
+      "matched": 29,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "451",
+      "locked": 16,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "452",
+      "locked": 12,
+      "matched": 20,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 2,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 3,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 4,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 5,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "453",
+      "locked": 16,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "454",
+      "locked": 6,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "455",
+      "locked": 7,
+      "matched": 9,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "456",
+      "locked": 6,
+      "matched": 9,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "457",
+      "locked": 8,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "458",
+      "locked": 30,
+      "matched": 50,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "459",
+      "locked": 30,
+      "matched": 50,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "460",
+      "locked": 29,
+      "matched": 47,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "461",
+      "locked": 14,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "462",
+      "locked": 29,
+      "matched": 40,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "463",
+      "locked": 22,
+      "matched": 43,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "464",
+      "locked": 13,
+      "matched": 64,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "465",
+      "locked": 10,
+      "matched": 62,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "466",
+      "locked": 14,
+      "matched": 64,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "467",
+      "locked": 13,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "468",
+      "locked": 12,
+      "matched": 38,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "469",
+      "locked": 14,
+      "matched": 28,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "470",
+      "locked": 24,
+      "matched": 31,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "471",
+      "locked": 17,
+      "matched": 32,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "472",
+      "locked": 30,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "473",
+      "locked": 29,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "474",
+      "locked": 24,
+      "matched": 45,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "475",
+      "locked": 14,
+      "matched": 35,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "476",
+      "locked": 9,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "477",
+      "locked": 13,
+      "matched": 24,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "478",
+      "locked": 9,
+      "matched": 13,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "479",
+      "locked": 8,
+      "matched": 10,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 1,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "480",
+      "locked": 9,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "481",
+      "locked": 13,
+      "matched": 25,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "482",
+      "locked": 8,
+      "matched": 19,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "483",
+      "locked": 14,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "484",
+      "locked": 13,
+      "matched": 26,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "485",
+      "locked": 36,
+      "matched": 58,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 8,
+        "locked": 2
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "repeated",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "486",
+      "locked": 18,
+      "matched": 27,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "487",
+      "locked": 36,
+      "matched": 58,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 8,
+        "locked": 2
+      }
+    },
+    {
+      "sample": "488",
+      "locked": 16,
+      "matched": 21,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        },
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": false,
+          "without_anchors": false
+        }
+      ]
+    },
+    {
+      "sample": "489",
+      "locked": 10,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "dev",
+      "regions": [
+        {
+          "annotation_index": 1,
+          "ocr_in_region": "absent",
+          "ocr_repetition": "unavailable",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "490",
+      "locked": 32,
+      "matched": 48,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "491",
+      "locked": 11,
+      "matched": 16,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "492",
+      "locked": 25,
+      "matched": 41,
+      "vietnamese_markers": {
+        "seen": 2,
+        "locked": 1
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "493",
+      "locked": 16,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "494",
+      "locked": 18,
+      "matched": 22,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "495",
+      "locked": 4,
+      "matched": 17,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "496",
+      "locked": 5,
+      "matched": 14,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "497",
+      "locked": 13,
+      "matched": 18,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    },
+    {
+      "sample": "498",
+      "locked": 13,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      },
+      "geometry_split": "test",
+      "regions": [
+        {
+          "annotation_index": 0,
+          "ocr_in_region": "observed",
+          "ocr_repetition": "unique",
+          "full": true,
+          "without_anchors": true
+        }
+      ]
+    },
+    {
+      "sample": "499",
+      "locked": 13,
+      "matched": 23,
+      "vietnamese_markers": {
+        "seen": 0,
+        "locked": 0
+      },
+      "cjk_characters": {
+        "seen": 0,
+        "locked": 0
+      }
+    }
+  ]
+}

@@ -425,6 +425,38 @@ Hai cấu hình chọn trên dev giảm ba vùng được phủ trên test, từ
 \end{figure}
 
 
+\subsubsection*{Mốc OCR và độ phủ theo loại vùng}
+
+Trên toàn bộ 500 cặp ảnh có dữ liệu nhận diện lưu, mỗi cặp có ít nhất một mốc OCR đủ điều kiện khóa. Có 10.734 trong 16.705 cặp phần tử Geometry đã ghép được khóa trực tiếp bằng mốc (64,26\%). Trên 97 cặp test Geometry của tập đầu, tỷ lệ tương ứng là 1.949/3.142 (62,03\%). Tập Geometry thứ hai chưa có bộ hộp và OCR tương đương để tính các tỷ lệ này.
+
+Bảng~\ref{tab:ocr-anchor-coverage} so sánh độ phủ theo các dấu hiệu có thể quan sát từ OCR. Một vùng có bằng chứng OCR nếu nó chứa ít nhất 80\% diện tích một hộp đại diện OCR ở một trong hai ảnh. Một vùng được xếp vào nhóm chuỗi lặp nếu một chuỗi dài từ ba ký tự nằm trong vùng và xuất hiện ở nhiều hộp đại diện trong cùng ảnh. Nhóm chuỗi duy nhất gồm các vùng có chuỗi đủ dài và không thỏa điều kiện lặp. Các nhóm này mô tả OCR ghi được trong vùng, kể cả khi nhận diện bỏ sót chữ hoặc có nhiều phần tử trong cùng vùng.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Độ phủ vùng Geometry theo mốc và bằng chứng OCR trên 97 cặp test của tập đầu. Mỗi ô ghi số vùng được phủ trên tổng số vùng trong nhóm.}
+  \label{tab:ocr-anchor-coverage}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+    \toprule
+    \textbf{Nhóm vùng} & \textbf{Đầy đủ} & \textbf{Tắt mốc và hộp chứa} \\
+    \midrule
+    Cặp ảnh có mốc hợp lệ & 107/190 & 107/190 \\
+    Cặp ảnh không có mốc hợp lệ & \multicolumn{2}{c}{0 vùng} \\
+    \midrule
+    Có bằng chứng OCR trong vùng & 88/144 & 88/144 \\
+    Thiếu bằng chứng OCR trong vùng & 19/46 & 19/46 \\
+    \midrule
+    Có chuỗi OCR lặp & 12/26 & 12/26 \\
+    Chỉ có chuỗi OCR duy nhất & 69/108 & 69/108 \\
+    Thiếu chuỗi OCR đủ dài & 26/56 & 26/56 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Độ phủ ở nhóm có chuỗi lặp và nhóm thiếu OCR thấp hơn các nhóm tương ứng trong phép phân tầng này. Khi tắt mốc và tín hiệu hộp chứa, số vùng được phủ trong từng nhóm giữ nguyên. Kết quả theo từng vùng thay đổi ở hai vị trí: cấu hình đầy đủ phủ thêm một vùng ở mẫu 028 và bỏ sót thêm một vùng ở mẫu 187. Kết quả tổng hợp chưa cho phép quy chênh lệch giữa các nhóm cho mốc OCR. Tập test cũng thiếu trường hợp không có mốc để so sánh theo trục đầu tiên.
+
+Một phép đối chiếu bổ sung dùng các đoạn DOM một dòng nằm trọn trong ảnh, chọn theo ký tự tiếng Việt trên website miền \texttt{.vn} hoặc theo ký tự thuộc hệ chữ Hán, Kana hay Hangul. Khi yêu cầu hộp OCR và DOM có IoU từ 0,30 và nội dung trùng sau chuẩn hóa, 24/100 đoạn trong nhóm tiếng Việt và 0/20 đoạn trong nhóm CJK đạt cả hai điều kiện. Đây là kết quả đối chiếu theo đoạn DOM. Cách OCR chia hoặc gộp đoạn có thể làm hai chuỗi lệch dù ký tự được nhận đúng.
+
 \subsubsection*{Thay đổi đồng thời hình học và nội dung}
 
 Trong 500 cặp có kết quả nhận diện lưu, hồ sơ thay đổi cho biết 6 cặp có cả Geometry và Content. Lượt chấm lại trên cùng kết quả nhận diện dùng IoU 0,30 hoặc CCR 0,50. Cả hai chế độ Content cho cùng số vùng được phủ: 8/9 vùng Geometry và 3/14 vùng Content trên 6 cặp, gồm 7/8 và 2/13 tương ứng trên 5 cặp test. Trong số này, chỉ mẫu 187 ghi hai loại thay đổi trong cùng một sự kiện. Hai nhánh phủ tương ứng 1/2 vùng Geometry và 0/2 vùng Content trên mẫu đó.
@@ -532,7 +564,7 @@ Trên test chia theo website, nhánh nội dung văn bản phủ 73/95 vùng (76
 
 \textbf{Tính hợp lệ nội tại.} Hai tập Geometry có hai hostname chung. Lượt chọn cấu hình Regions chia nhóm phát triển và kiểm tra theo website, nhưng kết quả tổng hợp 500 cặp bao gồm cả nhóm phát triển. Kết quả trên nhóm kiểm tra được báo riêng. Tăng ngưỡng dịch chuyển và đổi kích thước làm Precision tăng nhưng Recall giảm trên tập kiểm tra Geometry đầu. Hai tập dùng cùng độ phân giải, nên ảnh hưởng của kích thước ảnh cần được kiểm tra trên dữ liệu có độ phân giải khác. Phép loại bỏ thành phần dùng hồ sơ hộp sau WBF của tập đầu, còn hồ sơ lịch sử của cả hai tập cung cấp số tổng hợp.
 
-\textbf{Tính hợp lệ ngoại tại.} Bộ kiểm thử sử dụng ảnh của các website có thật với thay đổi được chèn có chủ đích. Các kết quả Content và Visibility giới hạn ở 500 cặp đầu, còn hai tập Geometry sử dụng cùng kích thước ảnh. Trong phần thay đổi đồng thời, các ca tổng hợp dùng cùng một bố cục và đầu vào nhận diện do bộ sinh cung cấp. Tỷ lệ trong Bảng~\ref{tab:mixed-control} mô tả phép đối sánh trong điều kiện có sẵn hộp và chữ. Ảnh hưởng của sai số nhận diện và OCR cần được đo riêng trên các website khác. Chưa có kết quả phân theo ngôn ngữ để xác định mức độ ổn định của OCR đối với văn bản trên các website khác. Có thể kiểm chứng khả năng áp dụng bằng các cặp ảnh thu từ những lần cập nhật thực tế trên website chưa dùng để phát triển, đồng thời báo kết quả theo ngôn ngữ và kích thước ảnh.
+\textbf{Tính hợp lệ ngoại tại.} Bộ kiểm thử sử dụng ảnh của các website có thật với thay đổi được chèn có chủ đích. Các kết quả Content và Visibility giới hạn ở 500 cặp đầu, còn hai tập Geometry sử dụng cùng kích thước ảnh. Trong phần thay đổi đồng thời, các ca tổng hợp dùng cùng một bố cục và đầu vào nhận diện do bộ sinh cung cấp. Tỷ lệ trong Bảng~\ref{tab:mixed-control} mô tả phép đối sánh trong điều kiện có sẵn hộp và chữ. Phép đối chiếu OCR với DOM dùng một nhóm nhỏ website và các vùng có ký tự phù hợp. Kết quả phụ thuộc vào cả cách định vị hộp và cách chia đoạn của OCR, nên cần thêm dữ liệu có phiên âm chuẩn để đánh giá ở cấp ký tự.
 
 \textbf{Tính hợp lệ của phép đo.} Độ phủ Geometry và Content tính theo vùng chú thích. Một hộp bao có thể phủ cả G0 và G1 của cùng một lần dịch chuyển, nên số vùng được phủ chưa cho biết số sự kiện được phát hiện. Điều kiện IoU hoặc CCR có thể chấp nhận hộp bao lớn chứa trọn vùng chú thích và bao cả phần giao diện không đổi. Khi giữ cố định dự đoán và quét 25 tổ hợp IoU/CCR trên dev, Recall của phần Geometry tập đầu có dự đoán đã lưu dao động từ 51,25\% đến 70,00\%, còn Precision từ 11,61\% đến 15,86\%. Kết quả này cho thấy lựa chọn quy tắc chấm ảnh hưởng đáng kể đến diễn giải Geometry. Với Regions, khi chỉ dùng \(\mathrm{IoU}\ge 0{,}30\), số cặp ghép giảm từ 243 xuống 231 trên cùng 333 vùng chuẩn. Một số nhãn dùng hộp DOM dự phòng, và độ đồng thuận giữa người chú thích chưa được đo. Đánh giá tiếp theo cần ánh xạ vùng về sự kiện và rà soát riêng nhóm nhãn dùng hộp DOM dự phòng.
 
