@@ -64,7 +64,7 @@ Content sử dụng cùng hàm giải bài toán gán với Geometry, nhưng xâ
 
 \subsection{Định vị thay đổi hình học}
 
-Trong cấu hình edges8, một cặp phần tử được đánh dấu có thay đổi hình học khi \textbf{tâm hộp dịch quá 8 px}, \textbf{ít nhất một cạnh dịch quá 8 px}, hoặc \textbf{chiều rộng hay chiều cao thay đổi tương đối quá 15\%}. Hệ thống giữ cả hộp trước và hộp sau. Khi biểu diễn hai vị trí bằng một vùng, hệ thống lấy tọa độ nhỏ nhất ở góc trên trái và lớn nhất ở góc dưới phải để tạo hộp bao. Hộp \(P\) trong ví dụ Britannica minh họa cách biểu diễn một nút đã dịch chuyển qua hai vị trí.
+Trong cấu hình edges8, một cặp phần tử được đánh dấu có thay đổi hình học khi \textbf{tâm hộp dịch quá 8 px}, \textbf{ít nhất một cạnh dịch quá 8 px}, hoặc \textbf{chiều rộng hay chiều cao thay đổi tương đối quá 15\%}. Hệ thống giữ cả hộp trước và hộp sau. Khi biểu diễn hai vị trí bằng một vùng, hệ thống lấy tọa độ nhỏ nhất ở góc trên trái và lớn nhất ở góc dưới phải để tạo hộp bao. Hộp \(U\) trong ví dụ Britannica minh họa cách biểu diễn một nút đã dịch chuyển qua hai vị trí.
 
 Phương pháp còn tạo nhóm vùng thay đổi theo hai cơ chế. Với \textbf{cha chung}, các cặp phần tử được nhóm dựa trên phần tử cha đã ghép và quan hệ chứa ở cả hai ảnh. Với \textbf{chuyển động cục bộ}, hệ thống xét mức tương thích giữa các vectơ dịch chuyển và khoảng cách giữa những phần tử lân cận. Sau khi loại các cặp dư trong nhóm, hệ thống giữ các hộp trước–sau, hộp bao của từng thành viên và hộp bao tổng thể. Khi chấm theo giao thức union\_support, vùng đối chiếu với nhãn chuẩn là \textbf{hợp hình học của các hộp bao thành viên}. Hộp bao tổng thể và hợp hình học là hai biểu diễn cần gọi đúng tên khi trình bày kết quả.
 

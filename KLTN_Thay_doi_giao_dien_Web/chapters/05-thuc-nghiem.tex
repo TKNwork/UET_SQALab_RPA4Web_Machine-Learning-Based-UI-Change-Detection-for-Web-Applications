@@ -35,15 +35,15 @@ Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương đư�
   \caption{Phạm vi đánh giá và thống kê hai tập Geometry.}
   \label{tab:5-1}
   \small
-  \begin{tabularx}{\linewidth}{@{}>{\hsize=0.76\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.68\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.72\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=0.74\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.03\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.23\hsize\linewidth=\hsize\raggedright\arraybackslash}Xrr@{}}
     \toprule
-    \textbf{Loại thay đổi} & \textbf{Phạm vi đánh giá} & \textbf{Số cặp ảnh} & \textbf{Số vùng chú thích} \\
+    \textbf{Loại thay đổi} & \textbf{Cách chọn mẫu} & \textbf{Giao với phép đánh giá khác} & \textbf{Cặp ảnh} & \textbf{Vùng} \\
     \midrule
-    Hình học & Các cặp có nhãn hình học ở tập thứ nhất & 131 & 270 \\
-    Hình học & Các cặp có nhãn hình học ở tập thứ hai & 165 & 421 \\
-    \textbf{Hình học} & \textbf{Tổng hợp hai tập} & \textbf{296} & \textbf{691} \\
-    Nội dung văn bản & Lượt đánh giá trên 500 cặp đầu tiên & 500 & 122 \\
-    Trạng thái hiển thị & Lượt đánh giá trên 500 cặp đầu tiên & 500 & 333 \\
+    Hình học (tập đầu) & Có nhãn hình học, ID 000--500 & 131 cặp với mỗi nhánh còn lại & 131 & 270 \\
+    Hình học (tập sau) & Có nhãn hình học, ID 502--1005 & 0 cặp & 165 & 421 \\
+    \textbf{Hình học (gộp)} & \textbf{Hai tập trên} & 131 cặp với mỗi nhánh còn lại & \textbf{296} & \textbf{691} \\
+    Nội dung văn bản & 500 cặp đầu, ID 000--499 & 500 cặp với hiển thị và 131 cặp với hình học & 500 & 122 \\
+    Trạng thái hiển thị & 500 cặp đầu, ID 000--499 & 500 cặp với văn bản và 131 cặp với hình học & 500 & 333 \\
     \bottomrule
   \end{tabularx}
   \par\medskip
@@ -70,6 +70,15 @@ Metadata ghi 296 bản ghi chèn được gắn nhãn hình học. Nhãn chuẩn
 
 Mức dịch tâm trên DOM được tính cho 21/131 bản ghi chèn của tập đầu và 60/165 của tập sau. Các bản ghi này có selector khớp duy nhất ở hai phía, hộp hợp lệ và cùng vị trí cuộn. Trung vị dịch tâm là 30 px ở mỗi nhóm đo được.
 
+Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ dữ liệu. Kiểu hiển thị được đưa vào hình để phân biệt với ba loại thay đổi được chấm trong nghiên cứu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{figures/vi-du-du-lieu-kiem-thu.png}
+  \caption{Các vùng cắt từ mẫu 503 (hình học), 565 (nội dung văn bản), 267 (trạng thái hiển thị) và 510 (kiểu hiển thị). Khung nét đứt biểu diễn cùng vùng chú thích trên hai ảnh.}
+  \label{fig:vi-du-du-lieu-kiem-thu}
+\end{figure}
+
 \subsection{Cấu hình thực nghiệm và phương pháp đối chiếu}
 
 \textbf{Tinh chỉnh bộ phát hiện.} YOLO26m được khởi tạo từ trọng số huấn luyện trước yolo26m.pt và tinh chỉnh trong \textbf{50 epoch} trên Kaggle với \textbf{hai GPU NVIDIA Tesla T4}. Cấu hình sử dụng kích thước đầu vào \textbf{640 px}, kích thước lô huấn luyện tổng \textbf{32 ảnh} và bộ tối ưu \textbf{AdamW} với tốc độ học ban đầu \textbf{0,002}. Checkpoint best.pt được đánh giá trên tập xác thực.
@@ -85,6 +94,8 @@ Mức dịch tâm trên DOM được tính cho 21/131 bản ghi chèn của tậ
 \textbf{Định vị thay đổi hình học.} Với dự đoán đơn, vùng đem chấm là hộp bao vị trí trước và sau của phần tử. Với dự đoán nhóm trong union\_support, vùng đem chấm là hợp hình học của các hộp bao thành viên. Một vùng chú thích được tính là đã định vị nếu có dự đoán thỏa \textbf{IoU \(\geq\) 0,30 hoặc CCR \(\geq\) 0,50}. Mỗi vùng chú thích được đếm tối đa một lần khi tính độ phủ. Một dự đoán có thể phủ nhiều vùng chú thích.
 
 \textbf{Định vị thay đổi nội dung và trạng thái hiển thị.} Đối với Content, độ phủ được tổng hợp theo quy tắc của từng lượt đánh giá, trong đó vùng dự đoán có thể được biểu diễn bằng hộp bao hoặc hợp các hộp thành viên. Kết quả của lượt chấm có điều kiện bao chứa bổ sung được báo theo đúng cấu hình tương ứng. Đối với Visibility, thực nghiệm báo cáo độ phủ và thực hiện phép ghép một–một giữa dự đoán và nhãn chuẩn để tính Precision, Recall và F1. Phép ghép ưu tiên số cặp hợp lệ, sau đó ưu tiên IoU.
+
+\textbf{Khoảng tin cậy.} Trên các kết quả lưu sẵn của Content và Visibility, nghiên cứu ước lượng khoảng tin cậy 95\% bằng bootstrap theo cụm website. Mỗi lượt lấy mẫu có hoàn lại các hostname và giữ toàn bộ cặp ảnh của từng hostname được chọn. Các chỉ số được tính lại từ tổng số vùng, dự đoán và cặp ghép trong mẫu bootstrap. Khoảng tin cậy lấy các phân vị 2,5\% và 97,5\% của 10.000 lượt, với hạt giống ngẫu nhiên cố định. Tập 500 cặp có 97 cụm hostname, còn nhóm kiểm tra riêng của Regions có 86 cụm. Các khoảng này phản ánh độ biến động trên dữ liệu khảo sát và chưa kiểm chứng khả năng tổng quát hóa sang website mới.
 
 \section{Kết quả thực nghiệm}
 
@@ -116,7 +127,7 @@ Ví dụ Pixelmatch ở Chương 2 minh họa sự khác nhau giữa bản đồ
 
 \subsubsection*{Thay đổi nội dung văn bản}
 
-Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ các hộp sau hợp nhất định vị được \textbf{93 trong số 122 vùng chú thích (76,23\%)} khi chấm hộp bao theo điều kiện IoU hoặc CCR. Khi bổ sung điều kiện chấp nhận hộp dự đoán nằm hoàn toàn trong vùng chú thích, kết quả đạt \textbf{94/122 vùng (77,05\%)}. Vùng được tính thêm đến từ thay đổi trong quy tắc chấm trên cùng tập dự đoán. Kết quả chính được báo cáo theo điều kiện IoU hoặc CCR là \textbf{76,23\%}.
+Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ các hộp sau hợp nhất định vị được \textbf{93 trong số 122 vùng chú thích}, tương ứng độ phủ \textbf{76,23\%} (KTC 95\% 64,96--87,42\%). Đây là kết quả chính theo quy tắc IoU hoặc CCR. Khi kiểm tra độ nhạy của cách chấm, thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích đưa độ phủ lên 77,05\% (94/122, KTC 95\% 65,87--88,00\%) trên cùng đầu ra dự đoán.
 
 \subsubsection*{Thay đổi trạng thái hiển thị}
 
@@ -134,9 +145,21 @@ Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ 
     \textbf{Regions} & \textbf{2.027} & \textbf{255/333 (76,58\%)} & \textbf{11,99\%} & \textbf{72,97\%} & \textbf{20,59\%} \\
     \bottomrule
   \end{tabularx}
+  \par\medskip
+  \textbf{Khoảng tin cậy 95\% (\%)}
+  \par\smallskip
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+    \midrule
+    Baseline & 22,35--40,91 & 4,46--7,82 & 20,84--37,17 & 7,55--12,44 \\
+    Image V2 & 26,45--48,40 & 7,16--13,59 & 24,23--43,73 & 11,52--19,56 \\
+    Regions & 62,54--88,14 & 7,78--17,45 & 59,14--84,75 & 13,84--28,55 \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
-Regions, nhánh xử lý trực tiếp hai ảnh, có Recall và F1 cao nhất trong ba cấu hình khảo sát. \textbf{Độ phủ 255/333 (76,58\%)} đếm các vùng chú thích có ít nhất một hộp dự đoán hợp lệ. Sau ghép một–một, \textbf{243/333 vùng} có hộp tương ứng, cho Recall 72,97\%. Precision là 11,99\% trên 2.027 dự đoán. Cấu hình được chọn trên nhóm phát triển 75 cặp. Trên nhóm kiểm tra theo website gồm 425 cặp còn lại của tập đã khảo sát, nó ghép được 196/273 vùng, tương ứng Recall 71,79\%.
+Regions, nhánh xử lý trực tiếp hai ảnh, có Recall và F1 cao nhất trong ba cấu hình khảo sát. \textbf{Độ phủ 255/333 (76,58\%)} đếm các vùng chú thích có ít nhất một hộp dự đoán hợp lệ. Sau ghép một–một, \textbf{243/333 vùng} có hộp tương ứng, cho Recall 72,97\%. Precision là 11,99\% trên 2.027 dự đoán. Cấu hình được chọn trên nhóm phát triển 75 cặp. Trên nhóm kiểm tra theo website gồm 425 cặp còn lại của tập đã khảo sát, nó ghép được 196/273 vùng, tương ứng Recall 71,79\% (KTC 95\% 57,54--84,56\%).
 
 
 \subsection{RQ2 — Khả năng nhận diện phần tử theo kích thước}
