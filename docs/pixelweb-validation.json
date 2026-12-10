@@ -1,0 +1,53 @@
+{
+  "notebook_sha256": "86c8c40683e6912a7decb647ee74dd054f4c351f900828544d288bb33ed1940a",
+  "cell_one_based": 5,
+  "validation": {
+    "images": 997,
+    "instances": 22032,
+    "precision": "0.891",
+    "recall": "0.748",
+    "map50": "0.8",
+    "map50_95": "0.729"
+  },
+  "trainer_args": {
+    "seed": "0",
+    "deterministic": "True",
+    "epochs": "50",
+    "batch": "32",
+    "imgsz": "640",
+    "patience": "100",
+    "amp": "True",
+    "optimizer": "auto",
+    "lr0": "0.01",
+    "lrf": "0.01",
+    "cos_lr": "False",
+    "warmup_epochs": "3.0",
+    "warmup_bias_lr": "0.1",
+    "warmup_momentum": "0.8",
+    "box": "7.5",
+    "cls": "0.5",
+    "dfl": "1.5",
+    "mosaic": "1.0",
+    "close_mosaic": "10",
+    "mixup": "0.0",
+    "cutmix": "0.0",
+    "copy_paste": "0.0",
+    "fliplr": "0.5",
+    "flipud": "0.0",
+    "scale": "0.5",
+    "translate": "0.1",
+    "hsv_h": "0.015",
+    "hsv_s": "0.7",
+    "hsv_v": "0.4"
+  },
+  "effective_optimizer": {
+    "name": "AdamW",
+    "learning_rate": "0.002",
+    "momentum": "0.9"
+  },
+  "split": {
+    "method": "per-image random.random()",
+    "train_ratio": 0.9,
+    "explicit_python_random_seed": false
+  }
+}

@@ -1,6 +1,6 @@
 \chapter{Thực nghiệm}
 
-Thực nghiệm được tổ chức ở hai cấp độ. Trước hết, bộ phát hiện được đánh giá độc lập trên từng ảnh chụp để xác định khả năng nhận diện phần tử ở các nhóm kích thước khác nhau. Sau đó, kết quả nhận diện được đưa vào quy trình đối sánh và khoanh vùng để đánh giá khả năng định vị thay đổi giữa hai ảnh. Trong chương này, kết quả định vị được trình bày trước vì đây là mục tiêu chính của nghiên cứu. Các kết quả về nhận diện phần tử, ảnh hưởng của từng thành phần và thời gian xử lý được trình bày ở những mục tiếp theo.
+Thực nghiệm đánh giá bộ phát hiện ở cấp hộp phần tử trên từng ảnh chụp và đánh giá pipeline ở cấp vùng thay đổi giữa hai ảnh. Kết quả định vị được trình bày trước vì đây là mục tiêu chính của nghiên cứu.
 
 Thực nghiệm tập trung trả lời bốn câu hỏi sau:
 
@@ -8,7 +8,7 @@ Thực nghiệm tập trung trả lời bốn câu hỏi sau:
 
 \item \textbf{RQ1 — Khả năng định vị vùng thay đổi.} Các cấu hình định vị được bao nhiêu vùng chú thích về hình học, nội dung văn bản và trạng thái hiển thị theo giao thức tương ứng?
 
-\item \textbf{RQ2 — Khả năng nhận diện phần tử theo kích thước.} Bộ phát hiện YOLO26 đạt kết quả như thế nào trên ảnh chụp giao diện Web, và kết quả khác nhau ra sao giữa các nhóm phần tử nhỏ, vừa và lớn?
+\item \textbf{RQ2 — Khả năng nhận diện phần tử.} Bộ phát hiện YOLO26m đạt Precision, Recall và mAP bao nhiêu trên tập xác thực ảnh giao diện PixelWeb?
 
 \item \textbf{RQ3 — Ảnh hưởng của các thành phần.} Nguồn hộp, WBF, mốc OCR, tín hiệu khung chứa, gom trùng và gom nhóm vùng ảnh hưởng thế nào đến định vị trên phần kiểm tra của tập Geometry đầu? Kết quả nhạy ra sao khi thay đổi các ngưỡng?
 
@@ -26,7 +26,7 @@ Thực nghiệm được tổ chức ở hai cấp độ. Ở cấp độ thứ 
 
 \textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do Yang và cộng sự \cite{pixelweb2025} công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. Hình~\ref{fig:vi-du-pixelweb} minh họa cách chú thích hộp trên ba ảnh của bản phát hành công khai \textbf{PixelWeb-1K} \cite{pixelwebdata}.
 
-Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương được chuyển sang biểu diễn tọa độ tâm và kích thước chuẩn hóa theo kích thước ảnh. Tất cả phần tử được quy về một lớp chung là ui\_element vì bộ phát hiện phục vụ định vị hộp. Văn bản, quan hệ chứa và tín hiệu ảnh được xét ở các bước xử lý tiếp theo. Sau tiền xử lý, dữ liệu gồm \textbf{9.997 ảnh hợp lệ}, được chia ngẫu nhiên theo ảnh với tỷ lệ mục tiêu 90\% huấn luyện và 10\% xác thực. Lượt chạy sử dụng \textbf{9.000 ảnh huấn luyện} và \textbf{997 ảnh xác thực}, trong đó tập xác thực có \textbf{22.032 hộp giới hạn được chú thích}.
+Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương được chuyển sang biểu diễn tọa độ tâm và kích thước chuẩn hóa theo kích thước ảnh. Tất cả phần tử được quy về một lớp chung là \texttt{ui\_element} vì bộ phát hiện phục vụ định vị hộp. Văn bản, quan hệ chứa và tín hiệu ảnh được xét ở các bước xử lý tiếp theo. Notebook chia ngẫu nhiên từng ảnh với tỷ lệ mục tiêu 90\% huấn luyện và 10\% xác thực. Nhật ký ghi \textbf{9.000 ảnh huấn luyện} và \textbf{997 ảnh xác thực}, trong đó tập xác thực có \textbf{22.032 hộp giới hạn được chú thích}. Nhật ký còn lưu số lượng ảnh và hộp, còn mã chuẩn bị dữ liệu chưa ghi seed cho bước chia hoặc danh sách ID ảnh của hai tập.
 
 \textbf{Dữ liệu định vị vùng thay đổi.} Bộ dữ liệu kiểm thử hồi quy giao diện Web của Nguyễn Khánh Linh \cite{linh2026} gồm các cặp ảnh trước và sau khi chèn thay đổi có chủ đích trên giao diện của các website có thật. Mỗi mẫu có ảnh chuẩn, ảnh kiểm thử, các vùng chú thích và metadata mô tả thay đổi được chèn. Bảng~\ref{tab:5-1} nêu phạm vi từng phép đánh giá và thống kê hai tập Geometry.
 
@@ -93,7 +93,11 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
 
 \textbf{Chia theo website.} Một manifest dùng chung cho Geometry, Content và Visibility chia 665 cặp khác nhau thành 178 cặp thuộc 58 website phát triển và 487 cặp thuộc 134 website kiểm tra. Hai nhóm không có website chung. Các phép đối chiếu dùng dự đoán đã lưu trên split mới là phân tích hồi cứu, vì dữ liệu đã được quan sát trước khi cố định cách chia. Kết quả Geometry lịch sử vẫn dùng phạm vi gốc. Quy tắc chia và nguồn các ngưỡng được lưu trong \path{docs/paper-evaluation.md}.
 
-\textbf{Tinh chỉnh bộ phát hiện.} Theo hồ sơ tổng hợp của lượt PixelWeb, YOLO26m được khởi tạo từ trọng số huấn luyện trước yolo26m.pt và tinh chỉnh trong \textbf{50 epoch} trên Kaggle với \textbf{hai GPU NVIDIA Tesla T4}. Cấu hình ghi kích thước đầu vào \textbf{640 px}, kích thước lô huấn luyện tổng \textbf{32 ảnh} và bộ tối ưu \textbf{AdamW} với tốc độ học ban đầu \textbf{0,002}. Checkpoint best.pt được đánh giá trên tập xác thực. Hồ sơ hiện có chưa xác minh seed, tăng cường dữ liệu, cấu hình loss, lịch tốc độ học, dừng sớm, thời lượng huấn luyện và phiên bản Ultralytics/PyTorch của chính lượt này.
+\textbf{Tinh chỉnh bộ phát hiện.} Nhật ký PixelWeb ghi YOLO26m khởi tạo từ \path{yolo26m.pt}, chạy đủ 50 epoch trong 2,969 giờ trên hai GPU NVIDIA Tesla T4. Lượt chạy dùng Ultralytics 8.4.121, PyTorch 2.10.0+cu128, kích thước đầu vào cấu hình 640 px và batch tổng 32 ảnh. Bộ huấn luyện ghi \texttt{seed=0}, \texttt{deterministic=True} và bật AMP. Seed của bộ huấn luyện được đặt sau bước chia ảnh. Thiết lập dừng sớm có patience 100 epoch và lượt chạy hoàn thành đủ 50 epoch.
+
+Chế độ \texttt{optimizer=auto} chọn AdamW với tốc độ học cơ sở 0,002, momentum 0,9 và weight decay 0,0005 ở nhóm trọng số được regularize. Lịch tốc độ học dùng khởi động trong ba epoch, sau đó giảm tuyến tính theo hệ số cuối 0,01. Tăng cường dữ liệu dùng mosaic với xác suất 1,0 và tắt trong 10 epoch cuối, lật ngang với xác suất 0,5, tịnh tiến 0,1, thay đổi tỷ lệ 0,5 và nhiễu HSV với hệ số 0,015/0,7/0,4. MixUp, CutMix và lật dọc đều có xác suất 0 trong log.
+
+Mã huấn luyện ghi hệ số 7,5 cho loss hộp và 0,5 cho loss phân loại. Trường \texttt{dfl=1.5} của cấu hình là hệ số cho thành phần hồi quy khoảng cách. YOLO26 hồi quy trực tiếp tọa độ hộp và dùng nhánh loss khoảng cách \(L_1\) khi đầu phát hiện có \texttt{reg\_max=1} \cite{yolo26}. Nhật ký huấn luyện và xác thực trích từ notebook được lưu tại \path{docs/pixelweb-validation-log.txt}.
 
 \textbf{Cấu hình định vị thay đổi.} Đối với Geometry, cấu hình edges8 được dùng để xác định các cặp có thay đổi hình học, còn union\_support quy định cách chấm nhóm vùng dự đoán. Đối với Content, các lượt đánh giá sử dụng văn bản OCR lấy từ hộp hợp nhất hoặc trực tiếp từ đầu ra OCR. Đối với Visibility, ba cấu hình \textbf{Baseline}, \textbf{Image} và \textbf{Regions} được đánh giá theo các luồng xử lý đã trình bày ở Mục 4.4.
 
@@ -102,7 +106,7 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
 \subsection{Giao thức đánh giá}
 \label{sec:param-eval}
 
-\textbf{Nhận diện phần tử.} Chất lượng nhận diện được đánh giá bằng Precision, Recall, \(\mathrm{mAP}_{50}\) và \(\mathrm{mAP}_{50:95}\). Phân tích theo kích thước chia phần tử thành ba nhóm dựa trên diện tích hộp giới hạn \(A=wh\): nhóm nhỏ có \(A<32^{2} px^{2}\), nhóm vừa có \(32^{2}\leq A<96^{2} px^{2}\), và nhóm lớn có \(A\geq 96^{2} px^{2}\).
+\textbf{Nhận diện phần tử.} Chất lượng nhận diện được đánh giá bằng Precision, Recall, \(\mathrm{mAP}_{50}\) và \(\mathrm{mAP}_{50:95}\). Nhật ký xác thực PixelWeb báo chỉ số tổng thể. Các mốc diện tích \(32^2\) và \(96^2\,\mathrm{px}^2\) ở Mục~\ref{sec:param-perception} áp dụng cho tọa độ hộp quay về ảnh gốc để chọn ngưỡng confidence khi xuất kết quả cho pipeline. Phép đánh giá theo kích thước trên cùng tập xác thực cần phân nhóm nhãn theo diện tích trên ảnh gốc và báo kèm số nhãn mỗi nhóm.
 
 \textbf{Định vị thay đổi hình học.} Với dự đoán đơn, vùng đem chấm là hộp bao vị trí trước và sau của phần tử. Với dự đoán nhóm trong union\_support, vùng đem chấm là hợp hình học của các hộp bao thành viên. Một vùng chú thích được tính là đã định vị nếu có dự đoán thỏa \textbf{IoU \(\geq\) 0,30 hoặc CCR \(\geq\) 0,50}. Mỗi vùng chú thích được đếm tối đa một lần khi tính độ phủ. Một dự đoán có thể phủ nhiều vùng chú thích.
 
@@ -280,9 +284,9 @@ Giới hạn khoảng cách tâm theo đường chéo ảnh được chọn riê
 
 Trong Bảng~\ref{tab:geometry-matching-test}, B3 đạt F1 cao nhất trong bốn cấu hình và có ít dự đoán hơn đối sánh đầy đủ (875 so với 1.120). B2 đạt độ phủ cao nhất. Trên 46 cặp có chuỗi OCR lặp trong cùng một ảnh sau bước chọn đại diện, B2 đạt F1 12,38\%, so với 11,33\% của B1, 10,96\% của B3 và 10,90\% của đối sánh đầy đủ. Trong 16 cặp test đo được độ dịch tâm từ DOM, chỉ mẫu 355 vượt 100 px. Mẫu này có tiêu đề dịch 160 px và hai vùng nhãn. B1 và B2 ghép được hai vùng, B3 ghép một vùng, còn kết quả đối sánh đầy đủ không ghép được vùng nào. Đây là minh họa của một ca đo được, chưa đủ để kết luận cho mọi trường hợp dịch chuyển lớn.
 
-\subsection{RQ2 — Khả năng nhận diện phần tử theo kích thước}
+\subsection{RQ2 — Khả năng nhận diện phần tử}
 
-Thực nghiệm đánh giá YOLO26m trên ảnh chụp giao diện độc lập. Bảng~\ref{tab:5-4} trình bày kết quả của checkpoint tốt nhất sau khi tinh chỉnh trên lô thứ nhất của PixelWeb-100K. Tập xác thực gồm \textbf{997 ảnh} với \textbf{22.032 hộp giới hạn được chú thích}.
+Bảng~\ref{tab:5-4} trích dòng xác thực \path{pixelweb_ui_v26/weights/best.pt} ở cuối nhật ký tinh chỉnh YOLO26m trên lô thứ nhất của PixelWeb-100K. Tập xác thực gồm \textbf{997 ảnh} với \textbf{22.032 hộp giới hạn được chú thích}. Báo cáo dùng độ chính xác của số in trong log.
 
 \begin{table}[htbp]
   \centering
@@ -300,27 +304,7 @@ Thực nghiệm đánh giá YOLO26m trên ảnh chụp giao diện độc lập.
 
 YOLO26m đạt \textbf{80,0\% \(\mathrm{mAP}_{50}\)} và \textbf{72,9\% \(\mathrm{mAP}_{50:95}\)}. Chênh lệch giữa hai chỉ số cho thấy kết quả giảm khi phép đánh giá xét thêm các ngưỡng IoU cao hơn, tức yêu cầu hộp dự đoán khớp sát hơn với hộp chú thích.
 
-Để xem xét ảnh hưởng của kích thước, Bảng~\ref{tab:5-5} trình bày các chỉ số lưu trong checkpoint yl26best.pt. Checkpoint này khớp với trọng số được ghi trong cấu hình nhận diện trên 500 ảnh chuẩn và 500 ảnh kiểm thử của quy trình định vị thay đổi.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Chỉ số mAP theo kích thước lưu trong checkpoint yl26best.pt.}
-  \label{tab:5-5}
-  \small
-  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.20\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.80\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
-    \toprule
-    \textbf{Nhóm kích thước} & \textbf{mAP} \\
-    \midrule
-    Nhỏ & 36,13\% \\
-    Vừa & 56,83\% \\
-    Lớn & 68,54\% \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Trong kết quả lưu của checkpoint này, mAP tăng theo kích thước phần tử. Nhóm nhỏ có mAP \textbf{36,13\%}, thấp hơn nhóm lớn khoảng \textbf{32,41 điểm phần trăm}. Kết quả cho thấy phần tử nhỏ là nhóm khó định vị nhất trong lượt đánh giá tương ứng.
-
-\textbf{Nguồn của các chỉ số.} Bảng~\ref{tab:5-4} ghi kết quả tổng thể của lượt xác thực trên 997 ảnh PixelWeb. Các chỉ số theo kích thước ở Bảng~\ref{tab:5-5} đến từ metadata của checkpoint yl26best.pt dùng để nhận diện 500 cặp ảnh. Hồ sơ hiện có chưa xác nhận hai bảng dùng cùng checkpoint, tập xác thực và cách chấm. Vì vậy, mỗi bảng được diễn giải trong phạm vi của lượt tương ứng.
+\textbf{Phạm vi kết luận.} Detector của luồng định vị trên 500 cặp ảnh dùng tệp \path{yl26best.pt}, có metadata huấn luyện riêng và chưa xác minh cùng checkpoint với lượt PixelWeb. Chỉ số theo kích thước trong metadata đó chưa có đủ tập nhãn và giao thức để gắn với 997 ảnh trên. Việc đánh giá theo kích thước cần checkpoint, danh sách ảnh xác thực và đầu ra chấm của cùng một lượt.
 
 \subsection{RQ3 — Ảnh hưởng của các thành phần}
 

@@ -1,0 +1,14 @@
+Notebook SHA-256: 86c8c40683e6912a7decb647ee74dd054f4c351f900828544d288bb33ed1940a
+Cell: 5 (one-based)
+
+Ultralytics 8.4.121 🚀 Python-3.12.13 torch-2.10.0+cu128 CUDA:0 (Tesla T4, 14912MiB)
+CUDA:1 (Tesla T4, 14912MiB)
+optimizer: AdamW(lr=0.002, momentum=0.9) with parameter groups 124 weight(decay=0.0), 136 weight(decay=0.0005), 136 bias(decay=0.0)
+train: Scanning /kaggle/working/yolo_pixelweb_dataset/labels/train... 9000 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 9000/9000 606.5it/s 14.8s
+val: Scanning /kaggle/working/yolo_pixelweb_dataset/labels/val... 997 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 997/997 911.1it/s 1.1s
+50 epochs completed in 2.969 hours.
+albumentations: Blur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, method='weighted_average', num_output_channels=3), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+
+Validating /kaggle/working/runs/detect/pixelweb_ui_v26/weights/best.pt...
+Class      Images   Instances      Box(P)       R      mAP50  mAP50-95
+all        997      22032      0.891      0.748        0.8      0.729
