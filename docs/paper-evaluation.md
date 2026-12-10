@@ -83,6 +83,16 @@ Giữ cặp ngưỡng 0,30/0,50 để đối chiếu với đánh giá trước 
 
 [Giao thức và kết quả X05](geometry-matching-evidence.md) mô tả ba baseline ghép hộp, dữ liệu đầu vào theo biên bản lượt Geometry đã lưu và các nhóm phân tích. Dùng cùng split, bộ chấm và định nghĩa vùng như trong bảng của báo cáo.
 
+## Loại bỏ thành phần và quét ngưỡng Geometry
+
+[Kết quả tổng hợp X08/X03](geometry-ablation-results.json) và [CSV theo cặp](paper-metrics/geometry-ablation.csv) dùng 34 cặp dev và 97 cặp test của tập Geometry đầu. Tất cả ảnh, hộp sau WBF và nhãn được đối chiếu SHA-256. Cấu hình đầy đủ phải tái tạo đúng vùng dự đoán và độ phủ đã lưu trên mỗi cặp. Kết quả chấm theo vùng dùng `evaluate.py`, IoU 0,30 hoặc CCR 0,50, giữ riêng độ phủ và Recall ghép một–một. Số cặp phần tử được thuật toán chấp nhận, cặp thiếu chắc chắn và ứng viên mốc được ghi riêng trong CSV. Đánh giá ghép đúng danh tính phần tử cần nhãn tương ứng ở cấp phần tử.
+
+Thí nghiệm giữ nguyên điểm tương đồng của hai chuỗi trong hàm chi phí khi bỏ khóa mốc OCR và dịch chuyển cục bộ. Cấu hình tắt riêng hai tác động trực tiếp của mốc vẫn dùng các mốc đúng chữ làm đầu vào cho tín hiệu khung chứa. Cấu hình tắt cả mốc lẫn khung chứa dùng chế độ `no_anchor` của Geometry. Khi tắt nhóm vùng, phép gán và vùng đơn giữ nguyên. Kết quả trên 131 cặp (gồm dev và test) được tách khỏi kết quả test và khỏi các số lịch sử 210/270, 220/270.
+
+Lưới ngưỡng chuyển động dùng bốn mức tuyệt đối hoặc bốn tỷ lệ đường chéo ảnh trước, kết hợp bốn mức thay đổi kích thước. Thử ba mức ngưỡng loại cặp OCR xung đột và ba mức ngưỡng liệt kê ứng viên mốc gần đúng trên dev. Chọn cấu hình theo F1 trên dev, ưu tiên mốc tham chiếu nếu hòa, rồi ưu tiên ít dự đoán hơn. Chấm riêng cấu hình được chọn trên test với cùng ngưỡng IoU/CCR. Lượt này giới hạn ở tập Geometry đầu và dùng cùng đầu vào sau WBF cho các cấu hình đối sánh.
+
+    python tools/evaluate_geometry_ablation.py --repo . --replay results/geometry/e01-replay-d9ad4ef --output results/geometry/matching-ablation --workers 4
+
 ## Biên dịch báo cáo
 
 Trong thư mục báo cáo, chạy XeLaTeX, Biber rồi XeLaTeX hai lần để cập nhật danh mục tài liệu IEEE và tham chiếu. Cần các gói biblatex, biblatex-ieee, csquotes và logreq.
