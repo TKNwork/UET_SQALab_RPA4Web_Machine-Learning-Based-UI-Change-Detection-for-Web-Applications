@@ -1,0 +1,122 @@
+{
+  "geometry_inventory": {
+    "000-500": {
+      "pairs": 131,
+      "websites": 72,
+      "before_image_sizes": {
+        "1536×826": 131
+      },
+      "after_image_sizes": {
+        "1536×826": 131
+      },
+      "geometry_regions": 270,
+      "fallback_geometry_regions": 8,
+      "multilabel_geometry_regions": 13,
+      "pairs_with_multiple_geometry_regions": 52,
+      "pairs_with_multiple_annotation_types": 18,
+      "pairs_with_multiple_injection_records": 12,
+      "pairs_without_geometry_injection_record": 0,
+      "all_injection_records": 143,
+      "geometry_injection_records": 131,
+      "geometry_dom_measurement_status": {
+        "selector_missing_or_nonunique": 108,
+        "missing_or_multiple_target_selectors": 2,
+        "measured": 21
+      },
+      "measured_dom_tag_counts": {
+        "div": 8,
+        "nav": 1,
+        "h1": 3,
+        "a": 1,
+        "span": 3,
+        "li": 2,
+        "p": 2,
+        "img": 1
+      },
+      "median_center_displacement_px": 30.0,
+      "center_displacement_quartiles_px": [
+        15.0,
+        30.0,
+        50.0
+      ]
+    },
+    "502-1005": {
+      "pairs": 165,
+      "websites": 109,
+      "before_image_sizes": {
+        "1536×826": 165
+      },
+      "after_image_sizes": {
+        "1536×826": 165
+      },
+      "geometry_regions": 421,
+      "fallback_geometry_regions": 21,
+      "multilabel_geometry_regions": 0,
+      "pairs_with_multiple_geometry_regions": 72,
+      "pairs_with_multiple_annotation_types": 49,
+      "pairs_with_multiple_injection_records": 55,
+      "pairs_without_geometry_injection_record": 0,
+      "all_injection_records": 221,
+      "geometry_injection_records": 165,
+      "geometry_dom_measurement_status": {
+        "selector_missing_or_nonunique": 104,
+        "measured": 60,
+        "missing_or_multiple_target_selectors": 1
+      },
+      "measured_dom_tag_counts": {
+        "div": 29,
+        "a": 5,
+        "ul": 2,
+        "span": 1,
+        "nav": 1,
+        "button": 2,
+        "li": 12,
+        "p": 2,
+        "h3": 1,
+        "img": 2,
+        "section": 1,
+        "input": 1,
+        "article": 1
+      },
+      "median_center_displacement_px": 30.0,
+      "center_displacement_quartiles_px": [
+        20.731240272521973,
+        30.0,
+        40.0
+      ]
+    }
+  },
+  "timing_saved_run": {
+    "pairs": 500,
+    "scope": "After detection, four workers; hardware unavailable",
+    "times": {
+      "baseline_seconds": {
+        "mean": 3.8069977502000003,
+        "median": 2.7105653999988135,
+        "p95": 10.419686839999843
+      },
+      "reuse_seconds": {
+        "mean": 2.4112372053999533,
+        "median": 1.831345650000003,
+        "p95": 5.782201759999586
+      }
+    },
+    "mean_reduction_pct": 36.66302520737557,
+    "content_pred_baseline": 624,
+    "content_pred_reuse": 623,
+    "affected_sample": "223_alistapart_com",
+    "content_gt_at_affected_sample": 0
+  },
+  "chapter_word_counts": {
+    "01-dat-van-de.tex": {
+      "d9ad4ef": 1512,
+      "revised": 505,
+      "reduction_percent": 66.60052910052909
+    },
+    "02-motivation.tex": {
+      "d9ad4ef": 1549,
+      "revised": 536,
+      "reduction_percent": 65.39703034215623
+    }
+  }
+}

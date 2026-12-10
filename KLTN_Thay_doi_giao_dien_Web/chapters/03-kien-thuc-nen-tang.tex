@@ -8,9 +8,11 @@ Trong kiểm thử hồi quy trực quan, ảnh chuẩn ghi lại trạng thái 
 
 Mỗi phần tử được biểu diễn bằng một hộp giới hạn (\textit{bounding box}) và nội dung văn bản nếu nhận diện được. Hộp giới hạn có dạng \(b=(x_{1},y_{1},x_{2},y_{2})\), trong đó \((x_{1},y_{1})\) và \((x_{2},y_{2})\) lần lượt là góc trên trái và góc dưới phải. Tọa độ được tính theo pixel từ góc trên trái của ảnh. Từ hộp giới hạn, có thể xác định chiều rộng \(w(b)\), chiều cao \(h(b)\) và tọa độ tâm \(c(b)\) như sau:
 
-\[
-w(b)=x_{2}-x_{1},h(b)=y_{2}-y_{1},c(b)=\left(\frac{x_{1}+x_{2}}{2},\frac{y_{1}+y_{2}}{2}\right).
-\]
+\begin{equation}
+w(b)=x_{2}-x_{1},\quad h(b)=y_{2}-y_{1},\quad
+c(b)=\left(\frac{x_{1}+x_{2}}{2},\frac{y_{1}+y_{2}}{2}\right).
+\label{eq:box-dimensions}
+\end{equation}
 
 Mỗi ảnh được biểu diễn bởi một tập phần tử cùng các quan hệ chứa giữa chúng. Nếu hộp của phần tử \(i\) nằm hoàn toàn trong hộp của phần tử \(j\), quan hệ chứa về mặt hình học được biểu diễn là \(b_{i}\subseteq b_{j}\). Chẳng hạn, trong ví dụ Britannica ở Chương 2, hộp của nhãn “Subscribe Now!” nằm trong hộp nút, và hộp nút nằm trong hộp của khung quảng bá. Biểu diễn này giữ được cả ranh giới của nút và nội dung của nhãn để phục vụ đối sánh. Quan hệ chứa được suy ra từ bố cục quan sát được trên ảnh.
 
@@ -32,7 +34,7 @@ Mỗi ảnh được biểu diễn bởi một tập phần tử cùng các quan
   \end{tabularx}
 \end{table}
 
-Đầu ra của phương pháp là danh sách các hộp giới hạn chỉ vị trí của những vùng thay đổi được phát hiện. Với thay đổi hình học, một vùng đầu ra có thể bao cả vị trí trước và sau của cùng một phần tử, như hộp R trong Hình~\ref{fig:britannica-doi-sanh}. Để xác định hai vị trí có thuộc cùng một phần tử hay không, trước hết cần thiết lập quan hệ tương ứng giữa hai tập phần tử. Đây là bài toán đối sánh được trình bày ở Mục 3.2.
+Đầu ra của phương pháp là danh sách các hộp giới hạn chỉ vị trí của những vùng thay đổi được phát hiện. Với thay đổi hình học, một vùng đầu ra có thể bao cả vị trí trước và sau của cùng một phần tử, như hộp \(U\) trong Hình~\ref{fig:britannica-doi-sanh}. Để xác định hai vị trí có thuộc cùng một phần tử hay không, trước hết cần thiết lập quan hệ tương ứng giữa hai tập phần tử. Đây là bài toán đối sánh được trình bày ở Mục 3.2.
 
 \section{Đối sánh phần tử giữa hai ảnh}
 
@@ -42,10 +44,11 @@ Mỗi ảnh được biểu diễn bởi một tập phần tử cùng các quan
 
 Gọi \(C_{ij}\) là chi phí ghép \(e_{i}\) với \(f_{j}\), trong đó chi phí thấp biểu thị cặp có nhiều bằng chứng tương ứng hơn. Gọi \(x_{ij}\in \{0,1\}\) là biến quyết định, với \(x_{ij}=1\) khi cặp \((e_{i},f_{j})\) được chọn. Ràng buộc một–một được viết như sau:
 
-\[
+\begin{equation}
 \sum_{j=1}^{n} x_{ij}\leq 1 \quad (i=1,\ldots,m),\qquad
 \sum_{i=1}^{m} x_{ij}\leq 1 \quad (j=1,\ldots,n).
-\]
+\label{eq:correspondence-constraints}
+\end{equation}
 
 Để cho phép phần tử không có đối ứng, có thể biểu diễn lựa chọn \textbf{không ghép} bằng các phần tử giả mang chi phí tương ứng trong bài toán gán. Thuật toán Hungarian tìm một phương án có tổng chi phí nhỏ nhất cho toàn bộ phép gán. Cách tiếp cận này xét các cặp cùng nhau: khi một ứng viên có thể ghép với nhiều phần tử, việc chọn một cặp sẽ ảnh hưởng đến các lựa chọn còn lại. Một phần tử không được ghép là dấu hiệu cần xem xét khi phân tích thay đổi trạng thái hiển thị, vì kết quả này cũng có thể xuất phát từ việc bộ nhận diện bỏ sót phần tử trên một ảnh.
 
@@ -55,9 +58,10 @@ Chi phí ghép có thể kết hợp vị trí, kích thước, nội dung văn 
 
 Độ ổn định của một cặp được chọn có thể được xem xét bằng cách so sánh \textbf{chi phí tối ưu ban đầu} \(J^{\ast}\) với \textbf{chi phí tối ưu khi cấm cặp đó} \(J_{-ij}^{\ast}\). Chênh lệch được biểu diễn như sau:
 
-\[
+\begin{equation}
 \Delta_{ij}=J_{-ij}^{\ast}-J^{\ast}.
-\]
+\label{eq:assignment-gap}
+\end{equation}
 
 Với cùng một cấu hình tính chi phí, giá trị \(\Delta_{ij}\) nhỏ cho thấy vẫn có phương án thay thế với chi phí gần tương đương. Giá trị lớn hơn cho thấy việc loại cặp đã chọn làm chi phí tổng thể tăng nhiều hơn. Kết quả đối sánh và thông tin về độ ổn định của cặp ghép là cơ sở để hệ thống khoanh vùng thay đổi và để người kiểm thử truy vết các trường hợp cần rà soát.
 
@@ -69,7 +73,10 @@ Nghiên cứu đánh giá hai nhiệm vụ: \textbf{nhận diện phần tử tr
 
 Cho \(R\) là vùng dự đoán và \(G\) là vùng được chú thích. Độ đo \textit{Intersection over Union} (IoU) được tính bằng tỷ lệ giữa diện tích phần giao và diện tích phần hợp của hai vùng:
 
-\[ \operatorname{IoU}(R,G)=\frac{|R\cap G|}{|R\cup G|}, \]
+\begin{equation}
+  \operatorname{IoU}(R,G)=\frac{|R\cap G|}{|R\cup G|}.
+  \label{eq:change-iou}
+\end{equation}
 
 trong đó \(|\cdot |\) ký hiệu diện tích. IoU nằm trong khoảng \([0,1]\). Giá trị bằng 0 khi hai vùng không giao nhau và bằng 1 khi hai vùng trùng khít. Do mẫu số bao gồm cả phần dự đoán nằm ngoài vùng chú thích, IoU giảm khi hộp dự đoán mở rộng quá nhiều, kể cả khi hộp đó chứa toàn bộ vùng chú thích.
 
@@ -79,7 +86,10 @@ trong đó \(|\cdot |\) ký hiệu diện tích. IoU nằm trong khoảng \([0,1
 
 Trong bài toán định vị thay đổi hình học, một hộp bao dự đoán có thể chứa cả vị trí trước và sau của phần tử. Khi hai vị trí cách xa nhau, hộp bao còn chứa khoảng trống ở giữa và có thể có IoU thấp khi so với từng vùng chú thích. Để đo phần diện tích chú thích được dự đoán bao phủ, nghiên cứu sử dụng CCR:
 
-\[ \operatorname{CCR}(R,G)=\frac{|R\cap G|}{|G|}. \]
+\begin{equation}
+  \operatorname{CCR}(R,G)=\frac{|R\cap G|}{|G|}.
+  \label{eq:change-ccr}
+\end{equation}
 
 CCR bằng 1 khi vùng dự đoán chứa toàn bộ vùng chú thích. Trong ví dụ Britannica, hộp bao \(U\) có IoU khoảng \(0,261\) với mỗi vùng chú thích G0 và G1, đồng thời có CCR bằng \(1,000\) ở cả hai vị trí. Hai giá trị này cho biết hộp bao chứa đầy đủ từng vùng chú thích và có diện tích lớn hơn đáng kể do bao cả hai vị trí.
 
@@ -87,19 +97,35 @@ CCR bằng 1 khi vùng dự đoán chứa toàn bộ vùng chú thích. Trong v�
 
 Trong đánh giá thay đổi hình học, một vùng chú thích được tính là đã được định vị nếu có vùng dự đoán hoặc vùng tổng hợp theo quy tắc chấm thỏa mãn ít nhất một trong hai điều kiện:
 
-\[ \operatorname{IoU}(R,G)\geq 0{,}30 \qquad \text{hoặc} \qquad \operatorname{CCR}(R,G)\geq 0{,}50. \]
+\begin{equation}
+  \operatorname{IoU}(R,G)\geq 0{,}30 \qquad \text{hoặc} \qquad
+  \operatorname{CCR}(R,G)\geq 0{,}50.
+  \label{eq:change-overlap-rule}
+\end{equation}
 
 Độ phủ được tính trên toàn bộ các vùng chú thích thuộc tập đánh giá:
 
-\[ \operatorname{Coverage} = \frac{\text{Số vùng chú thích được định vị theo quy tắc chấm}} {\text{Tổng số vùng chú thích trong tập đánh giá}}. \]
+\begin{equation}
+  \operatorname{Coverage}_{\text{vùng}}=\frac{N_{\text{phủ}}}{N_{\text{nhãn}}},
+  \label{eq:region-coverage}
+\end{equation}
+trong đó \(N_{\text{phủ}}\) đếm các vùng nhãn có ít nhất một liên kết đạt \eqref{eq:change-overlap-rule}. IoU trong \eqref{eq:change-iou} phạt phần dự đoán vượt ra ngoài nhãn. CCR trong \eqref{eq:change-ccr} giúp ghi nhận từng vị trí khi một hộp bao đi qua hai vị trí của cùng một phần tử. Một hộp lớn có thể đạt CCR cao dù bao nhiều vùng không đổi. Khi có đầu ra theo từng dự đoán, báo cáo thêm Precision và số dự đoán để đánh giá báo động giả. Phân tích độ nhạy có thể chấm riêng theo IoU để đo ảnh hưởng của điều kiện CCR.
 
-Mỗi vùng chú thích được đếm tối đa một lần. Một hộp bao có thể phủ nhiều vùng chú thích, như hộp \(U\) phủ cả G0 và G1 trong ví dụ Britannica. Vì vậy, độ phủ ở đây được tính theo vùng chú thích. Việc đánh giá độ phủ theo sự kiện cần ánh xạ các vùng về từng thay đổi thực tế. Để phân tích báo động giả, cần đếm các vùng dự đoán được chấm đúng trên tổng số vùng dự đoán.
+Độ phủ ở \eqref{eq:region-coverage} cho phép một hộp phủ nhiều vùng nhãn. Khi tính Precision, Recall và F1, bộ chấm chọn ghép một–một giữa dự đoán và vùng nhãn. Tập ghép ưu tiên số liên kết hợp lệ lớn nhất, rồi ưu tiên tổng IoU. Gọi \(M\) là số cặp được chọn, \(N_{\text{dự đoán}}\) là số vùng dự đoán, và \(N_{\text{nhãn}}\) là số vùng nhãn.
+\begin{equation}
+\operatorname{Precision}=\frac{M}{N_{\text{dự đoán}}},\quad
+\operatorname{Recall}=\frac{M}{N_{\text{nhãn}}},\quad
+F_1=\frac{2M}{N_{\text{dự đoán}}+N_{\text{nhãn}}}.
+\label{eq:one-to-one-metrics}
+\end{equation}
+
+Khi từng vùng chuẩn đã được gán vào một sự kiện, một sự kiện được tính là đã định vị nếu mọi vùng thành viên đều có liên kết hợp lệ. G0 và G1 trong ví dụ Britannica cùng thuộc một lần dịch chuyển và được xét chung ở cấp sự kiện. Độ phủ sự kiện được tính bằng tỷ lệ sự kiện đã định vị trên tổng số sự kiện được chú thích. Độ phủ sự kiện chỉ được báo khi có ánh xạ đầy đủ cho các vùng nhãn.
 
 Mục~5.1.3 trình bày riêng quy tắc chấm cho từng loại thay đổi.
 
 \section{Các phương pháp đối chiếu}
 
-Nghiên cứu sử dụng \textbf{Pixelmatch} để minh họa cách so sánh ở cấp điểm ảnh trên mẫu Britannica và tham chiếu \textbf{phương pháp dựa trên DOM của Nguyễn Khánh Linh (2026)} để làm rõ vai trò của thông tin cấu trúc trang. Hai hướng này giúp đối chiếu hai khía cạnh của phương pháp đề xuất: \textbf{thông tin mà đầu ra cung cấp} và \textbf{dữ liệu cần có để định vị thay đổi ở cấp phần tử}.
+Nghiên cứu dùng \textbf{Pixelmatch} để minh họa bản đồ sai khác điểm ảnh trên mẫu Britannica và chuyển bản đồ này thành hộp để đánh giá định lượng ở Mục~\ref{sec:pixelmatch-test}. Phương pháp dựa trên DOM của Nguyễn Khánh Linh (2026) được tham chiếu để làm rõ vai trò của thông tin cấu trúc trang.
 
 \subsection{So sánh điểm ảnh bằng Pixelmatch}
 

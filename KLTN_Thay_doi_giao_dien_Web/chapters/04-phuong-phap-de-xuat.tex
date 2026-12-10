@@ -14,6 +14,7 @@ Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý t�
 \end{figure}
 
 \section{Nhận diện và tổ chức phần tử trên từng ảnh}
+\label{sec:nhan-dien-phan-tu}
 
 \subsection{Tạo các hộp ứng viên}
 
@@ -27,10 +28,11 @@ Trong luồng xử lý theo lô, hệ thống trước hết xét quan hệ hìn
 
 Tiếp theo, \textbf{Weighted Boxes Fusion (WBF)} hợp nhất các hộp gần trùng đủ điều kiện. Hệ thống sắp các hộp theo điểm tin cậy giảm dần và lập nhóm quanh từng hộp hạt giống. Trong cấu hình đã kiểm chứng, hai hộp chỉ được xét gom theo WBF khi có IoU từ 0,85 trở lên và thuộc một trong các cặp nguồn được hỗ trợ: YOLO–YOLO, YOLO–OCR hoặc YOLO–OpenCV với phát hiện OpenCV là hộp chữ nhật. Với nhóm \(S\), tọa độ của hộp hợp nhất được tính theo từng thành phần:
 
-\[
+\begin{equation}
 b_{\mathrm{fused}} = \frac{\sum_{i\in S} w_i b_i}{\sum_{i\in S} w_i},
 \qquad w_i = s_i\alpha_i,
-\]
+\label{eq:weighted-box-fusion}
+\end{equation}
 
 trong đó \(s_{i}\) là điểm tin cậy của phát hiện và \(\alpha_{i}\) là hệ số nguồn. Cấu hình đã kiểm chứng dùng \(\alpha_{i}=1,2\) cho YOLO và \(1,0\) cho OCR hoặc OpenCV. Phép hợp nhất tạo một hộp mới từ các tọa độ thành viên và lưu thông tin về nguồn đóng góp.
 
@@ -58,9 +60,10 @@ Trong ví dụ Britannica, hai hộp nút cách nhau 400 px và có IoU bằng 0
 
 Content sử dụng cùng hàm giải bài toán gán với Geometry, nhưng xây dựng tập ứng viên từ các hộp có thông tin OCR và sử dụng hàm chi phí riêng. Văn bản trùng nhau được tính như một tín hiệu hỗ trợ trong chi phí ghép. Cách sử dụng này cho phép xét cả những cặp có nội dung đã đổi giữa hai ảnh.
 
-Ở chế độ tái sử dụng kết quả Geometry, Content tiếp nhận các cặp đáp ứng điều kiện lọc về đại diện OCR, mức chồng lấn và chất lượng ghép, rồi thực hiện phép gán cho những phần tử còn lại. Báo cáo thực nghiệm cần ghi rõ kết quả nào đến từ chế độ gán riêng và kết quả nào đến từ chế độ tái sử dụng.
+Ở chế độ tái sử dụng kết quả Geometry, Content tiếp nhận các cặp đáp ứng điều kiện lọc về đại diện OCR, mức chồng lấn và chất lượng ghép, rồi thực hiện phép gán cho những phần tử còn lại. Mục~\ref{sec:thoi-gian-xu-ly} so sánh hai chế độ trên cùng đầu vào.
 
 \section{Phát hiện và định vị vùng thay đổi}
+\label{sec:dinh-vi-thay-doi}
 
 \subsection{Định vị thay đổi hình học}
 

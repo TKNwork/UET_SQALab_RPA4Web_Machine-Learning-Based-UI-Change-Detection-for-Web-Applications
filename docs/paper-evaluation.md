@@ -55,3 +55,12 @@ Khi thử cấu hình, truyền thêm **--tune** cùng **--split dev**. Bộ ch�
 [Đối chiếu trên hồ sơ đã lưu](paper-evaluation-results.json) tái hiện độ phủ 158/270 của lượt kiểm tra Geometry tập đầu, 93/122 của Content và 255/333 của Visibility. Với Visibility, phép ghép một–một tái hiện 243/333. Bộ chấm chưa xác minh được kết quả Geometry lịch sử 533/691 vì thiếu dự đoán theo từng cặp. Kết quả theo split mới dùng để đối chiếu hồi cứu.
 
     python -m pytest tests/test_paper_evaluate.py
+
+## Đối chứng Pixelmatch
+
+Cài hai package đã khóa phiên bản rồi dùng [script đối chứng](../tools/evaluate_pixelmatch_baseline.py). Thư mục đầu vào chỉ định bằng **--frozen** chứa các thư mục geometry, content và visibility do script chuyển định dạng tạo ra. Có thể dùng thư mục làm việc bên ngoài repo cho ảnh mặt nạ.
+
+    npm ci --prefix tools/pixelmatch --ignore-scripts
+    python tools/evaluate_pixelmatch_baseline.py --repo . --packages tools/pixelmatch --frozen results/paper-inputs --work results/pixelmatch-masks --output results/pixelmatch-baseline.json
+
+[Kết quả đã lưu](pixelmatch-baseline-results.json) ghi đủ chín tổ hợp gom vùng trên dev, cấu hình cố định và chỉ số test. Kết quả so sánh Geometry dùng tập đầu có dự đoán đã lưu. Bảng riêng của tập sau chỉ có kết quả Pixelmatch và chưa có đối chứng cho phương pháp Geometry. Các nhánh được so sánh trên dữ liệu đã quan sát, theo cùng split và phép chấm. Pixelmatch yêu cầu hai ảnh cùng kích thước và báo lỗi nếu không trùng.

@@ -60,15 +60,17 @@ Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương đư�
     Cặp có nhiều vùng Geometry & 52 & 72 \\
     Cặp có nhiều loại nhãn vùng & 18 & 49 \\
     Cặp có nhiều bản ghi chèn thay đổi & 12 & 55 \\
+    Bản ghi chèn thay đổi hình học & 131 & 165 \\
+    Bản ghi đo được độ dịch tâm từ DOM & 21 & 60 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 Hai tập Geometry gồm các cặp có nhãn hình học trong dải mã 000–500 và 502–1005. Tất cả ảnh trong hai tập có kích thước \(1536\times826\) px. Website được đếm theo hostname trong URL, bỏ tiền tố \texttt{www.}. Hai tập có hai hostname chung. Các lượt đánh giá nội dung văn bản và trạng thái hiển thị dùng cùng 500 cặp đầu tiên (000–499), có giao với tập Geometry thứ nhất.
 
-Metadata ghi 296 bản ghi chèn được gắn nhãn hình học. Nhãn chuẩn ghi 691 vùng hình học. Một lần dịch chuyển có thể tạo nhiều vùng. Ở mẫu Britannica, G0 và G1 đánh dấu hai vị trí của cùng một nút. Khi không tìm được sai khác điểm ảnh để xác định vùng, bộ nhãn có thể dùng hộp DOM dự phòng. Độ phủ trong nghiên cứu được tính theo vùng chú thích. Ánh xạ từng vùng về sự kiện và độ đồng thuận giữa người chú thích chưa được kiểm chứng.
+Metadata ghi 296 sự kiện theo đơn vị \textbf{bản ghi chèn có nhãn hình học}. Nhãn chuẩn ghi 691 vùng hình học. Một bản ghi có thể sinh nhiều vùng. Ở mẫu Britannica, G0 và G1 đánh dấu hai vị trí của cùng một nút. Khi không tìm được sai khác điểm ảnh để xác định vùng, bộ nhãn có thể dùng hộp DOM dự phòng. Độ phủ trong nghiên cứu tính theo vùng chú thích. Ánh xạ từng vùng về sự kiện và độ đồng thuận giữa người chú thích chưa được kiểm chứng.
 
-Mức dịch tâm trên DOM được tính cho 21/131 bản ghi chèn của tập đầu và 60/165 của tập sau. Các bản ghi này có selector khớp duy nhất ở hai phía, hộp hợp lệ và cùng vị trí cuộn. Trung vị dịch tâm là 30 px ở mỗi nhóm đo được.
+Mức dịch tâm trên DOM được tính cho 21/131 bản ghi chèn của tập đầu và 60/165 của tập sau. Các bản ghi này có selector khớp duy nhất ở hai phía, hộp hợp lệ và cùng vị trí cuộn. Trung vị dịch tâm là 30 px ở mỗi nhóm. Khoảng tứ phân vị là 15–50 px ở tập đầu và 20,73–40 px ở tập sau. Những khoảng này mô tả các bản ghi đo được.
 
 Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ dữ liệu. Kiểu hiển thị được đưa vào hình để phân biệt với ba loại thay đổi được chấm trong nghiên cứu.
 
@@ -89,11 +91,13 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
 \clearpage
 \subsection{Cấu hình thực nghiệm và phương pháp đối chiếu}
 
+\textbf{Chia theo website.} Một manifest dùng chung cho Geometry, Content và Visibility chia 665 cặp khác nhau thành 178 cặp thuộc 58 website phát triển và 487 cặp thuộc 134 website kiểm tra. Hai nhóm không có website chung. Các phép đối chiếu dùng dự đoán đã lưu trên split mới là phân tích hồi cứu, vì dữ liệu đã được quan sát trước khi cố định cách chia. Kết quả Geometry lịch sử vẫn dùng phạm vi gốc. Quy tắc chia và nguồn các ngưỡng được lưu trong \path{docs/paper-evaluation.md}.
+
 \textbf{Tinh chỉnh bộ phát hiện.} YOLO26m được khởi tạo từ trọng số huấn luyện trước yolo26m.pt và tinh chỉnh trong \textbf{50 epoch} trên Kaggle với \textbf{hai GPU NVIDIA Tesla T4}. Cấu hình sử dụng kích thước đầu vào \textbf{640 px}, kích thước lô huấn luyện tổng \textbf{32 ảnh} và bộ tối ưu \textbf{AdamW} với tốc độ học ban đầu \textbf{0,002}. Checkpoint best.pt được đánh giá trên tập xác thực.
 
 \textbf{Cấu hình định vị thay đổi.} Đối với Geometry, cấu hình edges8 được dùng để xác định các cặp có thay đổi hình học, còn union\_support quy định cách chấm nhóm vùng dự đoán. Đối với Content, các lượt đánh giá sử dụng văn bản OCR lấy từ hộp hợp nhất hoặc trực tiếp từ đầu ra OCR. Đối với Visibility, ba cấu hình \textbf{Baseline}, \textbf{Image} và \textbf{Regions} được đánh giá theo các luồng xử lý đã trình bày ở Mục 4.4.
 
-\textbf{Phạm vi đối chiếu.} Pixelmatch minh họa cách bản đồ sai khác thể hiện hai vị trí của nút Britannica. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét trong phần nghiên cứu liên quan. Hai phương pháp này chưa được đánh giá định lượng cùng phương pháp đề xuất trên một tập ảnh, bộ nhãn và quy tắc chấm chung.
+\textbf{Phạm vi đối chiếu.} Ngoài ví dụ Britannica, Pixelmatch 7.2.0 được chạy trên 665 cặp khác nhau của các tập đánh giá với ngưỡng màu 0,20 và loại điểm ảnh khử răng cưa. Bản đồ sai khác được đóng hình thái, tách thành phần liên thông 8 hướng và lọc theo số điểm ảnh, sau đó chuyển thành hộp. Bộ chạy yêu cầu hai ảnh cùng kích thước và báo lỗi nếu kích thước khác nhau. Chín tổ hợp của ba kernel (3×3, 9×5, 15×9) và ba ngưỡng diện tích (8, 32, 128 điểm ảnh) được thử trên dev. Trung bình F1 của ba nhánh chọn kernel 15×9 và ngưỡng 128. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét định tính trong phần nghiên cứu liên quan.
 
 \subsection{Giao thức đánh giá}
 
@@ -108,6 +112,7 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
 \section{Kết quả thực nghiệm}
 
 \subsection{RQ1 — Khả năng định vị vùng thay đổi}
+\label{sec:ket-qua-dinh-vi}
 
 Nghiên cứu đánh giá khả năng định vị ba loại thay đổi giao diện gồm hình học, nội dung văn bản và trạng thái hiển thị. Độ phủ được tính bằng tỷ lệ vùng chú thích có ít nhất một dự đoán thỏa quy tắc chấm. Đối với thay đổi trạng thái hiển thị, nghiên cứu báo cáo thêm Precision, Recall và F1 sau khi ghép một–một các vùng dự đoán với vùng chú thích.
 
@@ -137,7 +142,39 @@ Ví dụ Pixelmatch ở Chương 2 minh họa sự khác nhau giữa bản đồ
 
 Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ các hộp sau hợp nhất định vị được \textbf{93 trong số 122 vùng chú thích}, tương ứng độ phủ \textbf{76,23\%} (KTC 95\% 64,96--87,42\%). Đây là kết quả chính theo quy tắc IoU hoặc CCR. Khi kiểm tra độ nhạy của cách chấm, thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích đưa độ phủ lên 77,05\% (94/122, KTC 95\% 65,87--88,00\%) trên cùng đầu ra dự đoán.
 
+Hình~\ref{fig:content-047} và Hình~\ref{fig:content-099} minh họa hai trường hợp hai chuỗi khác nhau được ghép đúng. Các hộp OCR trên từng ảnh có thể khác về chiều rộng. Hộp bao ghi lại vùng cần rà soát ở cả hai trạng thái.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/vi-du-content-047.png}
+  \caption{Mẫu Content 047. Nhãn “Newest Questions” đổi thành “Latest Questions”.}
+  \label{fig:content-047}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/vi-du-content-099.png}
+  \caption{Mẫu Content 099. Tiêu đề “Mới nhất” đổi thành “TIN NỔI BẬT”.}
+  \label{fig:content-099}
+\end{figure}
+
 \subsubsection*{Thay đổi trạng thái hiển thị}
+
+Hình~\ref{fig:visibility-001} cho ví dụ Regions định vị đúng dòng chữ bị ẩn. Hình~\ref{fig:visibility-038} cho thấy Regions có thể phát hiện sai khác màu của một nút vẫn hiển thị, trong khi nhãn Visibility ở vị trí biểu tượng Apple.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/vi-du-visibility-001.png}
+  \caption{Mẫu Visibility 001. Dòng chữ dưới tiêu đề Wikipedia biến mất.}
+  \label{fig:visibility-001}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/vi-du-visibility-038.png}
+  \caption{Mẫu Visibility 038. Ứng viên bao nút “Shop iPhone” đổi kiểu hiển thị, tách khỏi nhãn chuẩn tại biểu tượng Apple.}
+  \label{fig:visibility-038}
+\end{figure}
 
 \begin{table}[htbp]
   \centering
@@ -169,6 +206,34 @@ Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ 
 
 Regions, nhánh xử lý trực tiếp hai ảnh, có Recall và F1 cao nhất trong ba cấu hình khảo sát. \textbf{Độ phủ 255/333 (76,58\%)} đếm các vùng chú thích có ít nhất một hộp dự đoán hợp lệ. Sau ghép một–một, \textbf{243/333 vùng} có hộp tương ứng, cho Recall 72,97\%. Precision là 11,99\% trên 2.027 dự đoán. Cấu hình được chọn trên nhóm phát triển 75 cặp. Trên nhóm kiểm tra theo website gồm 425 cặp còn lại của tập đã khảo sát, nó ghép được 196/273 vùng, tương ứng Recall 71,79\% (KTC 95\% 57,54--84,56\%).
 
+
+\subsubsection*{Đối chiếu hồi cứu với Pixelmatch}
+\label{sec:pixelmatch-test}
+
+Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã lưu của từng nhánh trên cùng phần test của split website và cùng quy tắc \eqref{eq:change-overlap-rule}–\eqref{eq:one-to-one-metrics}. Với Geometry, phép so sánh dùng 97 cặp thuộc tập đầu. Tập sau có 105 cặp test và 286 vùng nhãn, đủ để chấm Pixelmatch (231/286 vùng được phủ) nhưng thiếu dự đoán theo cặp của phương pháp đề xuất để đối chiếu trực tiếp. Các số này được báo riêng với kết quả Geometry lịch sử.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đối chiếu hồi cứu trên phần test của split theo website.}
+  \label{tab:pixelmatch-test}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    \textbf{Nhánh và cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Hộp/cặp} \\
+    \midrule
+    Geometry tập đầu, Pixelmatch & 63,68\% & 10,18\% & 57,89\% & 17,31\% & 11,14 \\
+    Geometry tập đầu, đối sánh & 56,32\% & 8,48\% & 50,00\% & 14,50\% & 11,55 \\
+    \addlinespace
+    Content, Pixelmatch & 84,21\% & 2,47\% & 83,16\% & 4,80\% & 8,37 \\
+    Content, đối sánh OCR & 76,84\% & 13,49\% & 73,68\% & 22,80\% & 1,36 \\
+    \addlinespace
+    Visibility, Pixelmatch & 76,78\% & 5,88\% & 70,41\% & 10,85\% & 8,37 \\
+    Visibility, Regions & 76,40\% & 11,95\% & 72,28\% & 20,51\% & 4,23 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Pixelmatch có F1 cao hơn trên Geometry tập đầu. Khi phần tử dịch chuyển, bản đồ sai khác có thể tạo hai vùng tách rời, như hai vị trí của nút Britannica ở Hình~\ref{fig:britannica-pixelmatch}. Hai vùng có thể được chấm đúng độc lập ở cấp vùng, trong khi một hộp bao chung của phương pháp đối sánh chỉ được ghép với nhiều nhất một vùng nhãn. Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh, độc lập với YOLO, OCR và đối sánh. Regions có F1 20,51\% so với 10,85\% của Pixelmatch trên cùng 382 cặp.
 
 \subsection{RQ2 — Khả năng nhận diện phần tử theo kích thước}
 
@@ -259,25 +324,26 @@ Trong lượt lịch sử, bổ sung vùng nhóm tăng số vùng định vị t
 
 
 \subsection{RQ4 — Thời gian xử lý}
+\label{sec:thoi-gian-xu-ly}
 
 Thực nghiệm đo thời gian xử lý trên \textbf{500 cặp ảnh} để đánh giá ảnh hưởng của việc tái sử dụng kết quả đối sánh Geometry cho Content. Mỗi cặp được xử lý ở hai chế độ. Trong chế độ \textbf{gán riêng}, Content thực hiện phép gán trên tập ứng viên của mình. Trong chế độ \textbf{tái sử dụng}, Content tiếp nhận các cặp Geometry đủ điều kiện rồi thực hiện phép gán cho các phần tử còn lại. Hai chế độ dùng cùng ảnh chụp và cùng tệp JSON phát hiện. Thứ tự thực thi được đảo theo mã mẫu chẵn và lẻ để giảm ảnh hưởng của thứ tự chạy.
 
 \begin{table}[htbp]
   \centering
-  \caption{Thời gian xử lý và số dự đoán Content trên 500 cặp ảnh.}
+  \caption{Thời gian xử lý (giây/cặp) và số dự đoán Content trên 500 cặp ảnh.}
   \label{tab:5-8}
   \small
-  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.32\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
     \toprule
-    \textbf{Chế độ xử lý Content} & \textbf{Trung bình (giây/cặp)} & \textbf{Trung vị (giây/cặp)} & \textbf{Số dự đoán Content} \\
+    \textbf{Chế độ xử lý Content} & \textbf{Trung bình} & \textbf{Trung vị} & \textbf{p95} & \textbf{Số dự đoán} \\
     \midrule
-    Gán riêng & 3,807 & 2,711 & 624 \\
-    Tái sử dụng cặp Geometry & 2,411 & 1,831 & 623 \\
+    Gán riêng & 3,807 & 2,711 & 10,420 & 624 \\
+    Tái sử dụng cặp Geometry & 2,411 & 1,831 & 5,782 & 623 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Khi tái sử dụng các cặp Geometry đủ điều kiện, thời gian trung bình giảm từ \textbf{3,807 xuống 2,411 giây mỗi cặp}, tương ứng \textbf{36,66\%}. Thời gian trung vị cũng giảm từ \textbf{2,711 xuống 1,831 giây mỗi cặp}. Kết quả Geometry trùng khớp giữa hai chế độ trên cả \textbf{500 cặp ảnh}. Ở nhánh Content, đầu ra khác nhau trên một mẫu: chế độ tái sử dụng tạo ít hơn một dự đoán tại mẫu 223\_alistapart\_com. Phép đo ghi nhận sự khác biệt về đầu ra. Để xác định dự đoán này có ảnh hưởng đến độ phủ Content hay không, cần đối chiếu nó với vùng chú thích.
+Khi tái sử dụng các cặp Geometry đủ điều kiện, thời gian trung bình giảm từ \textbf{3,807 xuống 2,411 giây mỗi cặp}, tương ứng \textbf{36,66\%} theo số đo trước khi làm tròn. Kết quả Geometry trùng khớp giữa hai chế độ trên cả \textbf{500 cặp ảnh}. Nhật ký ghi nhận chế độ tái sử dụng tạo ít hơn một dự đoán Content tại mẫu 223\_alistapart\_com. Mẫu này chỉ có một nhãn Visibility và không có nhãn Content, nên mất dự đoán tại đây không làm giảm số vùng Content được phủ ở mẫu đó. Nhật ký so sánh ID cặp và bằng chứng chữ, chưa đủ để xác nhận mọi tọa độ vùng giữa hai chế độ giống nhau.
 
 Thời gian trong Bảng~\ref{tab:5-8} bao gồm \textbf{đọc ảnh và JSON phát hiện, đối sánh phần tử và tạo đầu ra định vị}. Phạm vi đo bắt đầu sau khi đã có kết quả nhận diện từ YOLO26, OCR và OpenCV, nên mức giảm \textbf{36,66\%} áp dụng cho phần xử lý sau nhận diện.
 
@@ -298,4 +364,4 @@ Nhánh nội dung văn bản đạt độ phủ 93/122 (76,23\%) theo quy tắc 
 
 \textbf{Tính hợp lệ của phép đo.} Độ phủ Geometry và Content tính theo vùng chú thích. Một hộp bao có thể phủ cả G0 và G1 của cùng một lần dịch chuyển, nên số vùng được phủ chưa cho biết số sự kiện được phát hiện. Điều kiện IoU hoặc CCR có thể chấp nhận hộp bao lớn chứa trọn vùng chú thích và bao cả phần giao diện không đổi. Với Regions, khi chỉ dùng \(\mathrm{IoU}\ge 0{,}30\), số cặp ghép giảm từ 243 xuống 231 trên cùng 333 vùng chuẩn. Một số nhãn dùng hộp DOM dự phòng, và độ đồng thuận giữa người chú thích chưa được đo. Đánh giá tiếp theo cần ánh xạ vùng về sự kiện, báo số dự đoán đúng theo ghép một--một và rà soát riêng nhóm nhãn dùng hộp DOM dự phòng.
 
-\textbf{Tính hợp lệ của kết luận.} Tập Content có 122 vùng chú thích. Nhiều cặp ảnh thuộc cùng website, do đó khoảng tin cậy của Content và Visibility được ước lượng theo cụm website. Chưa có kiểm định chênh lệch giữa các phương pháp đối chứng trên cùng tập ảnh, và thí nghiệm mốc OCR ở Bảng~\ref{tab:5-6} chỉ dùng mẫu Britannica. Phép đo thời gian bắt đầu sau bước nhận diện, còn ảnh hưởng của dự đoán Content khác nhau giữa hai chế độ tới độ phủ chưa được xác định. So sánh ghép cặp theo website và đo thời gian từ ảnh đầu vào đến đầu ra định vị trên cùng cấu hình phần cứng sẽ giúp kiểm chứng các kết luận tương ứng.
+\textbf{Tính hợp lệ của kết luận.} Tập Content có 122 vùng chú thích. Nhiều cặp ảnh thuộc cùng website, do đó khoảng tin cậy của Content và Visibility được ước lượng theo cụm website. Chưa có kiểm định chênh lệch giữa các phương pháp đối chứng trên cùng tập ảnh, và thí nghiệm mốc OCR ở Bảng~\ref{tab:5-6} chỉ dùng mẫu Britannica. Phép đo thời gian bắt đầu sau bước nhận diện. Nhật ký ghi số dự đoán và quan hệ đối sánh nhưng chưa ghi đủ vùng để chấm độc lập hai chế độ. So sánh ghép cặp theo website và đo thời gian từ ảnh đầu vào đến đầu ra định vị trên cùng cấu hình phần cứng sẽ giúp kiểm chứng các kết luận tương ứng.
