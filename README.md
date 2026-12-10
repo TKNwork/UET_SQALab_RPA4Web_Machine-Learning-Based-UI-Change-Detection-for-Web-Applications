@@ -71,6 +71,8 @@ Dataset, model, results, các bản snapshot lịch sử và môi trường loca
 
 Hướng dẫn input, output, lệnh chạy và giới hạn từng luồng: [WORKFLOWS.md](docs/WORKFLOWS.md). Windows checklist: [WINDOWS.md](docs/WINDOWS.md).
 
+Đánh giá baseline và ablation của báo cáo dùng [bộ chấm thống nhất và split theo website](docs/paper-evaluation.md).
+
 ## Cấu hình đường dẫn
 
 ```powershell

@@ -1,0 +1,5963 @@
+{
+  "seed": 20261210,
+  "selection": "lowest SHA256(seed:website), 30% of websites",
+  "website_aliases": {
+    "stackoverflow.co": "stackoverflow.com",
+    "trailhead.com": "salesforce.com",
+    "onepagelove.kit.com": "onepagelove.com",
+    "thewirecutter.com": "wirecutter.com"
+  },
+  "pairs": {
+    "000": {
+      "sample": "000_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "001": {
+      "sample": "001_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "002": {
+      "sample": "002_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "003": {
+      "sample": "003_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "004": {
+      "sample": "004_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "005": {
+      "sample": "005_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "006": {
+      "sample": "006_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 30
+      }
+    },
+    "007": {
+      "sample": "007_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "008": {
+      "sample": "008_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "009": {
+      "sample": "009_en_wikipedia_org",
+      "dataset": "dataset1",
+      "website": "wikipedia.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "010": {
+      "sample": "010_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "011": {
+      "sample": "011_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "012": {
+      "sample": "012_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "geometry_first": 6,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "013": {
+      "sample": "013_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "014": {
+      "sample": "014_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "015": {
+      "sample": "015_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 2
+      }
+    },
+    "016": {
+      "sample": "016_profile_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "017": {
+      "sample": "017_profile_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "018": {
+      "sample": "018_profile_w3schools_com",
+      "dataset": "dataset1",
+      "website": "w3schools.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "019": {
+      "sample": "019_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "020": {
+      "sample": "020_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "021": {
+      "sample": "021_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "022": {
+      "sample": "022_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "023": {
+      "sample": "023_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "024": {
+      "sample": "024_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "025": {
+      "sample": "025_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "026": {
+      "sample": "026_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "027": {
+      "sample": "027_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 6
+      }
+    },
+    "028": {
+      "sample": "028_standardebooks_org",
+      "dataset": "dataset1",
+      "website": "standardebooks.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "029": {
+      "sample": "029_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "030": {
+      "sample": "030_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "031": {
+      "sample": "031_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "032": {
+      "sample": "032_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "033": {
+      "sample": "033_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "034": {
+      "sample": "034_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 6
+      }
+    },
+    "035": {
+      "sample": "035_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "036": {
+      "sample": "036_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "037": {
+      "sample": "037_britannica_com",
+      "dataset": "dataset1",
+      "website": "britannica.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "038": {
+      "sample": "038_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "039": {
+      "sample": "039_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "040": {
+      "sample": "040_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "041": {
+      "sample": "041_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "042": {
+      "sample": "042_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "043": {
+      "sample": "043_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "044": {
+      "sample": "044_support_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "045": {
+      "sample": "045_support_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "046": {
+      "sample": "046_support_apple_com",
+      "dataset": "dataset1",
+      "website": "apple.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "047": {
+      "sample": "047_stackoverflow_com",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "048": {
+      "sample": "048_stackoverflow_com",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "049": {
+      "sample": "049_stackoverflow_com",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "050": {
+      "sample": "050_stackoverflow_com",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "051": {
+      "sample": "051_stackoverflow_com",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "052": {
+      "sample": "052_stackoverflow_co",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "053": {
+      "sample": "053_stackoverflow_co",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "054": {
+      "sample": "054_stackoverflow_co",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "055": {
+      "sample": "055_stackoverflow_co",
+      "dataset": "dataset1",
+      "website": "stackoverflow.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "056": {
+      "sample": "056_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "057": {
+      "sample": "057_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "058": {
+      "sample": "058_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "059": {
+      "sample": "059_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "060": {
+      "sample": "060_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "061": {
+      "sample": "061_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "062": {
+      "sample": "062_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "geometry_first": 10,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "063": {
+      "sample": "063_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "064": {
+      "sample": "064_css-tricks_com",
+      "dataset": "dataset1",
+      "website": "css-tricks.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "065": {
+      "sample": "065_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "066": {
+      "sample": "066_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "067": {
+      "sample": "067_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "068": {
+      "sample": "068_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "069": {
+      "sample": "069_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "070": {
+      "sample": "070_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "071": {
+      "sample": "071_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "072": {
+      "sample": "072_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "073": {
+      "sample": "073_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "074": {
+      "sample": "074_anthropic_com",
+      "dataset": "dataset1",
+      "website": "anthropic.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "075": {
+      "sample": "075_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 9,
+        "visibility": 0
+      }
+    },
+    "076": {
+      "sample": "076_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "077": {
+      "sample": "077_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "078": {
+      "sample": "078_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "079": {
+      "sample": "079_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "080": {
+      "sample": "080_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "081": {
+      "sample": "081_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "082": {
+      "sample": "082_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "083": {
+      "sample": "083_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "084": {
+      "sample": "084_remove_bg",
+      "dataset": "dataset1",
+      "website": "remove.bg",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "085": {
+      "sample": "085_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "086": {
+      "sample": "086_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "087": {
+      "sample": "087_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "088": {
+      "sample": "088_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "geometry_first": 3,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "089": {
+      "sample": "089_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "090": {
+      "sample": "090_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 4
+      }
+    },
+    "091": {
+      "sample": "091_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 4
+      }
+    },
+    "092": {
+      "sample": "092_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "093": {
+      "sample": "093_smashingmagazine_com",
+      "dataset": "dataset1",
+      "website": "smashingmagazine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "094": {
+      "sample": "094_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "095": {
+      "sample": "095_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "096": {
+      "sample": "096_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "097": {
+      "sample": "097_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "098": {
+      "sample": "098_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "099": {
+      "sample": "099_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "100": {
+      "sample": "100_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "1002": {
+      "sample": "1002_travelfashiongirl_com",
+      "dataset": "dataset2",
+      "website": "travelfashiongirl.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "101": {
+      "sample": "101_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "102": {
+      "sample": "102_kenh14_vn",
+      "dataset": "dataset1",
+      "website": "kenh14.vn",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "103": {
+      "sample": "103_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "104": {
+      "sample": "104_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "105": {
+      "sample": "105_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "106": {
+      "sample": "106_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "107": {
+      "sample": "107_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "108": {
+      "sample": "108_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "109": {
+      "sample": "109_data_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "110": {
+      "sample": "110_data360_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "111": {
+      "sample": "111_data360_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "112": {
+      "sample": "112_data360_worldbank_org",
+      "dataset": "dataset1",
+      "website": "worldbank.org",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "113": {
+      "sample": "113_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "114": {
+      "sample": "114_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "115": {
+      "sample": "115_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "116": {
+      "sample": "116_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "117": {
+      "sample": "117_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 2
+      }
+    },
+    "118": {
+      "sample": "118_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "119": {
+      "sample": "119_onepagelove_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "120": {
+      "sample": "120_onepagelove_kit_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "121": {
+      "sample": "121_onepagelove_kit_com",
+      "dataset": "dataset1",
+      "website": "onepagelove.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "122": {
+      "sample": "122_jsonplaceholder_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "123": {
+      "sample": "123_jsonplaceholder_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "124": {
+      "sample": "124_jsonplaceholder_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "125": {
+      "sample": "125_jsonplaceholder_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "geometry_first": 3,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "126": {
+      "sample": "126_jsonplaceholder_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "127": {
+      "sample": "127_my-json-server_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "128": {
+      "sample": "128_my-json-server_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "129": {
+      "sample": "129_my-json-server_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "130": {
+      "sample": "130_my-json-server_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "131": {
+      "sample": "131_my-json-server_typicode_com",
+      "dataset": "dataset1",
+      "website": "typicode.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "132": {
+      "sample": "132_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 1
+      }
+    },
+    "133": {
+      "sample": "133_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "134": {
+      "sample": "134_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "135": {
+      "sample": "135_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "136": {
+      "sample": "136_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "137": {
+      "sample": "137_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 5
+      }
+    },
+    "138": {
+      "sample": "138_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "139": {
+      "sample": "139_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "140": {
+      "sample": "140_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "141": {
+      "sample": "141_wikihow_com",
+      "dataset": "dataset1",
+      "website": "wikihow.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "142": {
+      "sample": "142_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "143": {
+      "sample": "143_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "144": {
+      "sample": "144_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 0,
+        "visibility": 12
+      }
+    },
+    "145": {
+      "sample": "145_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "146": {
+      "sample": "146_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "147": {
+      "sample": "147_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "148": {
+      "sample": "148_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "149": {
+      "sample": "149_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "150": {
+      "sample": "150_playwright_dev",
+      "dataset": "dataset1",
+      "website": "playwright.dev",
+      "cohorts": {
+        "content": 0,
+        "visibility": 6
+      }
+    },
+    "151": {
+      "sample": "151_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 13
+      }
+    },
+    "152": {
+      "sample": "152_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "153": {
+      "sample": "153_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "154": {
+      "sample": "154_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "155": {
+      "sample": "155_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "156": {
+      "sample": "156_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "157": {
+      "sample": "157_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "158": {
+      "sample": "158_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "159": {
+      "sample": "159_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "160": {
+      "sample": "160_goodreads_com",
+      "dataset": "dataset1",
+      "website": "goodreads.com",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "161": {
+      "sample": "161_arxiv_org",
+      "dataset": "dataset1",
+      "website": "arxiv.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "162": {
+      "sample": "162_arxiv_org",
+      "dataset": "dataset1",
+      "website": "arxiv.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "163": {
+      "sample": "163_arxiv_org",
+      "dataset": "dataset1",
+      "website": "arxiv.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "164": {
+      "sample": "164_arxiv_org",
+      "dataset": "dataset1",
+      "website": "arxiv.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "165": {
+      "sample": "165_arxiv_org",
+      "dataset": "dataset1",
+      "website": "arxiv.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "166": {
+      "sample": "166_quotes_toscrape_com",
+      "dataset": "dataset1",
+      "website": "toscrape.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "167": {
+      "sample": "167_quotes_toscrape_com",
+      "dataset": "dataset1",
+      "website": "toscrape.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "168": {
+      "sample": "168_quotes_toscrape_com",
+      "dataset": "dataset1",
+      "website": "toscrape.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "169": {
+      "sample": "169_quotes_toscrape_com",
+      "dataset": "dataset1",
+      "website": "toscrape.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "170": {
+      "sample": "170_quotes_toscrape_com",
+      "dataset": "dataset1",
+      "website": "toscrape.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "171": {
+      "sample": "171_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "172": {
+      "sample": "172_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "173": {
+      "sample": "173_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "174": {
+      "sample": "174_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "175": {
+      "sample": "175_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "176": {
+      "sample": "176_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "177": {
+      "sample": "177_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "178": {
+      "sample": "178_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "179": {
+      "sample": "179_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "180": {
+      "sample": "180_encyclopedia_com",
+      "dataset": "dataset1",
+      "website": "encyclopedia.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "181": {
+      "sample": "181_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 4
+      }
+    },
+    "182": {
+      "sample": "182_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "183": {
+      "sample": "183_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "184": {
+      "sample": "184_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "185": {
+      "sample": "185_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "186": {
+      "sample": "186_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "187": {
+      "sample": "187_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 2,
+        "visibility": 0
+      }
+    },
+    "188": {
+      "sample": "188_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "189": {
+      "sample": "189_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "190": {
+      "sample": "190_sec_gov",
+      "dataset": "dataset1",
+      "website": "sec.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "191": {
+      "sample": "191_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "192": {
+      "sample": "192_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "193": {
+      "sample": "193_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 8
+      }
+    },
+    "194": {
+      "sample": "194_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "195": {
+      "sample": "195_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "196": {
+      "sample": "196_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "197": {
+      "sample": "197_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 3,
+        "visibility": 0
+      }
+    },
+    "198": {
+      "sample": "198_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "199": {
+      "sample": "199_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "200": {
+      "sample": "200_worldnomads_com",
+      "dataset": "dataset1",
+      "website": "worldnomads.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "201": {
+      "sample": "201_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "202": {
+      "sample": "202_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "203": {
+      "sample": "203_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "204": {
+      "sample": "204_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "205": {
+      "sample": "205_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "206": {
+      "sample": "206_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "207": {
+      "sample": "207_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "208": {
+      "sample": "208_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "209": {
+      "sample": "209_gutenberg_org",
+      "dataset": "dataset1",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 34
+      }
+    },
+    "210": {
+      "sample": "210_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "211": {
+      "sample": "211_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "212": {
+      "sample": "212_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 2
+      }
+    },
+    "213": {
+      "sample": "213_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "214": {
+      "sample": "214_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "215": {
+      "sample": "215_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "216": {
+      "sample": "216_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "217": {
+      "sample": "217_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "218": {
+      "sample": "218_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "219": {
+      "sample": "219_martinfowler_com",
+      "dataset": "dataset1",
+      "website": "martinfowler.com",
+      "cohorts": {
+        "geometry_first": 6,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "220": {
+      "sample": "220_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "221": {
+      "sample": "221_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "222": {
+      "sample": "222_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "223": {
+      "sample": "223_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "224": {
+      "sample": "224_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "225": {
+      "sample": "225_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "226": {
+      "sample": "226_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "227": {
+      "sample": "227_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "228": {
+      "sample": "228_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "229": {
+      "sample": "229_alistapart_com",
+      "dataset": "dataset1",
+      "website": "alistapart.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "230": {
+      "sample": "230_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "231": {
+      "sample": "231_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "232": {
+      "sample": "232_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "233": {
+      "sample": "233_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "234": {
+      "sample": "234_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "235": {
+      "sample": "235_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "236": {
+      "sample": "236_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "237": {
+      "sample": "237_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "238": {
+      "sample": "238_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 4
+      }
+    },
+    "239": {
+      "sample": "239_plato_stanford_edu",
+      "dataset": "dataset1",
+      "website": "stanford.edu",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "240": {
+      "sample": "240_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "241": {
+      "sample": "241_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "242": {
+      "sample": "242_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "243": {
+      "sample": "243_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "244": {
+      "sample": "244_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "245": {
+      "sample": "245_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "246": {
+      "sample": "246_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "247": {
+      "sample": "247_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "248": {
+      "sample": "248_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 11
+      }
+    },
+    "249": {
+      "sample": "249_whatismybrowser_com",
+      "dataset": "dataset1",
+      "website": "whatismybrowser.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "250": {
+      "sample": "250_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "251": {
+      "sample": "251_brightside_me",
+      "dataset": "dataset1",
+      "website": "brightside.me",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "252": {
+      "sample": "252_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "253": {
+      "sample": "253_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "geometry_first": 13,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "254": {
+      "sample": "254_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "255": {
+      "sample": "255_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "geometry_first": 9,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "256": {
+      "sample": "256_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "257": {
+      "sample": "257_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "258": {
+      "sample": "258_automationexercise_com",
+      "dataset": "dataset1",
+      "website": "automationexercise.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "259": {
+      "sample": "259_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "260": {
+      "sample": "260_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "261": {
+      "sample": "261_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "262": {
+      "sample": "262_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "263": {
+      "sample": "263_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "264": {
+      "sample": "264_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "265": {
+      "sample": "265_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "266": {
+      "sample": "266_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 6
+      }
+    },
+    "267": {
+      "sample": "267_open-meteo_com",
+      "dataset": "dataset1",
+      "website": "open-meteo.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "268": {
+      "sample": "268_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "269": {
+      "sample": "269_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "270": {
+      "sample": "270_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "271": {
+      "sample": "271_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "272": {
+      "sample": "272_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "273": {
+      "sample": "273_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "274": {
+      "sample": "274_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "275": {
+      "sample": "275_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "276": {
+      "sample": "276_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "277": {
+      "sample": "277_weworkremotely_com",
+      "dataset": "dataset1",
+      "website": "weworkremotely.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "278": {
+      "sample": "278_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "content": 2,
+        "visibility": 2
+      }
+    },
+    "279": {
+      "sample": "279_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "280": {
+      "sample": "280_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "281": {
+      "sample": "281_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "282": {
+      "sample": "282_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "283": {
+      "sample": "283_help_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "284": {
+      "sample": "284_help_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "285": {
+      "sample": "285_help_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "286": {
+      "sample": "286_help_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "287": {
+      "sample": "287_help_usajobs_gov",
+      "dataset": "dataset1",
+      "website": "usajobs.gov",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "288": {
+      "sample": "288_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "289": {
+      "sample": "289_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "290": {
+      "sample": "290_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "291": {
+      "sample": "291_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "292": {
+      "sample": "292_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "293": {
+      "sample": "293_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "294": {
+      "sample": "294_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "295": {
+      "sample": "295_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "296": {
+      "sample": "296_abebooks_com",
+      "dataset": "dataset1",
+      "website": "abebooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "297": {
+      "sample": "297_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "298": {
+      "sample": "298_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "299": {
+      "sample": "299_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "300": {
+      "sample": "300_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "301": {
+      "sample": "301_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 5
+      }
+    },
+    "302": {
+      "sample": "302_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "303": {
+      "sample": "303_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "304": {
+      "sample": "304_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "305": {
+      "sample": "305_data_rijksmuseum_nl",
+      "dataset": "dataset1",
+      "website": "rijksmuseum.nl",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "306": {
+      "sample": "306_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "307": {
+      "sample": "307_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "308": {
+      "sample": "308_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 4,
+        "visibility": 0
+      }
+    },
+    "309": {
+      "sample": "309_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "310": {
+      "sample": "310_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "311": {
+      "sample": "311_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "312": {
+      "sample": "312_forum_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "313": {
+      "sample": "313_forum_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "314": {
+      "sample": "314_forum_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "315": {
+      "sample": "315_forum_librivox_org",
+      "dataset": "dataset1",
+      "website": "librivox.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 9
+      }
+    },
+    "316": {
+      "sample": "316_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "317": {
+      "sample": "317_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "geometry_first": 5,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "318": {
+      "sample": "318_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "319": {
+      "sample": "319_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "320": {
+      "sample": "320_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "321": {
+      "sample": "321_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "322": {
+      "sample": "322_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "323": {
+      "sample": "323_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "324": {
+      "sample": "324_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "325": {
+      "sample": "325_doaj_org",
+      "dataset": "dataset1",
+      "website": "doaj.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 5
+      }
+    },
+    "326": {
+      "sample": "326_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "327": {
+      "sample": "327_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "328": {
+      "sample": "328_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "329": {
+      "sample": "329_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "330": {
+      "sample": "330_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "geometry_first": 4,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "331": {
+      "sample": "331_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "332": {
+      "sample": "332_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "333": {
+      "sample": "333_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "334": {
+      "sample": "334_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "335": {
+      "sample": "335_thriftbooks_com",
+      "dataset": "dataset1",
+      "website": "thriftbooks.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "336": {
+      "sample": "336_httpbin_org",
+      "dataset": "dataset1",
+      "website": "httpbin.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "337": {
+      "sample": "337_httpbin_org",
+      "dataset": "dataset1",
+      "website": "httpbin.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "338": {
+      "sample": "338_httpbin_org",
+      "dataset": "dataset1",
+      "website": "httpbin.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "339": {
+      "sample": "339_httpbin_org",
+      "dataset": "dataset1",
+      "website": "httpbin.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "340": {
+      "sample": "340_kennethreitz_org",
+      "dataset": "dataset1",
+      "website": "kennethreitz.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "341": {
+      "sample": "341_kennethreitz_org",
+      "dataset": "dataset1",
+      "website": "kennethreitz.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 5
+      }
+    },
+    "342": {
+      "sample": "342_kennethreitz_org",
+      "dataset": "dataset1",
+      "website": "kennethreitz.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "343": {
+      "sample": "343_kjvstudy_org",
+      "dataset": "dataset1",
+      "website": "kjvstudy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "344": {
+      "sample": "344_kjvstudy_org",
+      "dataset": "dataset1",
+      "website": "kjvstudy.org",
+      "cohorts": {
+        "geometry_first": 3,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "345": {
+      "sample": "345_kjvstudy_org",
+      "dataset": "dataset1",
+      "website": "kjvstudy.org",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "346": {
+      "sample": "346_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "347": {
+      "sample": "347_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "348": {
+      "sample": "348_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "349": {
+      "sample": "349_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "350": {
+      "sample": "350_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_first": 6,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "351": {
+      "sample": "351_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "352": {
+      "sample": "352_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "353": {
+      "sample": "353_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "354": {
+      "sample": "354_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "355": {
+      "sample": "355_blog_glitch_com",
+      "dataset": "dataset1",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "356": {
+      "sample": "356_sitepoint_com",
+      "dataset": "dataset1",
+      "website": "sitepoint.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "357": {
+      "sample": "357_sitepoint_com",
+      "dataset": "dataset1",
+      "website": "sitepoint.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "358": {
+      "sample": "358_sitepoint_com",
+      "dataset": "dataset1",
+      "website": "sitepoint.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "359": {
+      "sample": "359_sitepoint_com",
+      "dataset": "dataset1",
+      "website": "sitepoint.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "360": {
+      "sample": "360_sitepoint_com",
+      "dataset": "dataset1",
+      "website": "sitepoint.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "361": {
+      "sample": "361_sitepoint_com",
+      "dataset": "dataset1",
+      "website": "sitepoint.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 2
+      }
+    },
+    "362": {
+      "sample": "362_threejs_org",
+      "dataset": "dataset1",
+      "website": "threejs.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "363": {
+      "sample": "363_threejs_org",
+      "dataset": "dataset1",
+      "website": "threejs.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "364": {
+      "sample": "364_threejs_org",
+      "dataset": "dataset1",
+      "website": "threejs.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "365": {
+      "sample": "365_discourse_threejs_org",
+      "dataset": "dataset1",
+      "website": "threejs.org",
+      "cohorts": {
+        "geometry_first": 10,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "366": {
+      "sample": "366_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "367": {
+      "sample": "367_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "368": {
+      "sample": "368_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "geometry_first": 15,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "369": {
+      "sample": "369_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "370": {
+      "sample": "370_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 0,
+        "visibility": 8
+      }
+    },
+    "371": {
+      "sample": "371_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 0,
+        "visibility": 24
+      }
+    },
+    "372": {
+      "sample": "372_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "373": {
+      "sample": "373_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "content": 1,
+        "visibility": 1
+      }
+    },
+    "374": {
+      "sample": "374_docusaurus_io",
+      "dataset": "dataset1",
+      "website": "docusaurus.io",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "375": {
+      "sample": "375_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "376": {
+      "sample": "376_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "377": {
+      "sample": "377_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "378": {
+      "sample": "378_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "379": {
+      "sample": "379_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "380": {
+      "sample": "380_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "381": {
+      "sample": "381_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "382": {
+      "sample": "382_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 2,
+        "visibility": 0
+      }
+    },
+    "383": {
+      "sample": "383_khanacademy_org",
+      "dataset": "dataset1",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "384": {
+      "sample": "384_romper_com",
+      "dataset": "dataset1",
+      "website": "romper.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "385": {
+      "sample": "385_romper_com",
+      "dataset": "dataset1",
+      "website": "romper.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "386": {
+      "sample": "386_romper_com",
+      "dataset": "dataset1",
+      "website": "romper.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "387": {
+      "sample": "387_yum_com",
+      "dataset": "dataset1",
+      "website": "yum.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "388": {
+      "sample": "388_academia_edu",
+      "dataset": "dataset1",
+      "website": "academia.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "389": {
+      "sample": "389_academia_edu",
+      "dataset": "dataset1",
+      "website": "academia.edu",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "390": {
+      "sample": "390_academia_edu",
+      "dataset": "dataset1",
+      "website": "academia.edu",
+      "cohorts": {
+        "geometry_first": 6,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "391": {
+      "sample": "391_academia_edu",
+      "dataset": "dataset1",
+      "website": "academia.edu",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "392": {
+      "sample": "392_pork_com",
+      "dataset": "dataset1",
+      "website": "pork.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "393": {
+      "sample": "393_pork_com",
+      "dataset": "dataset1",
+      "website": "pork.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "394": {
+      "sample": "394_pork_com",
+      "dataset": "dataset1",
+      "website": "pork.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "395": {
+      "sample": "395_pork_com",
+      "dataset": "dataset1",
+      "website": "pork.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "396": {
+      "sample": "396_pork_com",
+      "dataset": "dataset1",
+      "website": "pork.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "397": {
+      "sample": "397_calorieking_com",
+      "dataset": "dataset1",
+      "website": "calorieking.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "398": {
+      "sample": "398_calorieking_com",
+      "dataset": "dataset1",
+      "website": "calorieking.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "399": {
+      "sample": "399_calorieking_com",
+      "dataset": "dataset1",
+      "website": "calorieking.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "400": {
+      "sample": "400_liverampup_com",
+      "dataset": "dataset1",
+      "website": "liverampup.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "401": {
+      "sample": "401_liverampup_com",
+      "dataset": "dataset1",
+      "website": "liverampup.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "402": {
+      "sample": "402_macosx_com",
+      "dataset": "dataset1",
+      "website": "macosx.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "403": {
+      "sample": "403_macosx_com",
+      "dataset": "dataset1",
+      "website": "macosx.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 3
+      }
+    },
+    "404": {
+      "sample": "404_macosx_com",
+      "dataset": "dataset1",
+      "website": "macosx.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "405": {
+      "sample": "405_smithsonianmag_com",
+      "dataset": "dataset1",
+      "website": "smithsonianmag.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "406": {
+      "sample": "406_smithsonianmag_com",
+      "dataset": "dataset1",
+      "website": "smithsonianmag.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "407": {
+      "sample": "407_martha_com",
+      "dataset": "dataset1",
+      "website": "martha.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "408": {
+      "sample": "408_martha_com",
+      "dataset": "dataset1",
+      "website": "martha.com",
+      "cohorts": {
+        "content": 3,
+        "visibility": 1
+      }
+    },
+    "409": {
+      "sample": "409_imbored_com",
+      "dataset": "dataset1",
+      "website": "imbored.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "410": {
+      "sample": "410_ixl_com",
+      "dataset": "dataset1",
+      "website": "ixl.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "411": {
+      "sample": "411_ixl_com",
+      "dataset": "dataset1",
+      "website": "ixl.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "412": {
+      "sample": "412_ixl_com",
+      "dataset": "dataset1",
+      "website": "ixl.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "413": {
+      "sample": "413_foodbloggerpro_com",
+      "dataset": "dataset1",
+      "website": "foodbloggerpro.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "414": {
+      "sample": "414_foodbloggerpro_com",
+      "dataset": "dataset1",
+      "website": "foodbloggerpro.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "415": {
+      "sample": "415_foodbloggerpro_com",
+      "dataset": "dataset1",
+      "website": "foodbloggerpro.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "416": {
+      "sample": "416_practicalselfreliance_com",
+      "dataset": "dataset1",
+      "website": "practicalselfreliance.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "417": {
+      "sample": "417_thecookverse_com",
+      "dataset": "dataset1",
+      "website": "thecookverse.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 2
+      }
+    },
+    "418": {
+      "sample": "418_thecookverse_com",
+      "dataset": "dataset1",
+      "website": "thecookverse.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "419": {
+      "sample": "419_thecookverse_com",
+      "dataset": "dataset1",
+      "website": "thecookverse.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "420": {
+      "sample": "420_recipesfrommom_com",
+      "dataset": "dataset1",
+      "website": "recipesfrommom.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "421": {
+      "sample": "421_recipesfrommom_com",
+      "dataset": "dataset1",
+      "website": "recipesfrommom.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "422": {
+      "sample": "422_cmsimple_org",
+      "dataset": "dataset1",
+      "website": "cmsimple.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "423": {
+      "sample": "423_brighteyedbaker_com",
+      "dataset": "dataset1",
+      "website": "brighteyedbaker.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "424": {
+      "sample": "424_brighteyedbaker_com",
+      "dataset": "dataset1",
+      "website": "brighteyedbaker.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "425": {
+      "sample": "425_brighteyedbaker_com",
+      "dataset": "dataset1",
+      "website": "brighteyedbaker.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "426": {
+      "sample": "426_brighteyedbaker_com",
+      "dataset": "dataset1",
+      "website": "brighteyedbaker.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "427": {
+      "sample": "427_smokeybarn_com",
+      "dataset": "dataset1",
+      "website": "smokeybarn.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "428": {
+      "sample": "428_smokeybarn_com",
+      "dataset": "dataset1",
+      "website": "smokeybarn.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "429": {
+      "sample": "429_gatheranddine_com",
+      "dataset": "dataset1",
+      "website": "gatheranddine.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "430": {
+      "sample": "430_gatheranddine_com",
+      "dataset": "dataset1",
+      "website": "gatheranddine.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 1
+      }
+    },
+    "431": {
+      "sample": "431_gatheranddine_com",
+      "dataset": "dataset1",
+      "website": "gatheranddine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "432": {
+      "sample": "432_gatheranddine_com",
+      "dataset": "dataset1",
+      "website": "gatheranddine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "433": {
+      "sample": "433_gatheranddine_com",
+      "dataset": "dataset1",
+      "website": "gatheranddine.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "434": {
+      "sample": "434_thegourmetgourmand_com",
+      "dataset": "dataset1",
+      "website": "thegourmetgourmand.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "435": {
+      "sample": "435_classtools_net",
+      "dataset": "dataset1",
+      "website": "classtools.net",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "436": {
+      "sample": "436_classtools_net",
+      "dataset": "dataset1",
+      "website": "classtools.net",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "437": {
+      "sample": "437_classtools_net",
+      "dataset": "dataset1",
+      "website": "classtools.net",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "438": {
+      "sample": "438_classtools_net",
+      "dataset": "dataset1",
+      "website": "classtools.net",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "439": {
+      "sample": "439_ideas_ted_com",
+      "dataset": "dataset1",
+      "website": "ted.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 1
+      }
+    },
+    "440": {
+      "sample": "440_ideas_ted_com",
+      "dataset": "dataset1",
+      "website": "ted.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "441": {
+      "sample": "441_ideas_ted_com",
+      "dataset": "dataset1",
+      "website": "ted.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "442": {
+      "sample": "442_famousdaves_com",
+      "dataset": "dataset1",
+      "website": "famousdaves.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "443": {
+      "sample": "443_famousdaves_com",
+      "dataset": "dataset1",
+      "website": "famousdaves.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "444": {
+      "sample": "444_famousdaves_com",
+      "dataset": "dataset1",
+      "website": "famousdaves.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "445": {
+      "sample": "445_myfoodstory_com",
+      "dataset": "dataset1",
+      "website": "myfoodstory.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "446": {
+      "sample": "446_myfoodstory_com",
+      "dataset": "dataset1",
+      "website": "myfoodstory.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "447": {
+      "sample": "447_myfoodstory_com",
+      "dataset": "dataset1",
+      "website": "myfoodstory.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "448": {
+      "sample": "448_myfoodstory_com",
+      "dataset": "dataset1",
+      "website": "myfoodstory.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "449": {
+      "sample": "449_makemegeeky_com",
+      "dataset": "dataset1",
+      "website": "makemegeeky.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "450": {
+      "sample": "450_makemegeeky_com",
+      "dataset": "dataset1",
+      "website": "makemegeeky.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "451": {
+      "sample": "451_makemegeeky_com",
+      "dataset": "dataset1",
+      "website": "makemegeeky.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 7,
+        "visibility": 0
+      }
+    },
+    "452": {
+      "sample": "452_makemegeeky_com",
+      "dataset": "dataset1",
+      "website": "makemegeeky.com",
+      "cohorts": {
+        "geometry_first": 6,
+        "content": 0,
+        "visibility": 3
+      }
+    },
+    "453": {
+      "sample": "453_makemegeeky_com",
+      "dataset": "dataset1",
+      "website": "makemegeeky.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 3
+      }
+    },
+    "454": {
+      "sample": "454_recipefairy_com",
+      "dataset": "dataset1",
+      "website": "recipefairy.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "455": {
+      "sample": "455_recipefairy_com",
+      "dataset": "dataset1",
+      "website": "recipefairy.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "456": {
+      "sample": "456_recipefairy_com",
+      "dataset": "dataset1",
+      "website": "recipefairy.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "457": {
+      "sample": "457_holidaze_com",
+      "dataset": "dataset1",
+      "website": "holidaze.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "458": {
+      "sample": "458_analyticsofficer_com",
+      "dataset": "dataset1",
+      "website": "analyticsofficer.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "459": {
+      "sample": "459_analyticsofficer_com",
+      "dataset": "dataset1",
+      "website": "analyticsofficer.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "460": {
+      "sample": "460_analyticsofficer_com",
+      "dataset": "dataset1",
+      "website": "analyticsofficer.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 3
+      }
+    },
+    "461": {
+      "sample": "461_apa_org",
+      "dataset": "dataset1",
+      "website": "apa.org",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "462": {
+      "sample": "462_apa_org",
+      "dataset": "dataset1",
+      "website": "apa.org",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "463": {
+      "sample": "463_goodhousekeeping_com",
+      "dataset": "dataset1",
+      "website": "goodhousekeeping.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "464": {
+      "sample": "464_thefamilyhandyman_com",
+      "dataset": "dataset1",
+      "website": "thefamilyhandyman.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "465": {
+      "sample": "465_thefamilyhandyman_com",
+      "dataset": "dataset1",
+      "website": "thefamilyhandyman.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "466": {
+      "sample": "466_thefamilyhandyman_com",
+      "dataset": "dataset1",
+      "website": "thefamilyhandyman.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "467": {
+      "sample": "467_handy_com",
+      "dataset": "dataset1",
+      "website": "handy.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "468": {
+      "sample": "468_handy_com",
+      "dataset": "dataset1",
+      "website": "handy.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "469": {
+      "sample": "469_handy_com",
+      "dataset": "dataset1",
+      "website": "handy.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "470": {
+      "sample": "470_wordnik_com",
+      "dataset": "dataset1",
+      "website": "wordnik.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "471": {
+      "sample": "471_wordnik_com",
+      "dataset": "dataset1",
+      "website": "wordnik.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "472": {
+      "sample": "472_wordnik_com",
+      "dataset": "dataset1",
+      "website": "wordnik.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "473": {
+      "sample": "473_wordnik_com",
+      "dataset": "dataset1",
+      "website": "wordnik.com",
+      "cohorts": {
+        "content": 2,
+        "visibility": 0
+      }
+    },
+    "474": {
+      "sample": "474_gottabemobile_com",
+      "dataset": "dataset1",
+      "website": "gottabemobile.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "475": {
+      "sample": "475_gottabemobile_com",
+      "dataset": "dataset1",
+      "website": "gottabemobile.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "476": {
+      "sample": "476_vinepair_com",
+      "dataset": "dataset1",
+      "website": "vinepair.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "477": {
+      "sample": "477_vinepair_com",
+      "dataset": "dataset1",
+      "website": "vinepair.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "478": {
+      "sample": "478_joincake_com",
+      "dataset": "dataset1",
+      "website": "joincake.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 2
+      }
+    },
+    "479": {
+      "sample": "479_joincake_com",
+      "dataset": "dataset1",
+      "website": "joincake.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "480": {
+      "sample": "480_joincake_com",
+      "dataset": "dataset1",
+      "website": "joincake.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "481": {
+      "sample": "481_thegoodtrade_com",
+      "dataset": "dataset1",
+      "website": "thegoodtrade.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "482": {
+      "sample": "482_thegoodtrade_com",
+      "dataset": "dataset1",
+      "website": "thegoodtrade.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "483": {
+      "sample": "483_thegoodtrade_com",
+      "dataset": "dataset1",
+      "website": "thegoodtrade.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "484": {
+      "sample": "484_thegoodtrade_com",
+      "dataset": "dataset1",
+      "website": "thegoodtrade.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "485": {
+      "sample": "485_fitbit_com",
+      "dataset": "dataset1",
+      "website": "fitbit.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "486": {
+      "sample": "486_fitbit_com",
+      "dataset": "dataset1",
+      "website": "fitbit.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "487": {
+      "sample": "487_fitbit_com",
+      "dataset": "dataset1",
+      "website": "fitbit.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "488": {
+      "sample": "488_creditkarma_com",
+      "dataset": "dataset1",
+      "website": "creditkarma.com",
+      "cohorts": {
+        "geometry_first": 2,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "489": {
+      "sample": "489_creditkarma_com",
+      "dataset": "dataset1",
+      "website": "creditkarma.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "490": {
+      "sample": "490_creditkarma_com",
+      "dataset": "dataset1",
+      "website": "creditkarma.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 1
+      }
+    },
+    "491": {
+      "sample": "491_nerdwallet_com",
+      "dataset": "dataset1",
+      "website": "nerdwallet.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 2
+      }
+    },
+    "492": {
+      "sample": "492_nerdwallet_com",
+      "dataset": "dataset1",
+      "website": "nerdwallet.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 2,
+        "visibility": 0
+      }
+    },
+    "493": {
+      "sample": "493_nerdwallet_com",
+      "dataset": "dataset1",
+      "website": "nerdwallet.com",
+      "cohorts": {
+        "content": 2,
+        "visibility": 0
+      }
+    },
+    "494": {
+      "sample": "494_nerdwallet_com",
+      "dataset": "dataset1",
+      "website": "nerdwallet.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "495": {
+      "sample": "495_delicious_com",
+      "dataset": "dataset1",
+      "website": "delicious.com",
+      "cohorts": {
+        "content": 1,
+        "visibility": 0
+      }
+    },
+    "496": {
+      "sample": "496_delicious_com",
+      "dataset": "dataset1",
+      "website": "delicious.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "497": {
+      "sample": "497_tacobell_com",
+      "dataset": "dataset1",
+      "website": "tacobell.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 10
+      }
+    },
+    "498": {
+      "sample": "498_tacobell_com",
+      "dataset": "dataset1",
+      "website": "tacobell.com",
+      "cohorts": {
+        "geometry_first": 1,
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "499": {
+      "sample": "499_tacobell_com",
+      "dataset": "dataset1",
+      "website": "tacobell.com",
+      "cohorts": {
+        "content": 0,
+        "visibility": 0
+      }
+    },
+    "503": {
+      "sample": "503_bricklink_com",
+      "dataset": "dataset2",
+      "website": "bricklink.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "506": {
+      "sample": "506_bricklink_com",
+      "dataset": "dataset2",
+      "website": "bricklink.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "511": {
+      "sample": "511_americanalmanac_com",
+      "dataset": "dataset2",
+      "website": "americanalmanac.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "515": {
+      "sample": "515_wandersafe_com",
+      "dataset": "dataset2",
+      "website": "wandersafe.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "521": {
+      "sample": "521_flavorwire_com",
+      "dataset": "dataset2",
+      "website": "flavorwire.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "523": {
+      "sample": "523_flavorwire_com",
+      "dataset": "dataset2",
+      "website": "flavorwire.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "526": {
+      "sample": "526_vulture_com",
+      "dataset": "dataset2",
+      "website": "vulture.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "528": {
+      "sample": "528_vulture_com",
+      "dataset": "dataset2",
+      "website": "vulture.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "532": {
+      "sample": "532_vice_com",
+      "dataset": "dataset2",
+      "website": "vice.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "534": {
+      "sample": "534_sfgate_com",
+      "dataset": "dataset2",
+      "website": "sfgate.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "538": {
+      "sample": "538_sfgate_com",
+      "dataset": "dataset2",
+      "website": "sfgate.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "540": {
+      "sample": "540_boxofficemojo_com",
+      "dataset": "dataset2",
+      "website": "boxofficemojo.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "541": {
+      "sample": "541_digitaltrends_com",
+      "dataset": "dataset2",
+      "website": "digitaltrends.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "542": {
+      "sample": "542_digitaltrends_com",
+      "dataset": "dataset2",
+      "website": "digitaltrends.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "545": {
+      "sample": "545_instructables_com",
+      "dataset": "dataset2",
+      "website": "instructables.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "548": {
+      "sample": "548_biography_com",
+      "dataset": "dataset2",
+      "website": "biography.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "550": {
+      "sample": "550_mentalfloss_com",
+      "dataset": "dataset2",
+      "website": "mentalfloss.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "551": {
+      "sample": "551_mentalfloss_com",
+      "dataset": "dataset2",
+      "website": "mentalfloss.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "555": {
+      "sample": "555_weatherbug_com",
+      "dataset": "dataset2",
+      "website": "weatherbug.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "557": {
+      "sample": "557_caranddriver_com",
+      "dataset": "dataset2",
+      "website": "caranddriver.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "566": {
+      "sample": "566_goodhousekeeping_com",
+      "dataset": "dataset2",
+      "website": "goodhousekeeping.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "567": {
+      "sample": "567_ok_com",
+      "dataset": "dataset2",
+      "website": "ok.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "570": {
+      "sample": "570_ok_com",
+      "dataset": "dataset2",
+      "website": "ok.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "572": {
+      "sample": "572_maketecheasier_com",
+      "dataset": "dataset2",
+      "website": "maketecheasier.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "573": {
+      "sample": "573_maketecheasier_com",
+      "dataset": "dataset2",
+      "website": "maketecheasier.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "575": {
+      "sample": "575_mailchimp_com",
+      "dataset": "dataset2",
+      "website": "mailchimp.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "582": {
+      "sample": "582_djangoproject_com",
+      "dataset": "dataset2",
+      "website": "djangoproject.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "587": {
+      "sample": "587_nodejs_org",
+      "dataset": "dataset2",
+      "website": "nodejs.org",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "588": {
+      "sample": "588_vuejs_org",
+      "dataset": "dataset2",
+      "website": "vuejs.org",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "589": {
+      "sample": "589_vuejs_org",
+      "dataset": "dataset2",
+      "website": "vuejs.org",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "593": {
+      "sample": "593_angular_io",
+      "dataset": "dataset2",
+      "website": "angular.io",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "595": {
+      "sample": "595_bootstrap_com",
+      "dataset": "dataset2",
+      "website": "bootstrap.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "598": {
+      "sample": "598_ionicframework_com",
+      "dataset": "dataset2",
+      "website": "ionicframework.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "599": {
+      "sample": "599_ionicframework_com",
+      "dataset": "dataset2",
+      "website": "ionicframework.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "601": {
+      "sample": "601_wordpress_org",
+      "dataset": "dataset2",
+      "website": "wordpress.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "604": {
+      "sample": "604_wordpress_org",
+      "dataset": "dataset2",
+      "website": "wordpress.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "606": {
+      "sample": "606_typography_com",
+      "dataset": "dataset2",
+      "website": "typography.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "610": {
+      "sample": "610_chartjs_org",
+      "dataset": "dataset2",
+      "website": "chartjs.org",
+      "cohorts": {
+        "geometry_second": 7
+      }
+    },
+    "611": {
+      "sample": "611_semantic-ui_com",
+      "dataset": "dataset2",
+      "website": "semantic-ui.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "615": {
+      "sample": "615_dafont_com",
+      "dataset": "dataset2",
+      "website": "dafont.com",
+      "cohorts": {
+        "geometry_second": 12
+      }
+    },
+    "616": {
+      "sample": "616_dafont_com",
+      "dataset": "dataset2",
+      "website": "dafont.com",
+      "cohorts": {
+        "geometry_second": 8
+      }
+    },
+    "621": {
+      "sample": "621_1001freefonts_com",
+      "dataset": "dataset2",
+      "website": "1001freefonts.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "625": {
+      "sample": "625_opendefinition_org",
+      "dataset": "dataset2",
+      "website": "opendefinition.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "626": {
+      "sample": "626_opendefinition_org",
+      "dataset": "dataset2",
+      "website": "opendefinition.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "628": {
+      "sample": "628_fontspace_com",
+      "dataset": "dataset2",
+      "website": "fontspace.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "632": {
+      "sample": "632_weather_gov",
+      "dataset": "dataset2",
+      "website": "weather.gov",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "633": {
+      "sample": "633_weather_gov",
+      "dataset": "dataset2",
+      "website": "weather.gov",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "634": {
+      "sample": "634_fontlibrary_org",
+      "dataset": "dataset2",
+      "website": "fontlibrary.org",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "636": {
+      "sample": "636_fontlibrary_org",
+      "dataset": "dataset2",
+      "website": "fontlibrary.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "638": {
+      "sample": "638_thefont_com",
+      "dataset": "dataset2",
+      "website": "thefont.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "644": {
+      "sample": "644_glitch_com",
+      "dataset": "dataset2",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "645": {
+      "sample": "645_glitch_com",
+      "dataset": "dataset2",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "646": {
+      "sample": "646_glitch_com",
+      "dataset": "dataset2",
+      "website": "glitch.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "649": {
+      "sample": "649_khanacademy_org",
+      "dataset": "dataset2",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "650": {
+      "sample": "650_khanacademy_org",
+      "dataset": "dataset2",
+      "website": "khanacademy.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "653": {
+      "sample": "653_sears_com",
+      "dataset": "dataset2",
+      "website": "sears.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "654": {
+      "sample": "654_trulyexperiences_com",
+      "dataset": "dataset2",
+      "website": "trulyexperiences.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "656": {
+      "sample": "656_trulyexperiences_com",
+      "dataset": "dataset2",
+      "website": "trulyexperiences.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "659": {
+      "sample": "659_urbandictionary_com",
+      "dataset": "dataset2",
+      "website": "urbandictionary.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "661": {
+      "sample": "661_usa_gov",
+      "dataset": "dataset2",
+      "website": "usa.gov",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "662": {
+      "sample": "662_freelancer_com",
+      "dataset": "dataset2",
+      "website": "freelancer.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "664": {
+      "sample": "664_freelancer_com",
+      "dataset": "dataset2",
+      "website": "freelancer.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "668": {
+      "sample": "668_gumroad_com",
+      "dataset": "dataset2",
+      "website": "gumroad.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "671": {
+      "sample": "671_buymeacoffee_com",
+      "dataset": "dataset2",
+      "website": "buymeacoffee.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "674": {
+      "sample": "674_zalando_com",
+      "dataset": "dataset2",
+      "website": "zalando.com",
+      "cohorts": {
+        "geometry_second": 26
+      }
+    },
+    "675": {
+      "sample": "675_zalando_com",
+      "dataset": "dataset2",
+      "website": "zalando.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "679": {
+      "sample": "679_dish_com",
+      "dataset": "dataset2",
+      "website": "dish.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "681": {
+      "sample": "681_lifehacker_com",
+      "dataset": "dataset2",
+      "website": "lifehacker.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "683": {
+      "sample": "683_lifehacker_com",
+      "dataset": "dataset2",
+      "website": "lifehacker.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "687": {
+      "sample": "687_last_fm",
+      "dataset": "dataset2",
+      "website": "last.fm",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "688": {
+      "sample": "688_last_fm",
+      "dataset": "dataset2",
+      "website": "last.fm",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "691": {
+      "sample": "691_comicbook_com",
+      "dataset": "dataset2",
+      "website": "comicbook.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "692": {
+      "sample": "692_comicbook_com",
+      "dataset": "dataset2",
+      "website": "comicbook.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "693": {
+      "sample": "693_softpedia_com",
+      "dataset": "dataset2",
+      "website": "softpedia.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "694": {
+      "sample": "694_softpedia_com",
+      "dataset": "dataset2",
+      "website": "softpedia.com",
+      "cohorts": {
+        "geometry_second": 6
+      }
+    },
+    "697": {
+      "sample": "697_pinkvilla_com",
+      "dataset": "dataset2",
+      "website": "pinkvilla.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "700": {
+      "sample": "700_horizoncloud_com",
+      "dataset": "dataset2",
+      "website": "horizoncloud.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "702": {
+      "sample": "702_gutenberg_org",
+      "dataset": "dataset2",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "704": {
+      "sample": "704_gutenberg_org",
+      "dataset": "dataset2",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "geometry_second": 9
+      }
+    },
+    "706": {
+      "sample": "706_gutenberg_org",
+      "dataset": "dataset2",
+      "website": "gutenberg.org",
+      "cohorts": {
+        "geometry_second": 8
+      }
+    },
+    "708": {
+      "sample": "708_hulu_com",
+      "dataset": "dataset2",
+      "website": "hulu.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "710": {
+      "sample": "710_asme_org",
+      "dataset": "dataset2",
+      "website": "asme.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "712": {
+      "sample": "712_justjared_com",
+      "dataset": "dataset2",
+      "website": "justjared.com",
+      "cohorts": {
+        "geometry_second": 6
+      }
+    },
+    "713": {
+      "sample": "713_justjared_com",
+      "dataset": "dataset2",
+      "website": "justjared.com",
+      "cohorts": {
+        "geometry_second": 5
+      }
+    },
+    "716": {
+      "sample": "716_grammarly_com",
+      "dataset": "dataset2",
+      "website": "grammarly.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "718": {
+      "sample": "718_grammarly_com",
+      "dataset": "dataset2",
+      "website": "grammarly.com",
+      "cohorts": {
+        "geometry_second": 8
+      }
+    },
+    "721": {
+      "sample": "721_unified_com",
+      "dataset": "dataset2",
+      "website": "unified.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "723": {
+      "sample": "723_unified_com",
+      "dataset": "dataset2",
+      "website": "unified.com",
+      "cohorts": {
+        "geometry_second": 10
+      }
+    },
+    "729": {
+      "sample": "729_healthyish_com",
+      "dataset": "dataset2",
+      "website": "healthyish.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "732": {
+      "sample": "732_uc_edu",
+      "dataset": "dataset2",
+      "website": "uc.edu",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "733": {
+      "sample": "733_uc_edu",
+      "dataset": "dataset2",
+      "website": "uc.edu",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "735": {
+      "sample": "735_uc_edu",
+      "dataset": "dataset2",
+      "website": "uc.edu",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "736": {
+      "sample": "736_uc_edu",
+      "dataset": "dataset2",
+      "website": "uc.edu",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "738": {
+      "sample": "738_sandbox_com",
+      "dataset": "dataset2",
+      "website": "sandbox.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "744": {
+      "sample": "744_townandcountrymag_com",
+      "dataset": "dataset2",
+      "website": "townandcountrymag.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "747": {
+      "sample": "747_thefoodnetwork_com",
+      "dataset": "dataset2",
+      "website": "thefoodnetwork.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "751": {
+      "sample": "751_japantoday_com",
+      "dataset": "dataset2",
+      "website": "japantoday.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "755": {
+      "sample": "755_starbucks_com",
+      "dataset": "dataset2",
+      "website": "starbucks.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "758": {
+      "sample": "758_digitalspy_com",
+      "dataset": "dataset2",
+      "website": "digitalspy.com",
+      "cohorts": {
+        "geometry_second": 5
+      }
+    },
+    "759": {
+      "sample": "759_techtimes_com",
+      "dataset": "dataset2",
+      "website": "techtimes.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "761": {
+      "sample": "761_techtimes_com",
+      "dataset": "dataset2",
+      "website": "techtimes.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "764": {
+      "sample": "764_businessoffashion_com",
+      "dataset": "dataset2",
+      "website": "businessoffashion.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "768": {
+      "sample": "768_trailhead_com",
+      "dataset": "dataset2",
+      "website": "salesforce.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "769": {
+      "sample": "769_jpost_com",
+      "dataset": "dataset2",
+      "website": "jpost.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "771": {
+      "sample": "771_jpost_com",
+      "dataset": "dataset2",
+      "website": "jpost.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "774": {
+      "sample": "774_adventure-journal_com",
+      "dataset": "dataset2",
+      "website": "adventure-journal.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "777": {
+      "sample": "777_fortress_com",
+      "dataset": "dataset2",
+      "website": "fortress.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "779": {
+      "sample": "779_fortress_com",
+      "dataset": "dataset2",
+      "website": "fortress.com",
+      "cohorts": {
+        "geometry_second": 9
+      }
+    },
+    "787": {
+      "sample": "787_thewirecutter_com",
+      "dataset": "dataset2",
+      "website": "wirecutter.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "793": {
+      "sample": "793_nifty_com",
+      "dataset": "dataset2",
+      "website": "nifty.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "799": {
+      "sample": "799_triphobo_com",
+      "dataset": "dataset2",
+      "website": "triphobo.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "800": {
+      "sample": "800_triphobo_com",
+      "dataset": "dataset2",
+      "website": "triphobo.com",
+      "cohorts": {
+        "geometry_second": 8
+      }
+    },
+    "803": {
+      "sample": "803_filmindependent_org",
+      "dataset": "dataset2",
+      "website": "filmindependent.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "804": {
+      "sample": "804_filmindependent_org",
+      "dataset": "dataset2",
+      "website": "filmindependent.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "808": {
+      "sample": "808_cheatsheet_com",
+      "dataset": "dataset2",
+      "website": "cheatsheet.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "818": {
+      "sample": "818_dishmaps_com",
+      "dataset": "dataset2",
+      "website": "dishmaps.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "826": {
+      "sample": "826_esquire_com",
+      "dataset": "dataset2",
+      "website": "esquire.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "829": {
+      "sample": "829_cbsnews_com",
+      "dataset": "dataset2",
+      "website": "cbsnews.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "831": {
+      "sample": "831_cbsnews_com",
+      "dataset": "dataset2",
+      "website": "cbsnews.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "834": {
+      "sample": "834_linda_com",
+      "dataset": "dataset2",
+      "website": "linda.com",
+      "cohorts": {
+        "geometry_second": 6
+      }
+    },
+    "838": {
+      "sample": "838_ziffdavis_com",
+      "dataset": "dataset2",
+      "website": "ziffdavis.com",
+      "cohorts": {
+        "geometry_second": 5
+      }
+    },
+    "840": {
+      "sample": "840_shearshare_com",
+      "dataset": "dataset2",
+      "website": "shearshare.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "841": {
+      "sample": "841_shearshare_com",
+      "dataset": "dataset2",
+      "website": "shearshare.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "843": {
+      "sample": "843_shearshare_com",
+      "dataset": "dataset2",
+      "website": "shearshare.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "845": {
+      "sample": "845_rainymood_com",
+      "dataset": "dataset2",
+      "website": "rainymood.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "847": {
+      "sample": "847_browniepointsblog_com",
+      "dataset": "dataset2",
+      "website": "browniepointsblog.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "849": {
+      "sample": "849_abc_go_com",
+      "dataset": "dataset2",
+      "website": "go.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "851": {
+      "sample": "851_healthline_com",
+      "dataset": "dataset2",
+      "website": "healthline.com",
+      "cohorts": {
+        "geometry_second": 5
+      }
+    },
+    "854": {
+      "sample": "854_cbsnews_com",
+      "dataset": "dataset2",
+      "website": "cbsnews.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "855": {
+      "sample": "855_cbsnews_com",
+      "dataset": "dataset2",
+      "website": "cbsnews.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "857": {
+      "sample": "857_jillhough_com",
+      "dataset": "dataset2",
+      "website": "jillhough.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "861": {
+      "sample": "861_prevention_com",
+      "dataset": "dataset2",
+      "website": "prevention.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "863": {
+      "sample": "863_rockpapershotgun_com",
+      "dataset": "dataset2",
+      "website": "rockpapershotgun.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "864": {
+      "sample": "864_rockpapershotgun_com",
+      "dataset": "dataset2",
+      "website": "rockpapershotgun.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "866": {
+      "sample": "866_tastingtable_com",
+      "dataset": "dataset2",
+      "website": "tastingtable.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "875": {
+      "sample": "875_usa_gov",
+      "dataset": "dataset2",
+      "website": "usa.gov",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "877": {
+      "sample": "877_thisiswhyimbroke_com",
+      "dataset": "dataset2",
+      "website": "thisiswhyimbroke.com",
+      "cohorts": {
+        "geometry_second": 8
+      }
+    },
+    "881": {
+      "sample": "881_goodfood_com_au",
+      "dataset": "dataset2",
+      "website": "goodfood.com.au",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "888": {
+      "sample": "888_thehappygrazer_com",
+      "dataset": "dataset2",
+      "website": "thehappygrazer.com",
+      "cohorts": {
+        "geometry_second": 10
+      }
+    },
+    "889": {
+      "sample": "889_dreamhost_com",
+      "dataset": "dataset2",
+      "website": "dreamhost.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "893": {
+      "sample": "893_workingmother_com",
+      "dataset": "dataset2",
+      "website": "workingmother.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "895": {
+      "sample": "895_travelchannel_com",
+      "dataset": "dataset2",
+      "website": "travelchannel.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "897": {
+      "sample": "897_starbucks_com",
+      "dataset": "dataset2",
+      "website": "starbucks.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "905": {
+      "sample": "905_thewire_com",
+      "dataset": "dataset2",
+      "website": "thewire.com",
+      "cohorts": {
+        "geometry_second": 6
+      }
+    },
+    "909": {
+      "sample": "909_geeksforgeeks_org",
+      "dataset": "dataset2",
+      "website": "geeksforgeeks.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "916": {
+      "sample": "916_scribd_com",
+      "dataset": "dataset2",
+      "website": "scribd.com",
+      "cohorts": {
+        "geometry_second": 5
+      }
+    },
+    "923": {
+      "sample": "923_lifehacker_com",
+      "dataset": "dataset2",
+      "website": "lifehacker.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "924": {
+      "sample": "924_lifehacker_com",
+      "dataset": "dataset2",
+      "website": "lifehacker.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "933": {
+      "sample": "933_seroundtable_com",
+      "dataset": "dataset2",
+      "website": "seroundtable.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "940": {
+      "sample": "940_freecodecamp_org",
+      "dataset": "dataset2",
+      "website": "freecodecamp.org",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "951": {
+      "sample": "951_gamedeveloper_com",
+      "dataset": "dataset2",
+      "website": "gamedeveloper.com",
+      "cohorts": {
+        "geometry_second": 4
+      }
+    },
+    "960": {
+      "sample": "960_mentalmars_com",
+      "dataset": "dataset2",
+      "website": "mentalmars.com",
+      "cohorts": {
+        "geometry_second": 5
+      }
+    },
+    "962": {
+      "sample": "962_seattletimes_com",
+      "dataset": "dataset2",
+      "website": "seattletimes.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "967": {
+      "sample": "967_goodhousekeeping_com",
+      "dataset": "dataset2",
+      "website": "goodhousekeeping.com",
+      "cohorts": {
+        "geometry_second": 9
+      }
+    },
+    "968": {
+      "sample": "968_goodhousekeeping_com",
+      "dataset": "dataset2",
+      "website": "goodhousekeeping.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "971": {
+      "sample": "971_cheatsheet_com",
+      "dataset": "dataset2",
+      "website": "cheatsheet.com",
+      "cohorts": {
+        "geometry_second": 2
+      }
+    },
+    "972": {
+      "sample": "972_familyhandyman_com",
+      "dataset": "dataset2",
+      "website": "familyhandyman.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "976": {
+      "sample": "976_urbandictionary_com",
+      "dataset": "dataset2",
+      "website": "urbandictionary.com",
+      "cohorts": {
+        "geometry_second": 3
+      }
+    },
+    "978": {
+      "sample": "978_thepoke_co_uk",
+      "dataset": "dataset2",
+      "website": "thepoke.co.uk",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "980": {
+      "sample": "980_thepoke_co_uk",
+      "dataset": "dataset2",
+      "website": "thepoke.co.uk",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "989": {
+      "sample": "989_geek_com",
+      "dataset": "dataset2",
+      "website": "geek.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "993": {
+      "sample": "993_maketecheasier_com",
+      "dataset": "dataset2",
+      "website": "maketecheasier.com",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "995": {
+      "sample": "995_weather_gov",
+      "dataset": "dataset2",
+      "website": "weather.gov",
+      "cohorts": {
+        "geometry_second": 1
+      }
+    },
+    "997": {
+      "sample": "997_thewirecutter_com",
+      "dataset": "dataset2",
+      "website": "wirecutter.com",
+      "cohorts": {
+        "geometry_second": 16
+      }
+    }
+  }
+}

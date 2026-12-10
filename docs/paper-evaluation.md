@@ -1,0 +1,57 @@
+# Giao thức đánh giá báo cáo
+
+## Phân chia theo website
+
+[dev.txt](../splits/dev.txt) và [test.txt](../splits/test.txt) lưu ID cặp ảnh. [pairs.json](../splits/pairs.json) ghi website, tên mẫu, bộ dữ liệu và số vùng nhãn theo từng tập. Một cặp có thể tham gia nhiều phép đánh giá và chỉ thuộc một split. Content và Visibility giữ cả cặp có 0 vùng mang nhãn tương ứng.
+
+[Script tạo split](../tools/build_paper_website_split.py) xếp website theo SHA-256 của chuỗi seed 20261210 và tên website, rồi chọn 30% số website vào dev. Website được nhóm từ tên miền trong metadata, gộp tên miền phụ và các bí danh trong manifest. Quy tắc tên miền áp dụng cho các hậu tố có trong hai bộ dữ liệu hiện tại. Việc chia tập dựa trên tên website và seed cố định.
+
+| Phạm vi | Cặp dev | Cặp test | Vùng dev | Vùng test |
+|---|---:|---:|---:|---:|
+| Geometry tập đầu | 34 | 97 | 80 | 190 |
+| Geometry tập sau | 60 | 105 | 135 | 286 |
+| Content | 118 | 382 | 27 | 95 |
+| Visibility | 118 | 382 | 66 | 267 |
+
+Toàn bộ 665 cặp khác nhau gồm 178 cặp thuộc 58 website dev và 487 cặp thuộc 134 website test. Split được cố định sau khi dữ liệu đã được sử dụng trong nghiên cứu. Đối chiếu dự đoán đã lưu trên split này là phân tích hồi cứu. Kết quả Geometry lịch sử 533/691 thiếu tử số theo mẫu nên giữ phạm vi đánh giá gốc. Thử nghiệm mới dùng dev để tinh chỉnh và dùng test để đánh giá cấu hình đã cố định.
+
+## Nguồn ngưỡng trong bản thảo
+
+| Khâu | Giá trị báo cáo | Nguồn chọn |
+|---|---|---|
+| YOLO26 | Mốc diện tích 1.024 và 9.216 px². Confidence 0,10 / 0,50 / 0,85 | Ngưỡng cấu hình nhận diện. Chưa truy được thử nghiệm dùng để chọn các ngưỡng confidence. [Mã lọc YOLO](<../OCR + Yolo26/yolo/test_yolo_inference.py>) |
+| OCR | Confidence 0,80 | Mặc định của lượt batch đã lưu. Chưa có hồ sơ chọn trên dev độc lập. [Luồng batch](<../OCR + Yolo26/run_dataset1_combine_pipeline.py>) |
+| WBF | IoU tối thiểu 0,85. Trọng số nguồn YOLO 1,2, OCR và OpenCV 1,0 | Cấu hình WBF và batch. Chưa có kết quả chọn trọng số hoặc IoU trên dev riêng. [Mã WBF](<../OCR + Yolo26/eval_groundtruth/01_deduplicate.py>) |
+| Gom trùng và quan hệ chứa | IoU 0,70, tương đồng OCR 0,92, tỷ lệ chứa 0,85 | Mặc định của bước chuẩn bị đối sánh sau WBF. [Mã so khớp](../output_dataset1/shared/matching.py) |
+| Geometry | Tâm hoặc cạnh dịch quá 8 px, hoặc kích thước đổi tương đối quá 15% | Cấu hình edges8 của mã và đánh giá lịch sử. Hồ sơ chọn ngưỡng theo website chưa truy được. [Luồng Geometry](../output_dataset1/geometry/pipeline.py) |
+| Content | Tỷ lệ điểm ảnh đổi tối thiểu 0,025 | Ngưỡng của bằng chứng ảnh trong cấu hình Content. Chưa có hồ sơ chọn trên dev độc lập. [Mã Content](../output_dataset1/content/pipeline.py) |
+| Regions | RGB 20, kernel 9 × 5, tương đồng ảnh < 0,65 | RGB 20 là cấu hình thu đề xuất. Kiến trúc và ngưỡng tương đồng được chọn trên 75 cặp phát triển của nghiên cứu Visibility trước đây, dùng cách chia khác manifest hiện tại. [Mô tả Regions](../KLTN_Thay_doi_giao_dien_Web/chapters/04-phuong-phap-de-xuat.tex) |
+| Giao thức chấm | IoU ≥ 0,30 hoặc CCR ≥ 0,50 | Ngưỡng chồng lấn với nhãn của phép đo dùng trong hồ sơ đã lưu. [Bộ chấm Visibility](../output_dataset1/evaluate_visibility.py) |
+
+## Bộ chấm thống nhất
+
+Dùng [evaluate.py](../evaluate.py) cho baseline và ablation mới. Cài môi trường theo [requirements/evaluation.txt](../requirements/evaluation.txt). Dự đoán và nhãn là hai JSON, khai báo loại thay đổi và có khóa cặp ảnh dạng chuỗi.
+
+**Dự đoán**
+
+    {"type":"geometry","pairs":{"031":[{"boxes":[[661,268,1220,319]]}]}}
+
+**Nhãn chuẩn**
+
+    {"type":"geometry","pairs":{"031":[{"bbox":[663,269,818,317],"event_id":"move_button"},{"bbox":[1063,269,1218,317],"event_id":"move_button"}]}}
+
+Tọa độ dùng xyxy trên ảnh gốc. Một dự đoán có thể có nhiều hộp thành viên. Bộ chấm lấy hợp hình học của các hộp. Với nhánh dùng hộp bao, đầu vào chứa chính hộp bao. Một cặp có mặt nhưng không có đầu ra cần ghi mảng rỗng. Bộ chấm báo lỗi nếu thiếu cặp trong phạm vi đã chọn hoặc số vùng nhãn không khớp manifest.
+
+Ví dụ chấm một cấu hình đã cố định trên test
+
+    python evaluate.py --type content --split test --predictions predictions.json --labels labels.json --output results/content/test
+
+Khi thử cấu hình, truyền thêm **--tune** cùng **--split dev**. Bộ chấm từ chối chế độ này trên test và all. Chọn **--geometry-cohort geometry_first** cho hồ sơ chỉ có tập đầu. Kết quả gồm **evaluation.json** có liên kết hợp lệ và các cặp được chọn, cùng **per_sample.csv** có số lượng và chỉ số theo từng mẫu.
+
+Độ phủ vùng đếm mọi vùng chuẩn có ít nhất một dự đoán đủ điều kiện. Precision, Recall và F1 dùng ghép một–một, tối đa số liên kết hợp lệ rồi tối đa tổng IoU. Recall cấp sự kiện chỉ xuất khi mọi vùng có ID sự kiện đã chú thích độc lập. Một sự kiện được phủ khi tất cả các vùng của nó được phủ. ID cặp và thứ tự vùng không được dùng để suy ra sự kiện.
+
+[Script chuyển định dạng](../tools/export_paper_evaluation.py) đọc hồ sơ đã lưu của Geometry, Content và Visibility. Với Geometry, script dùng hộp bao cho dự đoán đơn và hợp các hộp bao thành viên cho dự đoán nhóm. Với Content, script dùng hộp bao theo giao thức IoU/CCR chính.
+
+[Đối chiếu trên hồ sơ đã lưu](paper-evaluation-results.json) tái hiện độ phủ 158/270 của lượt kiểm tra Geometry tập đầu, 93/122 của Content và 255/333 của Visibility. Với Visibility, phép ghép một–một tái hiện 243/333. Bộ chấm chưa xác minh được kết quả Geometry lịch sử 533/691 vì thiếu dự đoán theo từng cặp. Kết quả theo split mới dùng để đối chiếu hồi cứu.
+
+    python -m pytest tests/test_paper_evaluate.py

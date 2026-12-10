@@ -1,0 +1,209 @@
+{
+  "interpretation": "Retrospective scoring of stored outputs. Geometry is the saved first-cohort replay, separate from historical 533/691. Grouped Content counts standalone plus grouped forecasts.",
+  "runs": {
+    "geometry": {
+      "all": {
+        "type": "geometry",
+        "split": "all",
+        "geometry_cohort": "geometry_first",
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 1473,
+          "regions": 270,
+          "covered": 158,
+          "matched": 142,
+          "events": null,
+          "events_covered": null,
+          "pairs": 131,
+          "coverage": 0.5851851851851851,
+          "precision": 0.09640190088255261,
+          "recall": 0.5259259259259259,
+          "f1": 0.1629374641422834,
+          "event_recall": null,
+          "predictions_per_pair": 11.244274809160306
+        }
+      },
+      "dev": {
+        "type": "geometry",
+        "split": "dev",
+        "geometry_cohort": "geometry_first",
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 353,
+          "regions": 80,
+          "covered": 51,
+          "matched": 47,
+          "events": null,
+          "events_covered": null,
+          "pairs": 34,
+          "coverage": 0.6375,
+          "precision": 0.13314447592067988,
+          "recall": 0.5875,
+          "f1": 0.21709006928406466,
+          "event_recall": null,
+          "predictions_per_pair": 10.382352941176471
+        }
+      },
+      "test": {
+        "type": "geometry",
+        "split": "test",
+        "geometry_cohort": "geometry_first",
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 1120,
+          "regions": 190,
+          "covered": 107,
+          "matched": 95,
+          "events": null,
+          "events_covered": null,
+          "pairs": 97,
+          "coverage": 0.5631578947368421,
+          "precision": 0.08482142857142858,
+          "recall": 0.5,
+          "f1": 0.1450381679389313,
+          "event_recall": null,
+          "predictions_per_pair": 11.54639175257732
+        }
+      }
+    },
+    "content": {
+      "all": {
+        "type": "content",
+        "split": "all",
+        "geometry_cohort": null,
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 650,
+          "regions": 122,
+          "covered": 93,
+          "matched": 89,
+          "events": null,
+          "events_covered": null,
+          "pairs": 500,
+          "coverage": 0.7622950819672131,
+          "precision": 0.13692307692307693,
+          "recall": 0.7295081967213115,
+          "f1": 0.23056994818652848,
+          "event_recall": null,
+          "predictions_per_pair": 1.3
+        }
+      },
+      "dev": {
+        "type": "content",
+        "split": "dev",
+        "geometry_cohort": null,
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 131,
+          "regions": 27,
+          "covered": 20,
+          "matched": 19,
+          "events": null,
+          "events_covered": null,
+          "pairs": 118,
+          "coverage": 0.7407407407407407,
+          "precision": 0.1450381679389313,
+          "recall": 0.7037037037037037,
+          "f1": 0.24050632911392406,
+          "event_recall": null,
+          "predictions_per_pair": 1.1101694915254237
+        }
+      },
+      "test": {
+        "type": "content",
+        "split": "test",
+        "geometry_cohort": null,
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 519,
+          "regions": 95,
+          "covered": 73,
+          "matched": 70,
+          "events": null,
+          "events_covered": null,
+          "pairs": 382,
+          "coverage": 0.7684210526315789,
+          "precision": 0.1348747591522158,
+          "recall": 0.7368421052631579,
+          "f1": 0.2280130293159609,
+          "event_recall": null,
+          "predictions_per_pair": 1.3586387434554974
+        }
+      }
+    },
+    "visibility": {
+      "all": {
+        "type": "visibility",
+        "split": "all",
+        "geometry_cohort": null,
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 2027,
+          "regions": 333,
+          "covered": 255,
+          "matched": 243,
+          "events": null,
+          "events_covered": null,
+          "pairs": 500,
+          "coverage": 0.7657657657657657,
+          "precision": 0.11988159842131228,
+          "recall": 0.7297297297297297,
+          "f1": 0.2059322033898305,
+          "event_recall": null,
+          "predictions_per_pair": 4.054
+        }
+      },
+      "dev": {
+        "type": "visibility",
+        "split": "dev",
+        "geometry_cohort": null,
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 412,
+          "regions": 66,
+          "covered": 51,
+          "matched": 50,
+          "events": null,
+          "events_covered": null,
+          "pairs": 118,
+          "coverage": 0.7727272727272727,
+          "precision": 0.12135922330097088,
+          "recall": 0.7575757575757576,
+          "f1": 0.20920502092050208,
+          "event_recall": null,
+          "predictions_per_pair": 3.4915254237288136
+        }
+      },
+      "test": {
+        "type": "visibility",
+        "split": "test",
+        "geometry_cohort": null,
+        "iou_threshold": 0.3,
+        "ccr_threshold": 0.5,
+        "summary": {
+          "predictions": 1615,
+          "regions": 267,
+          "covered": 204,
+          "matched": 193,
+          "events": null,
+          "events_covered": null,
+          "pairs": 382,
+          "coverage": 0.7640449438202247,
+          "precision": 0.1195046439628483,
+          "recall": 0.7228464419475655,
+          "f1": 0.2051009564293305,
+          "event_recall": null,
+          "predictions_per_pair": 4.227748691099476
+        }
+      }
+    }
+  }
+}
