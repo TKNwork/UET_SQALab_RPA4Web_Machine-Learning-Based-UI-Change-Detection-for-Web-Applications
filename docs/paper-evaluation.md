@@ -21,7 +21,7 @@ Toàn bộ 665 cặp khác nhau gồm 178 cặp thuộc 58 website dev và 487 c
 |---|---|---|
 | YOLO26 | Mốc diện tích 1.024 và 9.216 px². Confidence 0,10 / 0,50 / 0,85 | Ngưỡng cấu hình nhận diện. Chưa truy được thử nghiệm dùng để chọn các ngưỡng confidence. [Mã lọc YOLO](<../OCR + Yolo26/yolo/test_yolo_inference.py>) |
 | OCR | Confidence 0,80 | Mặc định của lượt batch đã lưu. Chưa có hồ sơ chọn trên dev độc lập. [Luồng batch](<../OCR + Yolo26/run_dataset1_combine_pipeline.py>) |
-| WBF | IoU tối thiểu 0,85. Trọng số nguồn YOLO 1,2, OCR và OpenCV 1,0 | Cấu hình WBF và batch. Chưa có kết quả chọn trọng số hoặc IoU trên dev riêng. [Mã WBF](<../OCR + Yolo26/eval_groundtruth/01_deduplicate.py>) |
+| WBF | IoU tối thiểu 0,85. Trọng số nguồn YOLO 1,2, OCR và OpenCV 1,0 | Trọng số thuộc cấu hình batch. Bốn giá trị IoU 0,70, 0,80, 0,85 và 0,90 cho cùng F1 trên dev Geometry tập đầu, nên giữ mốc 0,85. [Mã WBF](<../OCR + Yolo26/eval_groundtruth/01_deduplicate.py>) · [Kết quả quét](geometry-ablation-results.json) |
 | Gom trùng và quan hệ chứa | IoU 0,70, tương đồng OCR 0,92, tỷ lệ chứa 0,85 | Mặc định của bước chuẩn bị đối sánh sau WBF. [Mã so khớp](../output_dataset1/shared/matching.py) |
 | Geometry | Tâm hoặc cạnh dịch quá 8 px, hoặc kích thước đổi tương đối quá 15% | Cấu hình edges8 của mã và đánh giá lịch sử. Hồ sơ chọn ngưỡng theo website chưa truy được. [Luồng Geometry](../output_dataset1/geometry/pipeline.py) |
 | Content | Tỷ lệ điểm ảnh đổi tối thiểu 0,025 | Ngưỡng của bằng chứng ảnh trong cấu hình Content. Chưa có hồ sơ chọn trên dev độc lập. [Mã Content](../output_dataset1/content/pipeline.py) |
@@ -55,6 +55,12 @@ Khi thử cấu hình, truyền thêm **--tune** cùng **--split dev**. Bộ ch�
 [Đối chiếu trên hồ sơ đã lưu](paper-evaluation-results.json) tái hiện độ phủ 158/270 của lượt kiểm tra Geometry tập đầu, 93/122 của Content và 255/333 của Visibility. Với Visibility, phép ghép một–một tái hiện 243/333. Bộ chấm chưa xác minh được kết quả Geometry lịch sử 533/691 vì thiếu dự đoán theo từng cặp. Kết quả theo split mới dùng để đối chiếu hồi cứu.
 
     python -m pytest tests/test_paper_evaluate.py
+
+## Kiểm tra trùng website với lượt chọn Visibility gốc
+
+Hai lượt chọn Image V2 và Regions cùng ghi 75 cặp dev. Khi đối chiếu website đã chuẩn hóa với split chung, có 70 trong 382 cặp Visibility test thuộc 9 website từng dùng để chọn cấu hình. [Biên bản](paper-split-audit.json) ghi các website, danh sách 312 cặp còn lại và kết quả của cả ba cấu hình trước và sau khi áp dụng điều kiện này. Script đối chiếu bộ nhãn giữa các cấu hình và xác nhận kết quả chấm lại khớp sổ chấm ở cả 500 cặp trước khi lấy tập con. Biên bản cũng tách thời gian và số dự đoán Content trên 382 cặp test từ nhật ký 500 cặp, không suy ra độ phủ từ số dự đoán.
+
+    python tools/audit_paper_website_split.py --repo . --output results/paper-split-audit.json
 
 ## Đối chứng Pixelmatch
 

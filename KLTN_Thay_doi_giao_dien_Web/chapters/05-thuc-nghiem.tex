@@ -100,6 +100,7 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa bốn loại nhãn trong bộ 
 \textbf{Phạm vi đối chiếu.} Ngoài ví dụ Britannica, Pixelmatch 7.2.0 được chạy trên 665 cặp khác nhau của các tập đánh giá với ngưỡng màu 0,20 và loại điểm ảnh khử răng cưa. Bản đồ sai khác được đóng hình thái, tách thành phần liên thông 8 hướng và lọc theo số điểm ảnh, sau đó chuyển thành hộp. Bộ chạy yêu cầu hai ảnh cùng kích thước và báo lỗi nếu kích thước khác nhau. Chín tổ hợp của ba kernel (3×3, 9×5, 15×9) và ba ngưỡng diện tích (8, 32, 128 điểm ảnh) được thử trên dev. Trung bình F1 của ba nhánh chọn kernel 15×9 và ngưỡng 128. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét định tính trong phần nghiên cứu liên quan.
 
 \subsection{Giao thức đánh giá}
+\label{sec:param-eval}
 
 \textbf{Nhận diện phần tử.} Chất lượng nhận diện được đánh giá bằng Precision, Recall, \(\mathrm{mAP}_{50}\) và \(\mathrm{mAP}_{50:95}\). Phân tích theo kích thước chia phần tử thành ba nhóm dựa trên diện tích hộp giới hạn \(A=wh\): nhóm nhỏ có \(A<32^{2} px^{2}\), nhóm vừa có \(32^{2}\leq A<96^{2} px^{2}\), và nhóm lớn có \(A\geq 96^{2} px^{2}\).
 
@@ -136,11 +137,13 @@ Nghiên cứu đánh giá khả năng định vị ba loại thay đổi giao di
 
 Bảng~\ref{tab:5-2} sử dụng hai lượt đánh giá lịch sử với cấu hình edges8 và cách chấm union\_support, gồm 220/270 vùng ở tập đầu và 313/421 vùng ở tập sau.\footnote{Nguồn số tổng hợp gồm \href{https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/README.md}{tài liệu Geometry của dự án} và \href{https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/scripts/analyze_dataset2_failures.py}{mã phân tích tập sau}.} Tổng là 533/691 vùng (77,13\%) trên 296 cặp ảnh. Đối chiếu bộ nhãn hiện có xác nhận mẫu số 691. Tử số lấy từ hồ sơ tổng hợp lịch sử. Tệp chấm và cấu hình gốc ở cấp từng mẫu chưa có trong hồ sơ hiện tại.
 
+Phần test theo website của tập đầu có 97 cặp với 190 vùng nhãn. Các dự đoán còn lưu định vị 107 vùng (56,32\%) và đạt Recall 50,00\% theo ghép một–một. Kết quả test này dùng trong các phép đối chứng ở Mục~\ref{sec:pixelmatch-test}. Phần test của tập sau chưa có đầu ra cùng cấu hình để kiểm chứng.
+
 Ví dụ Pixelmatch ở Chương 2 minh họa sự khác nhau giữa bản đồ sai khác và vùng định vị ở cấp phần tử. Phép minh họa này chỉ dùng mẫu Britannica.
 
 \subsubsection*{Thay đổi nội dung văn bản}
 
-Trên 500 cặp ảnh đầu tiên, cấu hình sử dụng văn bản OCR từ các hộp sau hợp nhất định vị được \textbf{93 trong số 122 vùng chú thích}, tương ứng độ phủ \textbf{76,23\%} (KTC 95\% 64,96--87,42\%). Đây là kết quả chính theo quy tắc IoU hoặc CCR. Khi kiểm tra độ nhạy của cách chấm, thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích đưa độ phủ lên 77,05\% (94/122, KTC 95\% 65,87--88,00\%) trên cùng đầu ra dự đoán.
+Trên 382 cặp thuộc test theo website, cấu hình sử dụng văn bản OCR từ hộp hợp nhất định vị được \textbf{73/95 vùng chú thích (76,84\%)} theo quy tắc IoU hoặc CCR. Precision đạt 13,49\% và Recall đạt 73,68\%. Đây là đối chiếu hồi cứu trên đầu ra còn lưu. Trong khảo sát gốc trên 500 cặp, cấu hình phủ 93/122 vùng (76,23\%, KTC 95\% 64,96--87,42\%). Thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích đưa độ phủ khảo sát lên 77,05\% (94/122, KTC 95\% 65,87--88,00\%) trên cùng đầu ra dự đoán.
 
 Hình~\ref{fig:content-047} và Hình~\ref{fig:content-099} minh họa hai trường hợp hai chuỗi khác nhau được ghép đúng. Các hộp OCR trên từng ảnh có thể khác về chiều rộng. Hộp bao ghi lại vùng cần rà soát ở cả hai trạng thái.
 
@@ -178,7 +181,7 @@ Hình~\ref{fig:visibility-001} cho ví dụ Regions định vị đúng dòng ch
 
 \begin{table}[htbp]
   \centering
-  \caption{Kết quả trên 500 cặp ảnh với 333 vùng chú thích thay đổi trạng thái hiển thị.}
+  \caption{Kết quả khảo sát gốc trên 500 cặp ảnh với 333 vùng chú thích thay đổi trạng thái hiển thị.}
   \label{tab:5-3}
   \small
   \begin{tabularx}{\linewidth}{@{}>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.78\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
@@ -204,7 +207,23 @@ Hình~\ref{fig:visibility-001} cho ví dụ Regions định vị đúng dòng ch
   \end{tabularx}
 \end{table}
 
-Regions, nhánh xử lý trực tiếp hai ảnh, có Recall và F1 cao nhất trong ba cấu hình khảo sát. \textbf{Độ phủ 255/333 (76,58\%)} đếm các vùng chú thích có ít nhất một hộp dự đoán hợp lệ. Sau ghép một–một, \textbf{243/333 vùng} có hộp tương ứng, cho Recall 72,97\%. Precision là 11,99\% trên 2.027 dự đoán. Cấu hình được chọn trên nhóm phát triển 75 cặp. Trên nhóm kiểm tra theo website gồm 425 cặp còn lại của tập đã khảo sát, nó ghép được 196/273 vùng, tương ứng Recall 71,79\% (KTC 95\% 57,54--84,56\%).
+Test chung 382 cặp vẫn chứa 70 cặp thuộc 9 website từng dùng để chọn cấu hình Image V2 hoặc Regions. Bảng~\ref{tab:visibility-common-test} đối chiếu ba cấu hình trên 312 cặp test thuộc các website còn lại, giữ cùng nhãn và bộ chấm IoU hoặc CCR. Regions đạt Recall và F1 cao nhất trong ba cấu hình. Đây là đối chiếu trên đầu ra lưu sẵn của tập khảo sát. Lượt kiểm tra riêng theo cách chia gốc của Regions gồm 425 cặp, đạt Recall 196/273 (71,79\%, KTC 95\% 57,54--84,56\%).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Định vị Visibility trên 312 cặp test thuộc website ngoài hai tập chọn cấu hình gốc.}
+  \label{tab:visibility-common-test}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{Số dự đoán} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+    \midrule
+    Baseline & 1.043 & 35,24\% & 6,71\% & 33,33\% & 11,17\% \\
+    Image V2 & 750 & 40,95\% & 10,53\% & 37,62\% & 16,46\% \\
+    Regions & 1.219 & 73,33\% & 12,14\% & 70,48\% & 20,71\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 
 \subsubsection*{Đối chiếu hồi cứu với Pixelmatch}
@@ -408,30 +427,30 @@ Thực nghiệm đo thời gian xử lý trên \textbf{500 cặp ảnh} để đ
 
 \begin{table}[htbp]
   \centering
-  \caption{Thời gian xử lý (giây/cặp) và số dự đoán Content trên 500 cặp ảnh.}
+  \caption{Thời gian xử lý (giây/cặp) và số dự đoán Content trên 382 cặp test.}
   \label{tab:5-8}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
     \toprule
     \textbf{Chế độ xử lý Content} & \textbf{Trung bình} & \textbf{Trung vị} & \textbf{p95} & \textbf{Số dự đoán} \\
     \midrule
-    Gán riêng & 3,807 & 2,711 & 10,420 & 624 \\
-    Tái sử dụng cặp Geometry & 2,411 & 1,831 & 5,782 & 623 \\
+    Gán riêng & 3,816 & 2,838 & 10,193 & 498 \\
+    Tái sử dụng cặp Geometry & 2,447 & 1,904 & 5,618 & 497 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Khi tái sử dụng các cặp Geometry đủ điều kiện, thời gian trung bình giảm từ \textbf{3,807 xuống 2,411 giây mỗi cặp}, tương ứng \textbf{36,66\%} theo số đo trước khi làm tròn. Kết quả Geometry trùng khớp giữa hai chế độ trên cả \textbf{500 cặp ảnh}. Nhật ký ghi nhận chế độ tái sử dụng tạo ít hơn một dự đoán Content tại mẫu 223\_alistapart\_com. Mẫu này chỉ có một nhãn Visibility và không có nhãn Content, nên mất dự đoán tại đây không làm giảm số vùng Content được phủ ở mẫu đó. Nhật ký so sánh ID cặp và bằng chứng chữ, chưa đủ để xác nhận mọi tọa độ vùng giữa hai chế độ giống nhau.
+Trên 382 cặp test, tái sử dụng các cặp Geometry đủ điều kiện giảm thời gian trung bình từ \textbf{3,816 xuống 2,447 giây mỗi cặp}, tương ứng \textbf{35,86\%} theo số đo trước khi làm tròn. Trên toàn bộ 500 cặp của lượt đo gốc, mức giảm tương ứng là 36,66\%. Kết quả Geometry trùng khớp giữa hai chế độ trên cả 500 cặp. Nhật ký ghi nhận chế độ tái sử dụng tạo ít hơn một dự đoán Content tại mẫu test 223\_alistapart\_com. Mẫu này chỉ có một nhãn Visibility và không có nhãn Content, nên mất dự đoán tại đây không làm giảm số vùng Content được phủ ở mẫu đó. Nhật ký so sánh ID cặp và bằng chứng chữ, chưa đủ để xác nhận mọi tọa độ vùng giữa hai chế độ giống nhau.
 
-Thời gian trong Bảng~\ref{tab:5-8} bao gồm \textbf{đọc ảnh và JSON phát hiện, đối sánh phần tử và tạo đầu ra định vị}. Phạm vi đo bắt đầu sau khi đã có kết quả nhận diện từ YOLO26, OCR và OpenCV, nên mức giảm \textbf{36,66\%} áp dụng cho phần xử lý sau nhận diện.
+Thời gian trong Bảng~\ref{tab:5-8} bao gồm \textbf{đọc ảnh và JSON phát hiện, đối sánh phần tử và tạo đầu ra định vị}. Phạm vi đo bắt đầu sau khi đã có kết quả nhận diện từ YOLO26, OCR và OpenCV, nên mức giảm áp dụng cho phần xử lý sau nhận diện.
 
 Lượt đo dùng bốn worker. Hồ sơ hiện có ghi số worker, song thiếu thông tin phần cứng đủ để đối chiếu thời gian với các hệ thống khác.
 
 \section{Tóm tắt kết quả thực nghiệm}
 
-Nhánh nội dung văn bản đạt độ phủ 93/122 (76,23\%) theo quy tắc IoU hoặc CCR. Với thay đổi hiển thị, Regions đạt Recall 72,97\% và Precision 11,99\% sau ghép một–một. Lượt đánh giá hình học lịch sử ở Bảng~\ref{tab:5-2} ghi nhận độ phủ 533/691 (77,13\%). Chương~\ref{chap:phan-tich-loi} đối chiếu các dự đoán, vùng bỏ sót và ứng viên không ghép được từ hồ sơ theo từng mẫu còn lưu.
+Trên test chia theo website, nhánh nội dung văn bản phủ 73/95 vùng (76,84\%), còn đối sánh Geometry tập đầu phủ 107/190 vùng (56,32\%). Trên 312 cặp test nằm ngoài hai tập website từng dùng để chọn cấu hình Visibility, Regions đạt Recall 70,48\% và Precision 12,14\%. Lượt đánh giá hình học lịch sử ở Bảng~\ref{tab:5-2} ghi nhận độ phủ 533/691 (77,13\%) theo phạm vi đánh giá gốc. Chương~\ref{chap:phan-tich-loi} phân tích các trường hợp lưu theo mẫu trong tập khảo sát.
 
-Ở cấp độ nhận diện phần tử, lượt xác thực trên PixelWeb ghi \(\mathrm{mAP}_{50:95}\) là 72,9\%. Trong phép đo trên 500 cặp ảnh, tái sử dụng cặp Geometry giảm thời gian xử lý sau nhận diện từ 3,807 xuống 2,411 giây mỗi cặp. Đầu ra Content khác nhau ở một mẫu giữa hai chế độ.
+Ở cấp độ nhận diện phần tử, lượt xác thực trên PixelWeb ghi \(\mathrm{mAP}_{50:95}\) là 72,9\%. Trên 382 cặp test có nhật ký thời gian, tái sử dụng cặp Geometry giảm thời gian xử lý sau nhận diện từ 3,816 xuống 2,447 giây mỗi cặp. Đầu ra Content khác nhau ở một mẫu giữa hai chế độ.
 
 \section{Hạn chế và các mối đe dọa đối với tính hợp lệ}
 \label{sec:han-che-thuc-nghiem}

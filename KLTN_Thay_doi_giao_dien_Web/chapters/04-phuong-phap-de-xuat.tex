@@ -17,6 +17,7 @@ Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý t�
 \label{sec:nhan-dien-phan-tu}
 
 \subsection{Tạo các hộp ứng viên}
+\label{sec:param-perception}
 
 Ảnh chuẩn và ảnh kiểm thử được xử lý độc lập bằng cùng một quy trình. Trên mỗi ảnh, \textbf{YOLO26} \cite{yolo26} cung cấp hộp giới hạn, nhãn và điểm tin cậy của các vùng được phát hiện. \textbf{OCR} cung cấp hộp giới hạn của từng đoạn văn bản cùng nội dung nhận dạng. \textbf{OpenCV} bổ sung các hộp hình học suy ra từ đường viền, chủ yếu là khung chữ nhật và đường phân cách. Các hộp từ ba nguồn đều được biểu diễn theo tọa độ pixel trên ảnh chụp để có thể đối chiếu trực tiếp.
 
@@ -27,6 +28,7 @@ Trong cấu hình xử lý theo lô đã kiểm chứng, các phát hiện của
 \textbf{OpenCV.} Ảnh được chuyển sang mức xám. Canny dùng ngưỡng dưới bằng một nửa ngưỡng Otsu và ngưỡng trên bằng ngưỡng Otsu. Phép giãn hình thái dùng kernel chữ nhật \(3\times3\) trong một lượt trước khi tìm đường viền. Hộp chữ nhật cần đa giác xấp xỉ bốn đỉnh, với sai số xấp xỉ bằng 2\% chu vi và tỷ lệ diện tích đường viền trên diện tích hộp từ 0,90. Đường phân cách được xét khi tỷ lệ rộng/cao từ 8 trở lên hoặc nhiều nhất 0,125, rồi lọc ở mức tin cậy 0,85. Các đường viền hoặc hộp dưới \(20\,\mathrm{px}^{2}\) bị loại. NMS dùng IoU 0,50.
 
 \subsection{Xác định quan hệ hình học và hợp nhất hộp gần trùng}
+\label{sec:param-wbf}
 
 Trong luồng xử lý theo lô, hệ thống trước hết xét quan hệ hình học giữa các hộp ban đầu. Khi một hộp có nhiều ứng viên cha hợp lệ, vùng chứa có diện tích nhỏ nhất được chọn làm cha trực tiếp. Quy tắc này cho phép phân biệt các cấp bố cục. Chẳng hạn, một nhãn có thể nằm trong cả nút và khung quảng bá, nhưng nút là vùng chứa trực tiếp của nhãn.
 
@@ -47,12 +49,14 @@ Tệp JSON của luồng theo lô lưu danh sách hộp sau WBF, văn bản nế
 \section{Đối sánh phần tử giữa hai ảnh}
 
 \subsection{Chuẩn hóa và chọn hộp đại diện}
+\label{sec:param-normalization}
 
 Geometry và Content chuẩn hóa tọa độ, kích thước, tâm hộp và thông tin OCR trên tập ứng viên của từng nhánh. Sau đó, hệ thống xét lại các hộp chồng lấn để chọn phần tử đại diện cho phép ghép. Trong lượt kiểm chứng Geometry, các hộp có IoU từ 0,70 trở lên có thể được gom nếu cùng trạng thái có hoặc không có văn bản OCR. Khi cả hai có chữ, độ tương đồng văn bản phải đạt ít nhất 0,92. Mỗi nhóm giữ \textbf{hộp thành viên có diện tích lớn nhất} làm đại diện và lưu lại các hộp gốc. Đây là thao tác chọn một hộp hiện có sau WBF.
 
 Quan hệ chứa được xét riêng khi một hộp có ít nhất 85\% diện tích nằm trong hộp còn lại và IoU giữa chúng dưới 0,70. Trong mẫu Britannica, phép kiểm tra hình học ghi nhận chuỗi \textbf{khung quảng bá} \(C\) \textbf{\(\to\) nút} \(B\) \textbf{\(\to\) nhãn} \(T\) ở cả hai ảnh. Một nhóm trùng khác trên cùng mẫu gồm hộp OpenCV và hộp YOLO có IoU xấp xỉ 0,833. Bước chuẩn bị đối sánh giữ hộp OpenCV có diện tích lớn hơn, làm số đại diện giảm còn 48 trên mỗi ảnh.
 
 \subsection{Đối sánh cho thay đổi hình học}
+\label{sec:param-geometry-match}
 
 Geometry trước hết xác lập các \textbf{mốc OCR}. Một cặp nhãn có thể được cố định làm mốc khi chuỗi chuẩn hóa có từ ba ký tự, trùng nhau và xuất hiện duy nhất ở mỗi ảnh. Tỷ số kích thước lớn nhất phải không vượt 6 và điểm tin cậy, nếu có, phải đạt 0,50 ở cả hai phía. Với các hộp chứa ứng viên, hệ thống xét những mốc OCR chung và kiểm tra vị trí của nhãn so với biên của từng hộp. Nhờ đó, thông tin từ phần tử con có thể hỗ trợ ghép phần tử chứa khi vị trí tuyệt đối thay đổi.
 
@@ -76,6 +80,7 @@ Trong ví dụ Britannica, hai hộp nút cách nhau 400 px, có IoU bằng 0 v�
 Đối với các cặp được kiểm tra độ ổn định, hệ thống tính lại phương án gán sau khi cấm cặp đã chọn. Chênh lệch chi phí nhỏ cho thấy vẫn có phương án gần tương đương và là căn cứ để đánh dấu cặp thiếu chắc chắn. Đầu ra ghi các cặp đã ghép, các cặp thiếu chắc chắn và các phần tử chưa có đối ứng ở hai phía.
 
 \subsection{Đối sánh cho thay đổi nội dung văn bản}
+\label{sec:param-content-match}
 
 Content sử dụng cùng ma trận gán nhưng tính khoảng cách theo đường chéo ảnh trước \(D_C\) khi lọc ứng viên. Cặp vượt \(0{,}60D_C\) hoặc có tỷ số kích thước lớn nhất vượt 12 bị loại. Tập ứng viên của luồng nhận diện thay đổi văn bản được lọc từ các hộp có dấu vết OCR, và hàm chi phí vẫn cho phép một đầu thiếu chữ OCR đã chuẩn hóa. Gọi \(u_{ij}=p'_j-p_i-\widehat v_i\), trong đó \(\widehat v_i\) lấy trung vị từ tối đa năm mốc có khoảng cách nhỏ hơn \(0{,}2D_C\) hoặc bằng 0 khi thiếu mốc. Đặt
 \begin{equation*}
@@ -99,19 +104,24 @@ Hai hạng dùng \(S_{ij}\) chỉ áp dụng khi cả hai đầu có OCR. Các h
 \label{sec:dinh-vi-thay-doi}
 
 \subsection{Định vị thay đổi hình học}
+\label{sec:param-geometry-region}
 
 Trong cấu hình edges8, một cặp phần tử được đánh dấu có thay đổi hình học khi \textbf{tâm hộp dịch quá 8 px}, \textbf{ít nhất một cạnh dịch quá 8 px}, hoặc \textbf{chiều rộng hay chiều cao thay đổi tương đối quá 15\%}. Hệ thống giữ cả hộp trước và hộp sau. Khi biểu diễn hai vị trí bằng một vùng, hệ thống lấy tọa độ nhỏ nhất ở góc trên trái và lớn nhất ở góc dưới phải để tạo hộp bao. Hộp \(U\) trong ví dụ Britannica minh họa cách biểu diễn một nút đã dịch chuyển qua hai vị trí.
 
-Phương pháp còn tạo nhóm vùng thay đổi theo hai cơ chế. Với \textbf{cha chung}, các cặp phần tử được nhóm dựa trên phần tử cha đã ghép và quan hệ chứa ở cả hai ảnh. Với \textbf{chuyển động cục bộ}, hệ thống xét mức tương thích giữa các vectơ dịch chuyển và khoảng cách giữa những phần tử lân cận. Sau khi loại các cặp dư trong nhóm, hệ thống giữ các hộp trước–sau, hộp bao của từng thành viên và hộp bao tổng thể. Khi chấm theo giao thức union\_support, vùng đối chiếu với nhãn chuẩn là \textbf{hợp hình học của các hộp bao thành viên}. Hộp bao tổng thể và hợp hình học là hai biểu diễn cần gọi đúng tên khi trình bày kết quả.
+Phương pháp tạo nhóm vùng thay đổi theo hai cơ chế. Với \textbf{cha chung}, hộp cha đã ghép phải chứa ít nhất 85\% diện tích mỗi hộp con ở cả hai ảnh và có diện tích lớn hơn 1,25 lần hộp con. Với \textbf{chuyển động cục bộ}, các hộp cùng phía cách nhau nhiều nhất 64 px. Hai vectơ dịch chuyển được coi là tương thích nếu độ chênh không vượt mức lớn hơn giữa 12 px và 25\% độ dài vectơ lớn nhất. Nhóm có ít nhất hai thành viên và hộp bao không vượt 35\% diện tích ảnh. Sau khi loại các cặp dư trong nhóm, hệ thống giữ các hộp trước–sau, hộp bao của từng thành viên và hộp bao tổng thể. Khi chấm theo giao thức union\_support, vùng đối chiếu với nhãn chuẩn là \textbf{hợp hình học của các hộp bao thành viên}.
 
 \subsection{Định vị thay đổi nội dung văn bản}
+\label{sec:param-content-region}
 
-Trong luồng tích hợp đã kiểm chứng, hệ thống xét các cặp Content đã ghép có văn bản OCR khác nhau. Sau đó, phương pháp kiểm tra thêm sai khác ở vùng ảnh tương ứng. Cấu hình hiện hành giữ cặp khi tỷ lệ điểm ảnh thay đổi đạt ít nhất 0,025. Điều kiện này bổ sung bằng chứng trực quan cho sai khác ghi nhận từ OCR. Đầu ra lưu hộp văn bản ở từng ảnh và hộp bao tương ứng. Khi nhiều vùng văn bản ở gần nhau và có chuyển động tương thích, hệ thống có thể gom chúng thành một nhóm cục bộ.
+Trong luồng tích hợp đã kiểm chứng, hệ thống xét các cặp Content đã ghép có văn bản OCR khác nhau. Pixel được tính là thay đổi khi độ chênh cường độ giữa hai vùng đã căn chỉnh vượt 30. Cấu hình giữ cặp khi tỷ lệ pixel thay đổi đạt ít nhất 0,025. Đầu ra lưu hộp văn bản ở từng ảnh và hộp bao tương ứng. Nhóm cục bộ dùng khoảng hở tối đa 32 px ở cả hai ảnh và sai khác vectơ dịch chuyển tối đa 24 px.
 
 \subsection{Định vị thay đổi trạng thái hiển thị}
+\label{sec:param-visibility}
 
 Nhánh Visibility có ba cấu hình. Với \textbf{Baseline}, hệ thống lấy các phần tử Geometry chưa có đối ứng và loại những ứng viên đã được ghép ở Content. Hộp đầu ra lấy từ ảnh quan sát được phần tử. Với \textbf{Image}, hệ thống kiểm tra thêm vùng ảnh cắt trong một cửa sổ tìm kiếm quanh vị trí ứng viên. Nếu tìm thấy vùng đủ tương đồng ở ảnh còn lại, ứng viên có thể bị loại. Cấu hình này cũng có thể bổ sung ứng viên từ các vùng sai khác trên ảnh.
 
 Với \textbf{Regions}, ứng viên được tạo trực tiếp từ hai ảnh, độc lập với đầu ra YOLO, OCR và phép đối sánh phần tử. Cấu hình difference\_9x5 lấy độ lệch lớn nhất giữa ba kênh RGB ở mỗi điểm ảnh, áp dụng ngưỡng 20 và phép đóng hình thái với phần tử cấu trúc \(9\times 5\). Từ các thành phần liên thông, hệ thống lọc vùng quá nhỏ hoặc quá lớn và tạo các hộp ứng viên. Với mỗi ứng viên, hệ thống tìm vùng cắt tương ứng trong ảnh còn lại và giữ ứng viên khi độ tương quan tốt nhất nhỏ hơn 0,65. Đầu ra gồm hộp giới hạn và phía ảnh quan sát được vùng. Nhánh này tương ứng với đường xử lý trực tiếp từ cặp ảnh trong Hình~\ref{fig:quy-trinh}.
 
-Mục~5.2.1 báo cáo kết quả định vị của từng cấu hình theo cùng giao thức. Kết quả của Regions phản ánh khả năng định vị vùng thay đổi hiển thị của nhánh xử lý ảnh.
+Image V2 và Regions đều tìm crop trong cửa sổ đệm 80 px theo chiều ngang và 180 px theo chiều dọc. Image V2 lọc ứng viên baseline ở mức tương đồng từ 0,85 và thêm vùng ảnh ở mức dưới 0,25. Regions giữ thành phần có ít nhất 8 pixel và mỗi cạnh từ 3 px, bỏ hộp vượt 35\% diện tích ảnh và nới hộp 2 px trước khi so crop. Phụ lục~\ref{app:assignment-config} ghi cấu hình các nhánh và nguồn xác định từng ngưỡng.
+
+Mục~\ref{sec:ket-qua-dinh-vi} báo cáo kết quả định vị của từng cấu hình theo cùng giao thức. Kết quả của Regions phản ánh khả năng định vị vùng thay đổi hiển thị của nhánh xử lý ảnh.

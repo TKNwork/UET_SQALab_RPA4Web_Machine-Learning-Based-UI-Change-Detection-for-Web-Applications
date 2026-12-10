@@ -8,28 +8,106 @@ Bảng~\ref{tab:assignment-config} ghi các giá trị từ cấu hình \texttt{
   \caption{Trọng số và ngưỡng của phép gán theo từng nhánh.}
   \label{tab:assignment-config}
   \small
-  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+  \begin{tabularx}{\linewidth}{@{}Xrrc@{}}
     \toprule
-    \textbf{Thành phần} & \textbf{Geometry} & \textbf{Content} \\
+    \textbf{Thành phần} & \textbf{Geometry} & \textbf{Content} & \textbf{Mục} \\
     \midrule
-    Khoảng cách tâm hoặc sai lệch vị trí & 1,00 & 1,20 \\
-    Chi phí \(1-\mathrm{IoU}\) & 1,50 & 0,50 \\
-    Độ lệch kích thước log & 0,50 & 0,80 \\
-    Chi phí sai khác văn bản & 2,00 & 0,35 \\
-    Phần thưởng chữ trùng trong hàm chi phí & — & 0,80 \\
-    Sai khác histogram ảnh màu & 0,80 & 0,50 \\
-    Sai khác kết cấu ảnh xám & — & 0,60 \\
-    Chi phí khác cấp OCR (Geometry cấm) & — & 0,40 \\
-    Sai lệch với dịch chuyển từ mốc gần & 0,50 & Trong hạng vị trí \\
-    Phần thưởng bằng chứng khung chứa & 2,00 & 0,40 \\
-    Giới hạn khoảng cách tâm theo đường chéo & 0,65 & 0,60 \\
-    Giới hạn tỷ số kích thước lớn nhất & 7 & 12 \\
-    Chi phí tối đa \(C_{\max}\) trước kiểm tra nút giả & 5,00 & 3,00 \\
-    Tổng chi phí bỏ ghép \(\lambda\) & 2,50 & 3,00 \\
-    Chi phí nút giả mỗi phía \(\lambda/2\) & 1,25 & 1,50 \\
-    Ngưỡng chênh lệch chi phí \(\Delta_{ij}\) & 0,05 & 0,12 \\
+    Khoảng cách tâm hoặc sai lệch vị trí & 1,00 & 1,20 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Chi phí \(1-\mathrm{IoU}\) & 1,50 & 0,50 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Độ lệch kích thước log & 0,50 & 0,80 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Chi phí sai khác văn bản & 2,00 & 0,35 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Phần thưởng chữ trùng trong hàm chi phí & — & 0,80 & \ref{sec:param-content-match} \\
+    Sai khác histogram ảnh màu & 0,80 & 0,50 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Sai khác kết cấu ảnh xám & — & 0,60 & \ref{sec:param-content-match} \\
+    Chi phí khác cấp OCR (Geometry cấm) & — & 0,40 & \ref{sec:param-content-match} \\
+    Sai lệch với dịch chuyển từ mốc gần & 0,50 & Trong hạng vị trí & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Phần thưởng bằng chứng khung chứa & 2,00 & 0,40 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Giới hạn khoảng cách tâm theo đường chéo & 0,65 & 0,60 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Giới hạn tỷ số kích thước lớn nhất & 7 & 12 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Chi phí tối đa \(C_{\max}\) trước kiểm tra nút giả & 5,00 & 3,00 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Tổng chi phí bỏ ghép \(\lambda\) & 2,50 & 3,00 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Chi phí nút giả mỗi phía \(\lambda/2\) & 1,25 & 1,50 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
+    Ngưỡng chênh lệch chi phí \(\Delta_{ij}\) & 0,05 & 0,12 & \ref{sec:param-geometry-match}, \ref{sec:param-content-match} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 Trong Geometry, hai đầu chỉ được ghép trực tiếp nếu cùng cấp OCR. Cặp OCR duy nhất qua kiểm tra kích thước và độ tin cậy được khóa trước khi tính ma trận. Trong Content, chữ trùng chỉ làm giảm chi phí và cặp khác cấp OCR chịu một chi phí bổ sung. Sau khi giải ma trận, hệ thống đánh dấu cặp thiếu chắc chắn khi \(\Delta_{ij}\) nhỏ hơn ngưỡng tương ứng.
+
+\section{Tham số theo các bước xử lý}
+Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác định giá trị. “Mặc định” là giá trị trong mã hoặc cấu hình đã lưu. Hồ sơ chưa xác định được quy trình chọn trên dev cho các ngưỡng được ghi là mặc định. Các ngưỡng thử trong phân tích độ nhạy nằm ở Mục~\ref{sec:geometry-threshold-sensitivity}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ngưỡng tạo hộp và hợp nhất.}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}c>{\raggedright\arraybackslash}p{3.9cm}@{}}
+    \toprule
+    \textbf{Tham số} & \textbf{Giá trị} & \textbf{Mục} & \textbf{Nguồn chọn}\\
+    \midrule
+    YOLO, biên diện tích hộp nhỏ và vừa & \(1.024;\ 9.216~\mathrm{px}^2\) & \ref{sec:param-perception} & Lọc theo diện tích \\
+    YOLO, confidence nhỏ / vừa / lớn & 0,10 / 0,50 / 0,85 & \ref{sec:param-perception} & Lọc theo nhóm \\
+    OCR, confidence đoạn văn & 0,80 & \ref{sec:param-perception} & Thiết lập batch \\
+    OpenCV, hai ngưỡng Canny & 0,5 và 1 lần ngưỡng Otsu & \ref{sec:param-perception} & Mặc định Canny \\
+    OpenCV, kernel giãn và số lượt & \(3\times3\), 1 lượt & \ref{sec:param-perception} & Mặc định đường viền \\
+    OpenCV, xấp xỉ đa giác & 4 đỉnh, \(2\%\) chu vi & \ref{sec:param-perception} & Mặc định hộp chữ nhật \\
+    OpenCV, mức lấp đầy hộp & 0,90 & \ref{sec:param-perception} & Mặc định hình chữ nhật \\
+    OpenCV, tỷ số rộng/cao của đường phân cách và confidence & \(\ge8\) hoặc \(\le0{,}125\); 0,85 & \ref{sec:param-perception} & Mặc định đường phân cách \\
+    OpenCV, diện tích tối thiểu và IoU NMS & \(20~\mathrm{px}^2\); 0,50 & \ref{sec:param-perception} & Mặc định hậu xử lý \\
+    WBF, IoU tối thiểu & 0,85 & \ref{sec:param-wbf} & Giữ mốc khi hòa trên dev ở Mục~\ref{sec:geometry-threshold-sensitivity} \\
+    WBF, trọng số nguồn & YOLO 1,2; OCR và OpenCV 1,0 & \ref{sec:param-wbf} & Mặc định batch \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ngưỡng chuẩn hóa hộp và tạo bằng chứng đối sánh.}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}c>{\raggedright\arraybackslash}p{3.9cm}@{}}
+    \toprule
+    \textbf{Tham số} & \textbf{Giá trị} & \textbf{Mục} & \textbf{Nguồn chọn}\\
+    \midrule
+    IoU gom trùng hộp đại diện & 0,70 & \ref{sec:param-normalization} & Mặc định đối sánh \\
+    Tương đồng chuỗi dùng khi gom trùng và lập danh sách mốc & 0,92 & \ref{sec:param-normalization} & Giữ mốc, ba mức cho cùng điểm trên dev \\
+    Tỷ lệ chứa khi tách quan hệ cha con khỏi gom trùng & \(85\%\) & \ref{sec:param-normalization} & Mặc định đối sánh \\
+    Mốc OCR, độ dài và confidence & \(\ge3\) ký tự; \(\ge0{,}50\) nếu có & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
+    Mốc OCR, tỷ số kích thước & \(\le6\) & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
+    Dịch chuyển cục bộ, số mốc và bán kính & 5; \(0{,}2D_G\) hoặc \(0{,}2D_C\) & \ref{sec:param-geometry-match} & Mặc định hai nhánh \\
+    Hộp chứa, tỷ lệ phần tử con, số mốc chung và chi phí & \(80\%\); \(\ge1\); \(\le3{,}5\) & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
+    OCR Geometry, ngưỡng loại cặp xung đột & 0,45 & \ref{sec:param-geometry-match} & Mốc lịch sử, thử 0,60 trên test sau khi chọn dev \\
+    Histogram RGB, kích thước ảnh cắt và số bin mỗi kênh & \(32\times32\) px; 32 bin & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
+    Kết cấu Content, kích thước ảnh cắt và chuẩn hóa sai khác & \(32\times12\) px; 80 & \ref{sec:param-content-match} & Mặc định Content \\
+    Sàn chuẩn hóa chiều rộng/cao và chặn hạng vị trí Content & 40/64 px; 4 & \ref{sec:param-content-match} & Mặc định Content \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ngưỡng tạo vùng thay đổi và đối chiếu với nhãn.}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}c>{\raggedright\arraybackslash}p{3.9cm}@{}}
+    \toprule
+    \textbf{Tham số} & \textbf{Giá trị} & \textbf{Mục} & \textbf{Nguồn chọn}\\
+    \midrule
+    edges8, dịch tâm hoặc cạnh & \(>8\) px & \ref{sec:param-geometry-region} & Mốc lịch sử giữ cho cấu hình tham chiếu \\
+    edges8, thay đổi chiều rộng/cao tương đối & \(>15\%\) & \ref{sec:param-geometry-region} & Mốc lịch sử giữ cho cấu hình tham chiếu \\
+    Nhóm Geometry, số thành viên và diện tích tối đa & \(\ge2\); \(35\%\) ảnh & \ref{sec:param-geometry-region} & Mặc định nhóm \\
+    Nhóm Geometry, tỷ lệ chứa và kích thước hộp cha & 0,85; lớn hơn 1,25 lần diện tích hộp con & \ref{sec:param-geometry-region} & Mặc định nhóm \\
+    Nhóm Geometry, khoảng hở hộp và dung sai vectơ & 64 px; lớn hơn giữa 12 px và \(25\%\) độ dịch lớn nhất & \ref{sec:param-geometry-region} & Mặc định nhóm \\
+    Content, đổi cường độ và tỷ lệ pixel đổi & \(>30\); \(\ge0{,}025\) & \ref{sec:param-content-region} & Mặc định Content \\
+    Nhóm Content, khoảng hở và sai khác chuyển động & 32 px; 24 px & \ref{sec:param-content-region} & Mặc định Content \\
+    Visibility Image/Regions, đệm tìm crop ngang/dọc & \(\pm80/\pm180\) px & \ref{sec:param-visibility} & Mặc định vùng tìm \\
+    Visibility Image V2, ngưỡng giữ vùng ảnh mới và loại baseline còn thấy & \(<0{,}25\); \(\ge0{,}85\) & \ref{sec:param-visibility} & 0,25 do chọn trên 75 cặp dev cũ; 0,85 mặc định \\
+    Visibility Regions, sai khác RGB & \(>20\) & \ref{sec:param-visibility} & Mặc định tạo ứng viên \\
+    Visibility Regions, kernel đóng hình thái và ngưỡng tương đồng crop & \(9\times5\); \(<0{,}65\) & \ref{sec:param-visibility} & Chọn trên 75 cặp dev cũ \\
+    Visibility Regions, tối thiểu pixel và chiều mỗi cạnh & 8 pixel; 3 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
+    Visibility Regions, diện tích tối đa và nới mỗi biên & \(35\%\) ảnh; 2 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
+    IoU hoặc CCR của phép chấm vùng & \(\ge0{,}30\) hoặc \(\ge0{,}50\) & \ref{sec:param-eval} & Giao thức đánh giá, giữ để đối chiếu lịch sử \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
