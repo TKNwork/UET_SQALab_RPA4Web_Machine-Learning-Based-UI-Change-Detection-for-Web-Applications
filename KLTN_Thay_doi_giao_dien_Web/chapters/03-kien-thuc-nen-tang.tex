@@ -99,7 +99,7 @@ Cho \(R\) là vùng dự đoán và \(G\) là vùng được chú thích. Độ 
 
 trong đó \(|\cdot |\) ký hiệu diện tích. IoU nằm trong khoảng \([0,1]\). Giá trị bằng 0 khi hai vùng không giao nhau và bằng 1 khi hai vùng trùng khít. Do mẫu số bao gồm cả phần dự đoán nằm ngoài vùng chú thích, IoU giảm khi hộp dự đoán mở rộng quá nhiều, kể cả khi hộp đó chứa toàn bộ vùng chú thích.
 
-Ở nhiệm vụ nhận diện, AP tổng hợp đường Precision–Recall khi thay đổi ngưỡng điểm tin cậy ở một ngưỡng IoU cố định. Gọi \(K\) là số lớp và \(\mathrm{AP}_{k,t}\) là AP của lớp \(k\) tại ngưỡng IoU \(t\). Hai chỉ số mAP trong Chương 5 lấy trung bình như sau.
+Ở nhiệm vụ nhận diện, AP tổng hợp đường Precision–Recall khi thay đổi ngưỡng điểm tin cậy ở một ngưỡng IoU cố định. Gọi \(K\) là số lớp và \(\mathrm{AP}_{k,t}\) là AP của lớp \(k\) tại ngưỡng IoU \(t\). Hai chỉ số mAP trong Mục~\ref{sec:pixelweb-supplement} lấy trung bình như sau.
 
 \begin{equation}
 \mathrm{mAP}_{50}=\frac{1}{K}\sum_{k=1}^{K}\mathrm{AP}_{k,0{,}50},

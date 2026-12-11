@@ -117,7 +117,7 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
 
 Pixelmatch 7.2.0 dùng ngưỡng sai khác màu 0,20 và loại điểm ảnh được xác định là khử răng cưa. Mặt nạ nhị phân được đóng hình thái với phần tử cấu trúc chữ nhật, sau đó tách các thành phần liên thông 8 hướng. Mỗi thành phần đạt số pixel tối thiểu trở thành một hộp giới hạn. Kích thước hai ảnh phải trùng nhau. Bộ chạy báo lỗi khi cặp ảnh không đạt điều kiện này.
 
-Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên dev, gồm 34 cặp Geometry tập đầu và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi chấm test.
+Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên dev, gồm 34 cặp Geometry dev trong Dataset~1 và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi chấm test.
 
 \begin{table}[htbp]
   \centering
@@ -167,3 +167,70 @@ Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap the
     \bottomrule
   \end{tabularx}
 \end{table}
+
+
+\chapter{Kết quả bổ trợ}
+
+\section{Tinh chỉnh và xác thực bộ phát hiện trên PixelWeb}
+\label{sec:pixelweb-supplement}
+
+Lượt tinh chỉnh này mô tả bộ phát hiện ở cấp hộp phần tử trên PixelWeb. Các chỉ số trong phần này thuộc lượt xác thực riêng. Phạm vi đánh giá định vị chính được trình bày ở Chương~5.
+
+\textbf{Dữ liệu nhận diện phần tử.} Nghiên cứu sử dụng lô thứ nhất của \textbf{PixelWeb-100K}, bộ dữ liệu do Yang và cộng sự \cite{pixelweb2025} công bố. PixelWeb cung cấp ảnh chụp trang Web và các chú thích ở cấp phần tử, gồm hộp giới hạn, đường viền và mặt nạ. Trong thực nghiệm này, ảnh chụp được dùng làm đầu vào cho bộ phát hiện, còn hộp giới hạn được dùng làm nhãn định vị phần tử. Hình~\ref{fig:vi-du-pixelweb} minh họa cách chú thích hộp trên ba ảnh của bản phát hành công khai \textbf{PixelWeb-1K} \cite{pixelwebdata}.
+
+Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương được chuyển sang biểu diễn tọa độ tâm và kích thước chuẩn hóa theo kích thước ảnh. Tất cả phần tử được quy về một lớp chung là \texttt{ui\_element} vì bộ phát hiện phục vụ định vị hộp. Văn bản, quan hệ chứa và tín hiệu ảnh được xét ở các bước xử lý tiếp theo. Notebook chia ngẫu nhiên từng ảnh với tỷ lệ mục tiêu 90\% huấn luyện và 10\% xác thực. Nhật ký ghi \textbf{9.000 ảnh huấn luyện} và \textbf{997 ảnh xác thực}, trong đó tập xác thực có \textbf{22.032 hộp giới hạn được chú thích}. Nhật ký còn lưu số lượng ảnh và hộp, còn mã chuẩn bị dữ liệu chưa ghi seed cho bước chia hoặc danh sách ID ảnh của hai tập.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,keepaspectratio]{figures/pixelweb-1k-examples.png}
+  \caption[Ba mẫu ảnh có chú thích hộp giới hạn từ PixelWeb-1K]{Ba mẫu 297, 512 và 991 từ PixelWeb-1K \cite{pixelwebdata}. Khung vàng và tên lớp thể hiện một số chú thích gốc của bộ dữ liệu.}
+  \label{fig:vi-du-pixelweb}
+\end{figure}
+
+\textbf{Tinh chỉnh bộ phát hiện.} Nhật ký PixelWeb ghi YOLO26m khởi tạo từ \path{yolo26m.pt}, chạy đủ 50 epoch trong 2,969 giờ trên hai GPU NVIDIA Tesla T4. Lượt chạy dùng Ultralytics 8.4.121, PyTorch 2.10.0+cu128, kích thước đầu vào cấu hình 640 px và batch tổng 32 ảnh. Bộ huấn luyện ghi \texttt{seed=0}, \texttt{deterministic=True} và bật AMP. Seed của bộ huấn luyện được đặt sau bước chia ảnh. Thiết lập dừng sớm có patience 100 epoch và lượt chạy hoàn thành đủ 50 epoch.
+
+Chế độ \texttt{optimizer=auto} chọn AdamW với tốc độ học cơ sở 0,002, momentum 0,9 và weight decay 0,0005 ở nhóm trọng số được regularize. Lịch tốc độ học dùng khởi động trong ba epoch, sau đó giảm tuyến tính theo hệ số cuối 0,01. Tăng cường dữ liệu dùng mosaic với xác suất 1,0 và tắt trong 10 epoch cuối, lật ngang với xác suất 0,5, tịnh tiến 0,1, thay đổi tỷ lệ 0,5 và nhiễu HSV với hệ số 0,015/0,7/0,4. MixUp, CutMix và lật dọc đều có xác suất 0 trong log.
+
+Mã huấn luyện ghi hệ số 7,5 cho loss hộp và 0,5 cho loss phân loại. Trường \texttt{dfl=1.5} của cấu hình là hệ số cho thành phần hồi quy khoảng cách. YOLO26 hồi quy trực tiếp tọa độ hộp và dùng nhánh loss khoảng cách \(L_1\) khi đầu phát hiện có \texttt{reg\_max=1} \cite{yolo26}. Nhật ký huấn luyện và xác thực trích từ notebook được lưu tại \path{docs/pixelweb-validation-log.txt}.
+
+Bảng~\ref{tab:5-4} trích dòng xác thực \path{pixelweb_ui_v26/weights/best.pt} ở cuối nhật ký tinh chỉnh YOLO26m trên lô thứ nhất của PixelWeb-100K. Tập xác thực gồm \textbf{997 ảnh} với \textbf{22.032 hộp giới hạn được chú thích}. Báo cáo dùng độ chính xác của số in trong log.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả nhận diện tổng thể của YOLO26m trên tập xác thực PixelWeb.}
+  \label{tab:5-4}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Precision} & \textbf{Recall} & \textbf{\(\mathrm{mAP}_{50}\)} & \textbf{\(\mathrm{mAP}_{50:95}\)} \\
+    \midrule
+    89,1\% & 74,8\% & 80,0\% & 72,9\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+YOLO26m đạt \textbf{80,0\% \(\mathrm{mAP}_{50}\)} và \textbf{72,9\% \(\mathrm{mAP}_{50:95}\)}. Chênh lệch giữa hai chỉ số cho thấy kết quả giảm khi phép đánh giá xét thêm các ngưỡng IoU cao hơn, tức yêu cầu hộp dự đoán khớp sát hơn với hộp chú thích.
+
+\textbf{Phạm vi kết luận.} Detector của luồng định vị trên 500 cặp ảnh dùng tệp \path{yl26best.pt}, có metadata huấn luyện riêng và chưa xác minh cùng checkpoint với lượt PixelWeb. Chỉ số theo kích thước trong metadata đó chưa có đủ tập nhãn và giao thức để gắn với 997 ảnh trên. Việc đánh giá theo kích thước cần checkpoint, danh sách ảnh xác thực và đầu ra chấm của cùng một lượt.
+
+\section{Thử nghiệm có kiểm soát sau nhận diện}
+
+Để kiểm tra riêng phép đối sánh, bài tạo 24 cặp ảnh tổng hợp \(860\times440\) px. Trong mỗi cặp, nút dịch ngang 16, 64, 144 hoặc 260 px và nhãn “Subscribe Now” đổi sang một trong ba chuỗi. Hai bố cục khác nhau ở việc có hay không một dòng chữ thứ hai giữ nguyên và dịch cùng nút. Tọa độ hộp và nội dung chữ lấy từ bộ sinh ảnh để mô phỏng đầu vào sau WBF. Phép thử chạy trên các đầu vào này và ảnh đã vẽ, với ID hộp ở hai ảnh khác nhau. Kết quả ghi theo đúng danh tính nút hoặc nhãn đã biết của từng ảnh.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Định vị nút và nhãn trên 24 cặp tổng hợp có thay đổi đồng thời, tính theo số cặp đạt trên số cặp thử. Hai chế độ Content cho cùng các kết quả dưới đây.}
+  \label{tab:mixed-control}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{Bố cục} & \textbf{Nút Geometry} & \textbf{Nhãn Content} & \textbf{Cả hai loại} \\
+    \midrule
+    Không có chữ giữ nguyên trong nút & 12/12 & 9/12 & 9/12 \\
+    Có chữ giữ nguyên trong nút & 12/12 & 12/12 & 12/12 \\
+    Tổng & 24/24 & 21/24 & 21/24 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Nhãn đã đổi chữ không được khóa làm mốc OCR ở cả 24 ca. Ba ca Content bỏ sót đều dịch 260 px và không có dòng chữ thứ hai trong nút. Trong 21 ca quan sát được cả hai loại thay đổi, có 10 ca mà cùng một cặp nhãn sinh một bản ghi mang cả hai loại. Các ca còn lại có tín hiệu Geometry ở nút và tín hiệu Content ở nhãn. Hai nhóm kiểm soát xác nhận Geometry nhận đủ 8/8 nút chỉ dịch chuyển và Content nhận đủ 6/6 nhãn đổi chữ khi khung nút đứng yên.

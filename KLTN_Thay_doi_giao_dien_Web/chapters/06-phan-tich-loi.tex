@@ -1,11 +1,11 @@
 \chapter{Phân tích lỗi}
 \label{chap:phan-tich-loi}
 
-Chương này đối chiếu vùng dự đoán với nhãn chuẩn và hồ sơ đánh giá đã lưu. Geometry và Content xác định vùng được định vị theo quy tắc độ phủ. Với Visibility, một vùng chuẩn được tính là định vị đúng khi có cặp dự đoán được chọn sau ghép một--một. Vùng chuẩn thiếu cặp được tính là bỏ sót. Dự đoán Visibility không được ghép được tính vào phần sai của Precision trên bộ nhãn hiện có. Cách đếm này phụ thuộc vào phạm vi chú thích và quy tắc ghép.
+Chương này đối chiếu vùng dự đoán với nhãn chuẩn và hồ sơ đánh giá đã lưu của Dataset~1. Geometry và Content xác định vùng được định vị theo quy tắc độ phủ. Với Visibility, một vùng chuẩn được tính là định vị đúng khi có cặp dự đoán được chọn sau ghép một--một. Vùng chuẩn thiếu cặp được tính là bỏ sót. Dự đoán Visibility không được ghép được tính vào phần sai của Precision trên bộ nhãn hiện có. Cách đếm này phụ thuộc vào phạm vi chú thích và quy tắc ghép.
 
 \section{Phạm vi và nhóm lỗi quan sát được}
 
-Đánh giá Geometry lịch sử ghi nhận 533/691 vùng được định vị và 158 vùng bỏ sót. Hồ sơ còn lưu số tổng hợp, nên chưa xác định được tỷ lệ nguyên nhân của 158 vùng này. Để minh họa, phân tích chi tiết dùng riêng lượt kiểm tra theo từng mẫu đã lưu của tập đầu, với 158/270 vùng được định vị. Hai số 158 có mẫu số và ý nghĩa khác nhau. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions.
+Phân tích lỗi dùng toàn bộ phần có hồ sơ theo từng mẫu của Dataset~1, gồm cả dev và test. Lượt Geometry trên 131 cặp định vị 158/270 vùng và bỏ sót 112 vùng. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions. Các số đếm ở đây mô tả phạm vi khảo sát lỗi. Các chỉ số test theo website được báo ở Mục~\ref{sec:ket-qua-dinh-vi}.
 
 Bảng~\ref{tab:loi-theo-nhan} phân nhóm theo bằng chứng quan sát được trong hồ sơ. Một liên kết bị thiếu có thể do nhiều bước, từ nhận diện đến đối sánh và dựng vùng. Vì vậy, các tỷ lệ mô tả điều kiện xuất hiện của lỗi trong từng tập và giao thức.
 
@@ -105,7 +105,7 @@ Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/p
 \end{table}
 
 \paragraph{Phạm vi kết luận.}
-Nhóm Geometry gồm 20 vùng được chọn trong 112 vùng bỏ sót của lượt kiểm tra đã lưu trên tập đầu. Những nhóm như “không có hộp giao” mô tả đầu ra định vị, chưa xác định được lỗi bắt nguồn từ nhận diện, đối sánh hay bước xác định thay đổi. Kết quả đánh giá Geometry lịch sử 533/691 vẫn được báo riêng theo hồ sơ tổng hợp.
+Nhóm Geometry gồm 20 vùng được chọn trong 112 vùng bỏ sót của Dataset~1. Những nhóm như “không có hộp giao” mô tả đầu ra định vị. Việc quy nguyên nhân cho nhận diện, đối sánh hay bước xác định thay đổi cần bằng chứng ở từng khâu.
 
 Nhóm Content gồm đủ 29 vùng bị bỏ sót theo giao thức IoU hoặc CCR của lượt dùng OCR từ hộp hợp nhất. Một số nhãn Content tương ứng với dịch chuyển giữ nguyên chữ, đổi kiểu hiển thị hoặc mất ảnh. Việc phân loại này mô tả nội dung quan sát được và giữ nguyên nhãn chuẩn khi tính độ phủ.
 

@@ -15,10 +15,9 @@ PANEL = "#edf3f6"
 COLORS = {"C": "#633884", "B": "#05759a", "T": "#c48004", "G": "#ad391c", "U": "#1b7453"}
 BRITANNICA_CROP = (205, 93, 1325, 398)
 SAMPLES = (
-    ("dataset2", "503", "geometry", "Hình học"),
-    ("dataset2", "565", "content", "Nội dung văn bản"),
+    ("dataset1", "355", "geometry", "Hình học"),
+    ("dataset1", "047", "content", "Nội dung văn bản"),
     ("dataset1", "267", "visibility", "Trạng thái hiển thị"),
-    ("dataset2", "510", "style", "Kiểu hiển thị"),
 )
 
 
@@ -150,7 +149,7 @@ def crop_around(box, image_size):
 
 
 def draw_dataset(root, output):
-    canvas = Image.new("RGB", (WIDTH, 1340), "white")
+    canvas = Image.new("RGB", (WIDTH, 77 + len(SAMPLES) * 310), "white")
     draw = ImageDraw.Draw(canvas)
     columns = (32, 824)
     text(draw, columns[0], 10, "Ảnh chuẩn", 42, True)
@@ -158,16 +157,21 @@ def draw_dataset(root, output):
     for index, (dataset, pair, kind, label) in enumerate(SAMPLES):
         case, = (root / dataset).glob(f"{pair}_*")
         annotations = read(root / "thesis-dataset-main/groundtruth" / f"{pair}.json")["bboxes"]
-        region = next(row for row in annotations if kind in row["type"] and not row.get("fallback"))
-        box = box_xyxy(region)
+        boxes = [box_xyxy(row) for row in annotations if kind in row["type"] and not row.get("fallback")]
+        if kind == "geometry":
+            before_box, after_box = boxes
+        else:
+            before_box = after_box = boxes[0]
+        extent = (min(before_box[0], after_box[0]), min(before_box[1], after_box[1]),
+                  max(before_box[2], after_box[2]), max(before_box[3], after_box[3]))
         y = 77 + index * 310
         draw.rectangle((20, y, WIDTH - 20, y + 293), fill=PANEL)
         text(draw, 32, y + 8, f"{pair}  {label}", 35, True)
         with Image.open(case / "baseline.png") as image:
-            crop = crop_around(box, image.size)
+            crop = crop_around(extent, image.size)
         crop_width, crop_height = crop[2] - crop[0], crop[3] - crop[1]
         panel_width = min(744, round(232 * crop_width / crop_height))
-        for x, name in zip(columns, ("baseline.png", "inject.png")):
+        for x, name, box in zip(columns, ("baseline.png", "inject.png"), (before_box, after_box)):
             transform = paste_crop(canvas, case / name, crop, x, y + 53, panel_width)
             dashed(draw, transform(box), COLORS["G"], width=5)
     canvas.save(output / "vi-du-du-lieu-kiem-thu.png", dpi=(300, 300))

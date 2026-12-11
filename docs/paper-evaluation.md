@@ -1,5 +1,11 @@
 # Giao thức đánh giá báo cáo
 
+Bản báo cáo dùng Dataset 1 (ID 000–499) cho kết quả thực nghiệm chính. Các tệp kết quả trong repo vẫn lưu phạm vi của từng lượt đo để có thể đối chiếu với các bản trước.
+
+## Hồ sơ E01
+
+Kết quả Geometry lịch sử với edges8 và union_support là **533/691 vùng (77,13%) trên 296 cặp**, gồm **220/270** ở tập đầu và **313/421** ở tập sau. Kết quả này có phạm vi gộp hai tập và được lưu ở đây để truy vết. Tử số lấy từ hồ sơ tổng hợp lịch sử, còn mẫu số đã đối chiếu với bộ nhãn. [Issue E01](https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/issues/1) · [Nguồn Geometry](https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/README.md) · [Mã phân tích tập sau](https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/scripts/analyze_dataset2_failures.py).
+
 ## Phân chia theo website
 
 [dev.txt](../splits/dev.txt) và [test.txt](../splits/test.txt) lưu ID cặp ảnh. [pairs.json](../splits/pairs.json) ghi website, tên mẫu, bộ dữ liệu và số vùng nhãn theo từng tập. Một cặp có thể tham gia nhiều phép đánh giá và chỉ thuộc một split. Content và Visibility giữ cả cặp có 0 vùng mang nhãn tương ứng.
