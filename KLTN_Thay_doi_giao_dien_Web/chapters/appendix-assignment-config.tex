@@ -35,7 +35,7 @@ Bảng~\ref{tab:assignment-config} ghi các giá trị từ cấu hình \texttt{
 Trong Geometry, hai đầu chỉ được ghép trực tiếp nếu cùng cấp OCR. Cặp OCR duy nhất qua kiểm tra kích thước và độ tin cậy được khóa trước khi tính ma trận. Trong Content, chữ trùng chỉ làm giảm chi phí và cặp khác cấp OCR chịu một chi phí bổ sung. Sau khi giải ma trận, hệ thống đánh dấu cặp thiếu chắc chắn khi \(\Delta_{ij}\) nhỏ hơn ngưỡng tương ứng.
 
 \section{Tham số theo các bước xử lý}
-Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác định giá trị. “Mặc định” là giá trị trong mã hoặc cấu hình đã lưu. Hồ sơ chưa xác định được quy trình chọn trên dev cho các ngưỡng được ghi là mặc định. Các ngưỡng thử trong phân tích độ nhạy nằm ở Mục~\ref{sec:geometry-threshold-sensitivity}.
+Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác định giá trị. “Mặc định” là giá trị trong mã hoặc cấu hình đã lưu. Hồ sơ chưa xác định được quy trình chọn trên dev cho các ngưỡng được ghi là mặc định.
 
 \begin{table}[htbp]
   \centering
@@ -55,7 +55,7 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
     OpenCV, mức lấp đầy hộp & 0,90 & \ref{sec:param-perception} & Mặc định hình chữ nhật \\
     OpenCV, tỷ số rộng/cao của đường phân cách và confidence & \(\ge8\) hoặc \(\le0{,}125\); 0,85 & \ref{sec:param-perception} & Mặc định đường phân cách \\
     OpenCV, diện tích tối thiểu và IoU NMS & \(20~\mathrm{px}^2\); 0,50 & \ref{sec:param-perception} & Mặc định hậu xử lý \\
-    WBF, IoU tối thiểu & 0,85 & \ref{sec:param-wbf} & Giữ mốc khi hòa trên dev ở Mục~\ref{sec:geometry-threshold-sensitivity} \\
+    WBF, IoU tối thiểu & 0,85 & \ref{sec:param-wbf} & Mặc định trong cấu hình \\
     WBF, trọng số nguồn & YOLO 1,2; OCR và OpenCV 1,0 & \ref{sec:param-wbf} & Mặc định batch \\
     \bottomrule
   \end{tabularx}
@@ -77,7 +77,7 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
     Mốc OCR, tỷ số kích thước & \(\le6\) & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
     Dịch chuyển cục bộ, số mốc và bán kính & 5; \(0{,}2D_G\) hoặc \(0{,}2D_C\) & \ref{sec:param-geometry-match} & Mặc định hai nhánh \\
     Hộp chứa, tỷ lệ phần tử con, số mốc chung và chi phí & \(80\%\); \(\ge1\); \(\le3{,}5\) & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
-    OCR Geometry, ngưỡng loại cặp xung đột & 0,45 & \ref{sec:param-geometry-match} & Mốc lịch sử, thử 0,60 trên test sau khi chọn dev \\
+    OCR Geometry, ngưỡng loại cặp xung đột & 0,45 & \ref{sec:param-geometry-match} & Mốc lịch sử \\
     Histogram RGB, kích thước ảnh cắt và số bin mỗi kênh & \(32\times32\) px; 32 bin & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
     Kết cấu Content, kích thước ảnh cắt và chuẩn hóa sai khác & \(32\times12\) px; 80 & \ref{sec:param-content-match} & Mặc định Content \\
     Sàn chuẩn hóa chiều rộng/cao và chặn hạng vị trí Content & 40/64 px; 4 & \ref{sec:param-content-match} & Mặc định Content \\

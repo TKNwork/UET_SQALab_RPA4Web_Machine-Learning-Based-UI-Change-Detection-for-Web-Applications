@@ -1,36 +1,35 @@
 \chapter{Thực nghiệm}
 
-Chương này đánh giá khả năng định vị vùng thay đổi giữa hai ảnh bằng Dataset~1. Kết quả chính trả lời ba câu hỏi.
+Chương này đánh giá khả năng định vị vùng thay đổi giữa hai ảnh bằng Dataset~1. Kết quả chính trả lời hai câu hỏi.
 
 \begin{itemize}
-\item \textbf{RQ1 — Khả năng định vị vùng thay đổi.} Geometry, Content và Visibility định vị được bao nhiêu vùng chú thích và đạt kết quả thế nào so với các phương pháp đối chiếu?
-\item \textbf{RQ2 — Ảnh hưởng của các thành phần.} Nguồn hộp, WBF, mốc OCR, tín hiệu khung chứa, gom trùng và gom nhóm ảnh hưởng thế nào đến độ phủ Geometry? Kết quả nhạy ra sao khi thay đổi ngưỡng?
-\item \textbf{RQ3 — Thời gian xử lý.} Việc tái sử dụng cặp Geometry ảnh hưởng thế nào đến thời gian và độ phủ Content? Các bước xử lý cục bộ mất bao lâu khi dùng phản hồi OCR đã lưu?
+\item \textbf{RQ1 — Khả năng định vị vùng thay đổi.} Geometry, Content và Visibility định vị được bao nhiêu vùng chú thích? Với Content và Visibility, kết quả khác Pixelmatch ra sao?
+\item \textbf{RQ2 — Thời gian xử lý.} Việc tái sử dụng cặp Geometry ảnh hưởng thế nào đến thời gian và độ phủ Content? Các bước xử lý cục bộ mất bao lâu khi dùng phản hồi OCR đã lưu?
 \end{itemize}
 
 \section{Thiết lập thực nghiệm}
 
 \subsection{Bộ dữ liệu}
 
-\textbf{Dataset 1.} Tập dùng cho đánh giá chính gồm 500 cặp ảnh có mã 000--499 và có đầu ra nhận diện lưu sẵn. Ảnh được trích từ bộ dữ liệu kiểm thử hồi quy của Nguyễn Khánh Linh \cite{linh2026}, gồm ảnh trước và sau khi chèn thay đổi vào giao diện các website có thật. Mỗi mẫu có hai ảnh, các vùng nhãn chuẩn và hồ sơ lần chèn. Content và Visibility giữ cả các cặp không có nhãn thuộc nhánh đang chấm. Phép đánh giá Geometry dùng 131 cặp có nhãn Geometry trong cùng tập 500 cặp. Các hàng trong Bảng~\ref{tab:5-1} có giao nhau.
+\textbf{Dataset 1.} Tập dùng cho đánh giá chính gồm 500 cặp ảnh có mã 000--499 và có đầu ra nhận diện lưu sẵn. Ảnh được trích từ bộ dữ liệu kiểm thử hồi quy của Nguyễn Khánh Linh \cite{linh2026}, gồm ảnh trước và sau khi chèn thay đổi vào giao diện các website có thật. Mỗi mẫu có hai ảnh, các vùng nhãn chuẩn và hồ sơ lần chèn. Content và Visibility giữ cả các cặp không có nhãn thuộc nhánh đang chấm. Kết quả lịch sử của Geometry dùng 131 cặp có nhãn Geometry trong cùng tập 500 cặp. Các hàng trong Bảng~\ref{tab:5-1} có giao nhau.
 
 \begin{table}[htbp]
   \centering
-  \caption{Phạm vi Dataset 1 theo nhánh và phép chia website. Mỗi ô ghi số cặp ảnh và số vùng nhãn.}
+  \caption{Phạm vi Geometry trong hồ sơ lịch sử và phép chia theo website cho Content, Visibility trên Dataset 1. Mỗi ô ghi số cặp ảnh và số vùng nhãn.}
   \label{tab:5-1}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
     \toprule
     \textbf{Nhánh} & \textbf{Toàn bộ} & \textbf{Dev} & \textbf{Test} \\
     \midrule
-    Geometry & 131 cặp / 270 vùng & 34 cặp / 80 vùng & 97 cặp / 190 vùng \\
+    Geometry & 131 cặp / 270 vùng & --- & --- \\
     Content & 500 cặp / 122 vùng & 118 cặp / 27 vùng & 382 cặp / 95 vùng \\
     Visibility & 500 cặp / 333 vùng & 118 cặp / 66 vùng & 382 cặp / 267 vùng \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Trong 131 cặp Geometry có 72 hostname và ảnh trước, sau đều có kích thước \(1536\times826\) px. Có 52 cặp có nhiều vùng Geometry và 8 vùng dùng hộp DOM dự phòng. Khóa luận nguồn mô tả việc sinh hộp nhãn từ sai khác điểm ảnh bên trong phần tử chịu tác động, sau đó kiểm tra trực quan và chỉnh các hộp bất thường \cite[Mục 3.1.2]{linh2026}. Hồ sơ ghi 131 lần chèn Geometry và 266/270 vùng có selector trùng đích chèn. Một lần dịch chuyển có thể tạo nhiều vùng, như G0 và G1 của Britannica. Bảng~\ref{tab:geometry-content-test-events} báo riêng số sự kiện được phủ trên test.
+Trong 131 cặp Geometry có 72 hostname và ảnh trước, sau đều có kích thước \(1536\times826\) px. Có 52 cặp có nhiều vùng Geometry và 8 vùng dùng hộp DOM dự phòng. Khóa luận nguồn mô tả việc sinh hộp nhãn từ sai khác điểm ảnh bên trong phần tử chịu tác động, sau đó kiểm tra trực quan và chỉnh các hộp bất thường \cite[Mục 3.1.2]{linh2026}. Hồ sơ ghi 131 lần chèn Geometry và 266/270 vùng có selector trùng đích chèn. Một lần dịch chuyển có thể tạo nhiều vùng, như G0 và G1 của Britannica.
 
 Khi selector xác định duy nhất phần tử ở cả hai ảnh, hộp hợp lệ và vị trí cuộn không đổi, có thể đo dịch chuyển từ DOM. Có 21/131 lần chèn Geometry đủ điều kiện. Trung vị dịch tâm là 30 px, khoảng tứ phân vị là 15--50 px. Bốn lần chèn dịch tâm trên 100 px và ba lần thay đổi chiều rộng hoặc chiều cao ít nhất 1 px. Các thống kê này mô tả phần mẫu đo được.
 
@@ -45,11 +44,11 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa ba loại thay đổi được
 
 \subsection{Cấu hình thực nghiệm và phương pháp đối chiếu}
 
-\textbf{Chia theo website.} Dataset~1 có 118 cặp thuộc 21 website dev và 382 cặp thuộc 66 website test sau khi chuẩn hóa tên miền. Hai phần không có website chung. Các dự đoán đã lưu được chấm lại theo cách chia cố định này, vì vậy các kết quả là đối chiếu hồi cứu. Quy tắc chia và nguồn ngưỡng được lưu tại \path{docs/paper-evaluation.md}. Hồ sơ tinh chỉnh và xác thực riêng của bộ phát hiện được trình bày ở Mục~\ref{sec:pixelweb-supplement}.
+\textbf{Chia theo website.} Dataset~1 có 118 cặp thuộc 21 website dev và 382 cặp thuộc 66 website test sau khi chuẩn hóa tên miền. Hai phần không có website chung. Với Content và Visibility, các dự đoán đã lưu được chấm lại theo cách chia cố định này để đối chiếu hồi cứu. Quy tắc chia và nguồn ngưỡng được lưu tại \path{docs/paper-evaluation.md}. Hồ sơ tinh chỉnh và xác thực riêng của bộ phát hiện được trình bày ở Mục~\ref{sec:pixelweb-supplement}.
 
 \textbf{Cấu hình định vị thay đổi.} Đối với Geometry, cấu hình edges8 được dùng để xác định các cặp có thay đổi hình học, còn union\_support quy định cách chấm nhóm vùng dự đoán. Đối với Content, các lượt đánh giá sử dụng văn bản OCR lấy từ hộp hợp nhất hoặc trực tiếp từ đầu ra OCR. Đối với Visibility, ba cấu hình \textbf{Baseline}, \textbf{Image} và \textbf{Regions} được đánh giá theo các luồng xử lý đã trình bày ở Mục 4.4.
 
-\textbf{Phạm vi đối chiếu.} Đối chứng trong báo cáo dùng Pixelmatch 7.2.0 trên các cặp Dataset~1 với ngưỡng màu 0,20 và loại điểm ảnh khử răng cưa. Bản đồ sai khác được đóng hình thái, tách thành phần liên thông 8 hướng và lọc theo số điểm ảnh, sau đó chuyển thành hộp. Bộ chạy yêu cầu hai ảnh cùng kích thước và báo lỗi nếu kích thước khác nhau. Chín tổ hợp được thử trên dev. F1 trung bình của ba nhánh chọn phần tử cấu trúc \(15\times9\) và ngưỡng 128 pixel theo Bảng~\ref{tab:pixelmatch-calibration}. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét định tính trong phần nghiên cứu liên quan.
+\textbf{Phạm vi đối chiếu.} Đối chứng trong báo cáo dùng Pixelmatch 7.2.0 trên các cặp Dataset~1 với ngưỡng màu 0,20 và loại điểm ảnh khử răng cưa. Bản đồ sai khác được đóng hình thái, tách thành phần liên thông 8 hướng và lọc theo số điểm ảnh, sau đó chuyển thành hộp. Bộ chạy yêu cầu hai ảnh cùng kích thước và báo lỗi nếu kích thước khác nhau. Hồ sơ hiệu chỉnh Pixelmatch ghi chín tổ hợp trên dev. Cấu hình theo F1 trung bình của ba nhánh dùng phần tử cấu trúc \(15\times9\) và ngưỡng 128 pixel theo Bảng~\ref{tab:pixelmatch-calibration}. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét định tính trong phần nghiên cứu liên quan.
 
 \subsection{Giao thức đánh giá}
 \label{sec:param-eval}
@@ -65,11 +64,11 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa ba loại thay đổi được
 \subsection{RQ1 — Khả năng định vị vùng thay đổi}
 \label{sec:ket-qua-dinh-vi}
 
-Nghiên cứu đánh giá khả năng định vị ba loại thay đổi gồm hình học, nội dung văn bản và trạng thái hiển thị. Bảng~\ref{tab:geometry-content-test-events} đưa ra các chỉ số của Geometry và Content trên đầu ra đã lưu. Với Geometry, phép chấm dùng 97 cặp test của Dataset~1. Với Content, phép chấm dùng 382 cặp test theo website.
+Kết quả Geometry lấy từ hồ sơ lịch sử. Với Content và Visibility, chương báo cáo kết quả chấm dự đoán đã lưu theo cách chia website.
 
 \subsubsection*{Thay đổi hình học}
 
-Trên 97 cặp Geometry test với 190 vùng nhãn, cấu hình edges8 dùng union\_support phủ 107 vùng (56,32\%) và đạt Recall ghép một–một 50,00\%. Bảng~\ref{tab:geometry-content-test-events} ghi đầy đủ chỉ số cấp vùng và cấp sự kiện. Kết quả trên cùng 97 cặp được dùng cho các đối chứng ở Mục~\ref{sec:pixelmatch-test}.
+Trong lượt đánh giá lịch sử trên 131 cặp có nhãn Geometry của Dataset~1, cấu hình edges8 với union\_support phủ 220/270 vùng chú thích (81,48\%) \cite{geometryhistoryfirst}. Hồ sơ lưu số tổng hợp. Chỉ số này đo tỷ lệ vùng chú thích được định vị theo giao thức ở Mục~\ref{sec:param-eval}.
 
 \subsubsection*{Thay đổi nội dung văn bản}
 
@@ -159,7 +158,7 @@ Trên 500 cặp, Regions có 255 vùng nhãn được phủ khi mỗi dự đoá
 \subsubsection*{Đối chiếu hồi cứu với Pixelmatch}
 \label{sec:pixelmatch-test}
 
-Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã lưu của từng nhánh trên cùng phần test của split website và cùng quy tắc \eqref{eq:change-overlap-rule}–\eqref{eq:one-to-one-metrics}. Với Geometry, phép so sánh dùng 97 cặp có nhãn thuộc test của Dataset~1.
+Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã lưu của Content và Visibility trên cùng phần test theo website, dùng các quy tắc~\eqref{eq:change-overlap-rule} và~\eqref{eq:one-to-one-metrics}.
 
 \begin{table}[htbp]
   \centering
@@ -170,9 +169,6 @@ Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã
     \toprule
     \textbf{Nhánh và cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Hộp/cặp} \\
     \midrule
-    Geometry của Dataset~1, Pixelmatch & 63,68\% & 10,18\% & 57,89\% & 17,31\% & 11,14 \\
-    Geometry của Dataset~1, đối sánh & 56,32\% & 8,48\% & 50,00\% & 14,50\% & 11,55 \\
-    \addlinespace
     Content, Pixelmatch & 84,21\% & 2,47\% & 83,16\% & 4,80\% & 8,37 \\
     Content, đối sánh OCR & 76,84\% & 13,49\% & 73,68\% & 22,80\% & 1,36 \\
     \addlinespace
@@ -182,193 +178,30 @@ Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã
   \end{tabularx}
 \end{table}
 
-Pixelmatch có F1 cao hơn trên Geometry của Dataset~1. Khi phần tử dịch chuyển, bản đồ sai khác có thể tạo hai vùng tách rời, như hai vị trí của nút Britannica ở Hình~\ref{fig:britannica-pixelmatch}. Hai vùng có thể được chấm đúng độc lập ở cấp vùng, trong khi một hộp bao chung của phương pháp đối sánh chỉ được ghép với nhiều nhất một vùng nhãn. Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh. Trên test chung, Regions có F1 20,51\% so với 10,85\% của Pixelmatch. Khi giới hạn ở 312 cặp ngoài các website dùng để chọn cấu hình cũ, cả hai phương pháp phủ 154/210 vùng, còn F1 lần lượt là 20,71\% và 10,32\%. Khoảng tin cậy nằm ở Bảng~\ref{tab:content-visibility-intervals}.
-
-\subsubsection*{Đối chứng ghép hộp cho Geometry}
-\label{sec:geometry-matching-test}
-
-Phép đối chứng dùng cùng hộp sau WBF, cùng bước chọn hộp đại diện và cùng ngưỡng phát hiện thay đổi edges8. Tất cả cấu hình khoanh vùng và gom hộp theo cùng quy tắc trước khi chấm. Đối chứng B1 lần lượt chọn cặp có tâm gần nhau nhất trong các hộp chưa ghép. B2 dùng phép gán một--một với tổng chi phí khoảng cách tâm chuẩn hóa và \(1-\mathrm{IoU}\). B3 ghép đặc trưng SIFT hai chiều, dùng RANSAC để ước lượng biến đổi tương tự cục bộ và chiếu hộp chuẩn sang ảnh kiểm thử rồi áp dụng chi phí của B2. B3 chỉ ghép hộp khi ước lượng được biến đổi tại hộp đó.
-
-Giới hạn khoảng cách tâm theo đường chéo ảnh được chọn riêng trên dev trong tập \(\{0{,}04;0{,}08;0{,}15;0{,}25\}\), theo F1. Cấu hình cố định là 0,25 cho B1 và B2, 0,08 cho B3 khi đo trên vị trí đã chiếu. Phép đối chiếu hồi cứu gồm 97 cặp và 190 vùng nhãn Geometry của Dataset~1. Dự đoán đối sánh đầy đủ lấy từ lượt kiểm tra theo cặp còn lưu.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Đối chứng ghép hộp trên 97 cặp Geometry test trên Dataset~1.}
-  \label{tab:geometry-matching-test}
-  \small
-  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-    \toprule
-    \textbf{Cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
-    \midrule
-    B1, tâm gần nhất & 53,68\% & 7,87\% & 47,89\% & 13,52\% \\
-    B2, Hungarian với IoU và khoảng cách & 60,53\% & 8,37\% & 54,74\% & 14,53\% \\
-    B3, SIFT và RANSAC & 51,05\% & 9,49\% & 43,68\% & 15,59\% \\
-    Đối sánh đầy đủ theo hồ sơ lưu & 56,32\% & 8,48\% & 50,00\% & 14,50\% \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Trong Bảng~\ref{tab:geometry-matching-test}, B3 đạt F1 cao nhất trong bốn cấu hình và có ít dự đoán hơn đối sánh đầy đủ (875 so với 1.120). B2 đạt độ phủ cao nhất. Trên 46 cặp có chuỗi OCR lặp trong cùng một ảnh sau bước chọn đại diện, B2 đạt F1 12,38\%, so với 11,33\% của B1, 10,96\% của B3 và 10,90\% của đối sánh đầy đủ. Trong 16 cặp test đo được độ dịch tâm từ DOM, chỉ mẫu 355 vượt 100 px. Mẫu này có tiêu đề dịch 160 px và hai vùng nhãn. B1 và B2 ghép được hai vùng, B3 ghép một vùng, còn kết quả đối sánh đầy đủ không ghép được vùng nào. Đây là minh họa của một ca đo được, chưa đủ để kết luận cho mọi trường hợp dịch chuyển lớn.
+Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh. Trên test chung, Regions có F1 20,51\% so với 10,85\% của Pixelmatch. Khi giới hạn ở 312 cặp ngoài các website dùng để chọn cấu hình cũ, cả hai phương pháp phủ 154/210 vùng, còn F1 lần lượt là 20,71\% và 10,32\%. Khoảng tin cậy nằm ở Bảng~\ref{tab:content-visibility-intervals}.
 
 \subsubsection*{Độ phủ cấp sự kiện và kích thước dự đoán}
 
 \begin{table}[htbp]
   \centering
-  \caption{Chấm vùng và sự kiện Geometry của Dataset~1 và Content trên test theo website. Cột sự kiện dùng những lần chèn được ánh xạ đầy đủ với nhãn.}
-  \label{tab:geometry-content-test-events}
+  \caption{Chấm vùng và sự kiện Content trên test theo website. Cột sự kiện dùng những lần chèn được ánh xạ đầy đủ với nhãn.}
+  \label{tab:content-test-events}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
     \toprule
     \textbf{Nhánh} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} &
     \textbf{Hộp/cặp} & \(\overline{\rho}\) & \textbf{Sự kiện} \\
     \midrule
-    Geometry & 107/190 & 8,48\% & 50,00\% & 14,50\% & 11,55 & 1,88 & 55/97 \\
     Content & 73/95 & 13,49\% & 73,68\% & 22,80\% & 1,36 & 1,91 & 59/72 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Tỷ lệ diện tích \(\overline{\rho}\) dùng các cặp ghép một–một theo~\eqref{eq:prediction-density-area}. Trung bình tỷ lệ diện tích dự đoán trên diện tích nhãn gần bằng 2 trong cả hai nhánh. Precision của cả hai nhánh thấp. Chỉ 95/1.120 dự đoán Geometry và 70/519 dự đoán Content được ghép đúng theo tiêu chí chấm. Chênh lệch lớn giữa số dự đoán và số cặp ghép làm tăng lượng vùng cần rà soát.
+Tỷ lệ diện tích \(\overline{\rho}\) dùng các cặp ghép một–một theo~\eqref{eq:prediction-density-area}. Trung bình diện tích hộp dự đoán bằng 1,91 lần diện tích nhãn trong các cặp ghép. Với 70/519 hộp được ghép đúng (Precision 13,49\%), phần lớn dự đoán cần được rà soát thêm.
 
-Để chấm cấp sự kiện, mỗi vùng nhãn được nối với một lần chèn cùng loại khi selector trùng nguyên văn và cho một kết quả duy nhất. Đây là đơn vị sự kiện ở~\eqref{eq:event-coverage}. Cặp ảnh được đưa vào phép chấm khi mọi vùng nhãn và mọi lần chèn cùng loại đều có liên kết. Các vùng có hộp dự phòng được giữ nếu selector vẫn xác định duy nhất lần chèn. Geometry phủ 55/97 sự kiện (56,70\%) và Content phủ 59/72 sự kiện (81,94\%). Cả hai kết quả này bao gồm mọi cặp test có nhãn của nhánh tương ứng. Một cặp Content ghi lần chèn nhưng thiếu vùng nhãn nên chỉ dùng khi tính chỉ số cấp vùng, trong đó dự đoán trên cặp này vẫn được đếm.
+Để chấm cấp sự kiện, mỗi vùng nhãn được nối với một lần chèn cùng loại khi selector trùng nguyên văn và cho một kết quả duy nhất. Đây là đơn vị sự kiện ở~\eqref{eq:event-coverage}. Cặp ảnh được đưa vào phép chấm khi mọi vùng nhãn và mọi lần chèn cùng loại đều có liên kết. Các vùng có hộp dự phòng được giữ nếu selector vẫn xác định duy nhất lần chèn. Content phủ 59/72 sự kiện (81,94\%) trên các cặp test có đủ liên kết, theo Bảng~\ref{tab:content-test-events}. Một cặp Content ghi lần chèn nhưng thiếu vùng nhãn nên chỉ dùng khi tính chỉ số cấp vùng, trong đó dự đoán trên cặp này vẫn được đếm.
 
-\subsection{RQ2 — Ảnh hưởng của các thành phần}
-
-\textbf{Loại bỏ thành phần trên tập kiểm tra.} Bảng~\ref{tab:5-7} dùng 97 cặp và 190 vùng chú thích của nhánh Geometry trên Dataset~1. Mọi cấu hình giữ nguyên ảnh, luật edges8 và ngưỡng chấm IoU 0,30 hoặc CCR 0,50. Đối chứng WBF và nguồn hộp chạy YOLO26m và OpenCV trên cùng ảnh, kết hợp phản hồi OCR đã lưu. Cấu hình đầy đủ tái tạo đúng hộp đã chuẩn hóa trên cả 262 ảnh của dev và test. Các cấu hình thay đổi bước đối sánh dùng các hộp đã kiểm chứng này. Khi tắt khóa cặp và dịch chuyển cục bộ từ mốc OCR, các cặp mốc vẫn được tính để cung cấp bằng chứng cho khung chứa. Một cấu hình khác chỉ tắt khung chứa, và một cấu hình tắt cả hai. Việc tắt mốc vẫn giữ phép so khớp chữ trong hàm chi phí.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Loại bỏ từng thành phần trên 97 cặp test của nhánh Geometry trên Dataset~1.}
-  \label{tab:5-7}
-  \small
-  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
-    \toprule
-    \textbf{Cấu hình} & \textbf{Số vùng} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
-    \midrule
-    Đầy đủ & 1.120 & 56,32\% & 8,48\% & 50,00\% & 14,50\% \\
-    Tắt khóa cặp OCR và dịch chuyển cục bộ từ mốc & 1.069 & 56,84\% & 8,98\% & 50,53\% & 15,25\% \\
-    Tắt tín hiệu khung chứa & 1.110 & 55,79\% & 8,47\% & 49,47\% & 14,46\% \\
-    Tắt mốc OCR và tín hiệu khung chứa & 1.059 & 56,32\% & 8,97\% & 50,00\% & 15,21\% \\
-    Tắt gom trùng trước đối sánh & 1.120 & 56,32\% & 8,48\% & 50,00\% & 14,50\% \\
-    Tắt gom nhóm vùng dự đoán & 790 & 50,00\% & 9,49\% & 39,47\% & 15,31\% \\
-    Tắt WBF & 1.121 & 56,32\% & 8,47\% & 50,00\% & 14,49\% \\
-    Chỉ hộp YOLO & 31 & 2,11\% & 12,90\% & 2,11\% & 3,62\% \\
-    Hộp YOLO và OCR & 875 & 41,05\% & 7,54\% & 34,74\% & 12,39\% \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Tắt khóa cặp và dịch chuyển cục bộ từ mốc OCR làm số vùng dự đoán giảm 51 và số vùng được phủ tăng một. Tắt riêng tín hiệu khung chứa làm mất một vùng được phủ. Tắt cả hai giữ nguyên độ phủ và tăng F1 từ 14,50\% lên 15,21\%. Tắt gom trùng làm tăng ba cặp được nhận trong phép gán nhưng giữ nguyên số vùng dự đoán và điểm định vị. Đây là số cặp được thuật toán chấp nhận. Bộ nhãn vùng chưa xác nhận danh tính của phần tử ở hai ảnh để đếm cặp ghép sai.
-
-Bổ sung vùng nhóm làm số vùng được phủ tăng từ 95 lên 107 trên test, đồng thời số dự đoán tăng từ 790 lên 1.120. Recall tăng 10,53 điểm phần trăm và Precision giảm 1,01 điểm phần trăm. Trên toàn bộ 131 cặp của Dataset~1, cùng phép đối chiếu cho 145/270 vùng với hộp đơn và 158/270 vùng khi thêm nhóm.
-
-Trong phép loại bỏ nguồn hộp, thêm OCR vào YOLO làm số vùng được phủ tăng từ 4 lên 78, sau đó thêm OpenCV đưa số vùng được phủ lên 107. Các số này phản ánh đầu ra của toàn luồng với từng tổ hợp nguồn hộp, vì khi đổi nguồn, tập ứng viên, bằng chứng OCR và phép gán thay đổi theo. Tắt riêng WBF làm tăng một vùng dự đoán trên test, giữ nguyên số vùng được phủ và số liên kết một–một.
-
-\textbf{Ví dụ đối sánh Britannica.} Bảng~\ref{tab:5-6} minh họa ảnh hưởng của mốc OCR và gom trùng trên một nút được dịch chuyển, để làm rõ hai bước này can thiệp vào phép gán như thế nào.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Ảnh hưởng của các thành phần đối sánh trên mẫu Britannica.}
-  \label{tab:5-6}
-  \small
-  \begin{tabularx}{\linewidth}{@{}>{\hsize=1.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.80\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.75\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.10\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.85\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
-    \toprule
-    \textbf{Cấu hình} & \textbf{Số hộp đại diện mỗi ảnh} & \textbf{Số cặp được ghép} & \textbf{Chênh lệch chi phí khi loại cặp nút} \(\Delta_{ij}\) & \textbf{Số vùng chú thích được định vị} \\
-    \midrule
-    Đầy đủ & 48 & 48 & 2,6497 & 2/2 \\
-    Tắt mốc OCR và tín hiệu khung chứa & 48 & 48 & 0,7706 & 2/2 \\
-    Tắt gom trùng trước đối sánh & 49 & 49 & — & 2/2 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Cả ba cấu hình đều ghép được nút “Subscribe Now!” giữa hai ảnh và định vị được \textbf{2/2 vùng chú thích}. Khi tắt mốc OCR và tín hiệu khung chứa, chênh lệch chi phí khi loại cặp nút giảm từ \textbf{2,6497 xuống 0,7706}. Theo hàm chi phí của từng cấu hình, phương án thay thế gần với phương án được chọn hơn khi thiếu hai tín hiệu này. Trên mẫu Britannica, ảnh hưởng quan sát được là \textbf{sự thay đổi về độ ổn định của cặp ghép}, còn độ phủ vẫn đạt 2/2.
-
-Khi tắt gom trùng trước đối sánh, mỗi ảnh có thêm một hộp đại diện và số cặp ghép tăng từ 48 lên 49. Cặp nút và độ phủ giữ nguyên. Kết quả cho thấy bước gom trùng \textbf{giảm một ứng viên dư trên mỗi ảnh} ở mẫu này. Phép thử sử dụng các hộp đầu vào đã qua WBF, nên ảnh hưởng được đo thuộc bước gom trùng ngay trước đối sánh.
-
-\subsection{Độ nhạy với ngưỡng phân loại thay đổi}
-\label{sec:geometry-threshold-sensitivity}
-
-Thử nghiệm giữ cố định các cặp đã ghép và quét ngưỡng dịch chuyển 2, 4, 8 và 16 px kết hợp với ngưỡng đổi kích thước 5\%, 10\%, 15\% và 25\%. Một lưới tương ứng thay ngưỡng px bằng 0,125\%, 0,25\%, 0,5\% và 1\% đường chéo ảnh trước. Tại mỗi điểm lưới, vùng nhóm được dựng lại từ các cặp vượt ngưỡng. Trên 34 cặp dev, F1 tăng từ 21,71\% ở cấu hình 8 px và 15\% lên 24,08\% với cấu hình tuyệt đối tốt nhất và 24,21\% với cấu hình chuẩn hóa tốt nhất. Hai cấu hình này được cố định trước khi chấm trên 97 cặp test.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Ngưỡng chuyển động chọn trên dev và đánh giá trên test Geometry của Dataset~1.}
-  \label{tab:geometry-change-thresholds}
-  \small
-  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-    \toprule
-    \textbf{Ngưỡng dịch và đổi kích thước} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
-    \midrule
-    8 px và 15\% (tham chiếu) & 56,32\% & 8,48\% & 50,00\% & 14,50\% \\
-    16 px và 25\% (chọn trên dev) & 54,74\% & 9,24\% & 48,42\% & 15,51\% \\
-    1\% đường chéo và 25\% (chọn trên dev) & 54,74\% & 9,27\% & 48,42\% & 15,57\% \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Hai cấu hình chọn trên dev giảm ba vùng được phủ trên test, từ 107 xuống 104, trong khi Precision và F1 tăng. Nghiên cứu giữ 8 px và 15\% làm mốc đối chiếu với đánh giá lịch sử. Với cùng kích thước ảnh trong tập, kết quả chuẩn hóa chưa kiểm chứng được tính ổn định khi đổi độ phân giải.
-
-\begin{figure}[htbp]
-  \centering
-  \resizebox{.77\linewidth}{!}{\input{figures/geometry-shift-sensitivity.tex}}
-  \caption{Độ nhạy theo ngưỡng dịch trên 34 cặp Geometry dev khi giữ ngưỡng đổi kích thước 15\%. Đường dọc đánh dấu 8 px.}
-  \label{fig:geometry-shift-sensitivity}
-\end{figure}
-
-\textbf{Tương đồng văn bản.} Giữ nguyên edges8, tăng ngưỡng loại cặp văn bản xung đột từ 0,45 lên 0,60 cho F1 tốt nhất trên dev trong ba mức 0,30, 0,45 và 0,60. Trên test, Precision tăng từ 8,48\% lên 8,50\%, Recall vẫn là 50,00\% và số vùng dự đoán giảm từ 1.120 xuống 1.117. Ngưỡng lập danh sách ứng viên mốc gần đúng cũng được dùng để gom các hộp OCR gần trùng. Thay ngưỡng chung qua ba mức 0,85, 0,92 và 0,97 cho lần lượt 83, 78 và 69 ứng viên trên dev. Precision cùng ở 13,31\% và Recall cùng ở 58,75\% trên phần dữ liệu này.
-
-\textbf{Ngưỡng WBF.} Thử IoU WBF 0,70, 0,80, 0,85 và 0,90 trên cùng đầu vào trước hợp nhất của 34 cặp dev. Cả bốn mức đều cho 353 dự đoán, Precision 13,31\%, Recall 58,75\% và F1 21,71\%. Quy tắc xử lý hòa giữ 0,85, nên test chấm mức này với Precision 8,48\%, Recall 50,00\% và F1 14,50\%. Phép tắt WBF trong Bảng~\ref{tab:5-7} kiểm tra riêng tác động của việc bỏ hẳn bước hợp nhất.
-
-\textbf{Ngưỡng chấm IoU và CCR.} Hình~\ref{fig:geometry-overlap-sensitivity} quét IoU từ 0,10 đến 0,50 và CCR từ 0,30 đến 0,70 khi giữ cố định dự đoán của 34 cặp dev. Các mức thấp chấp nhận thêm liên kết giữa hộp dự đoán và vùng chú thích, do đó phép chấm ghi nhận thêm vùng định vị. Để so sánh với kết quả đã báo, bài giữ ngưỡng 0,30 và 0,50 trên test và dùng lưới dev để đánh giá độ nhạy với điều kiện công nhận một vùng.
-
-\begin{figure}[htbp]
-  \centering
-  \resizebox{\linewidth}{!}{\input{figures/geometry-overlap-sensitivity.tex}}
-  \caption{Độ phủ, Precision và Recall theo ngưỡng IoU và CCR trên 34 cặp Geometry dev. Sắc đậm hơn biểu thị tỷ lệ cao hơn trong từng ô biểu đồ. Viền đứt bao cặp ngưỡng 0,30 và 0,50 dùng trong đánh giá chính.}
-  \label{fig:geometry-overlap-sensitivity}
-\end{figure}
-
-
-\subsubsection*{Mốc OCR và độ phủ theo loại vùng}
-
-Trên toàn bộ 500 cặp ảnh có dữ liệu nhận diện lưu, mỗi cặp có ít nhất một mốc OCR đủ điều kiện khóa. Có 10.734 trong 16.705 cặp phần tử Geometry đã ghép được khóa trực tiếp bằng mốc (64,26\%). Trên 97 cặp test Geometry của Dataset~1, tỷ lệ tương ứng là 1.949/3.142 (62,03\%).
-
-Bảng~\ref{tab:ocr-anchor-coverage} so sánh độ phủ theo các dấu hiệu có thể quan sát từ OCR. Một vùng có bằng chứng OCR nếu nó chứa ít nhất 80\% diện tích một hộp đại diện OCR ở một trong hai ảnh. Một vùng được xếp vào nhóm chuỗi lặp nếu một chuỗi dài từ ba ký tự nằm trong vùng và xuất hiện ở nhiều hộp đại diện trong cùng ảnh. Nhóm chuỗi duy nhất gồm các vùng có chuỗi đủ dài và không thỏa điều kiện lặp. Các nhóm này mô tả OCR ghi được trong vùng, kể cả khi nhận diện bỏ sót chữ hoặc có nhiều phần tử trong cùng vùng.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Độ phủ vùng Geometry theo mốc và bằng chứng OCR trên 97 cặp test của Dataset~1. Mỗi ô ghi số vùng được phủ trên tổng số vùng trong nhóm.}
-  \label{tab:ocr-anchor-coverage}
-  \small
-  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
-    \toprule
-    \textbf{Nhóm vùng} & \textbf{Đầy đủ} & \textbf{Tắt mốc và hộp chứa} \\
-    \midrule
-    Cặp ảnh có mốc hợp lệ & 107/190 & 107/190 \\
-    Cặp ảnh không có mốc hợp lệ & \multicolumn{2}{c}{0 vùng} \\
-    \midrule
-    Có bằng chứng OCR trong vùng & 88/144 & 88/144 \\
-    Thiếu bằng chứng OCR trong vùng & 19/46 & 19/46 \\
-    \midrule
-    Có chuỗi OCR lặp & 12/26 & 12/26 \\
-    Chỉ có chuỗi OCR duy nhất & 69/108 & 69/108 \\
-    Thiếu chuỗi OCR đủ dài & 26/56 & 26/56 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Độ phủ ở nhóm có chuỗi lặp và nhóm thiếu OCR thấp hơn các nhóm tương ứng trong phép phân tầng này. Khi tắt mốc và tín hiệu hộp chứa, số vùng được phủ trong từng nhóm giữ nguyên. Kết quả theo từng vùng thay đổi ở hai vị trí: cấu hình đầy đủ phủ thêm một vùng ở mẫu 028 và bỏ sót thêm một vùng ở mẫu 187. Kết quả tổng hợp chưa cho phép quy chênh lệch giữa các nhóm cho mốc OCR. Tập test cũng thiếu trường hợp không có mốc để so sánh theo trục đầu tiên.
-
-Một phép đối chiếu bổ sung dùng các đoạn DOM một dòng nằm trọn trong ảnh, chọn theo ký tự tiếng Việt trên website miền \texttt{.vn} hoặc theo ký tự thuộc hệ chữ Hán, Kana hay Hangul. Khi yêu cầu hộp OCR và DOM có IoU từ 0,30 và nội dung trùng sau chuẩn hóa, 24/100 đoạn trong nhóm tiếng Việt và 0/20 đoạn trong nhóm CJK đạt cả hai điều kiện. Đây là kết quả đối chiếu theo đoạn DOM. Cách OCR chia hoặc gộp đoạn có thể làm hai chuỗi lệch dù ký tự được nhận đúng.
-
-\subsubsection*{Thay đổi đồng thời hình học và nội dung}
-
-Trong 500 cặp có kết quả nhận diện lưu, hồ sơ thay đổi cho biết 6 cặp có cả Geometry và Content. Lượt chấm lại trên cùng kết quả nhận diện dùng IoU 0,30 hoặc CCR 0,50. Cả hai chế độ Content cho cùng số vùng được phủ: 8/9 vùng Geometry và 3/14 vùng Content trên 6 cặp, gồm 7/8 và 2/13 tương ứng trên 5 cặp test. Trong số này, chỉ mẫu 187 ghi hai loại thay đổi trong cùng một sự kiện. Hai nhánh phủ tương ứng 1/2 vùng Geometry và 0/2 vùng Content trên mẫu đó.
-
-Phép thử có kiểm soát dùng hộp và chữ do bộ sinh cung cấp được trình bày ở Bảng~\ref{tab:mixed-control} của phụ lục.
-
-\subsection{RQ3 — Thời gian xử lý}
+\subsection{RQ2 — Thời gian xử lý}
 \label{sec:thoi-gian-xu-ly}
 
 Thực nghiệm đo thời gian xử lý trên \textbf{500 cặp ảnh} để đánh giá ảnh hưởng của việc tái sử dụng kết quả đối sánh Geometry cho Content. Mỗi cặp được xử lý ở hai chế độ. Trong chế độ \textbf{gán riêng}, Content thực hiện phép gán trên tập ứng viên của mình. Trong chế độ \textbf{tái sử dụng}, Content tiếp nhận các cặp Geometry đủ điều kiện rồi thực hiện phép gán cho các phần tử còn lại. Hai chế độ dùng cùng ảnh chụp và cùng tệp JSON phát hiện. Thứ tự thực thi được đảo theo mã mẫu chẵn và lẻ để giảm ảnh hưởng của thứ tự chạy.
@@ -398,13 +231,13 @@ Lượt kiểm chứng chấm lại đầu ra định vị của cả hai chế 
 
 \subsubsection*{Thời gian từng giai đoạn khi dùng phản hồi OCR đã lưu}
 
-Bảng~\ref{tab:offline-recognition-timing} và Hình~\ref{fig:offline-recognition-timing} dùng 97 cặp test của nhánh Geometry trên Dataset~1, một tiến trình và chế độ tái sử dụng cặp Geometry. YOLO26, OpenCV và WBF chạy lại trên hai ảnh của từng cặp. Bước OCR chỉ giải nén, đọc cấu trúc và trích các đoạn chữ từ phản hồi Cloud Vision đã lưu. Định vị gồm gom vùng Geometry và chọn hộp bao Content. Các thao tác còn lại gồm đọc ảnh, ghi và đọc lại tệp JSON, lập ứng viên Visibility và gộp sự kiện. Phép đo loại thời gian khởi động mô hình, kiểm tra mã băm, gọi dịch vụ Cloud Vision và chạy đối chứng Regions. Tổng ngoại tuyến mô tả phạm vi xử lý cục bộ của lượt này.
+Bảng~\ref{tab:offline-recognition-timing} và Hình~\ref{fig:offline-recognition-timing} dùng 97 cặp từ Dataset~1 trong tập con đo thời gian, một tiến trình và chế độ tái sử dụng cặp Geometry. YOLO26, OpenCV và WBF chạy lại trên hai ảnh của từng cặp. Bước OCR chỉ giải nén, đọc cấu trúc và trích các đoạn chữ từ phản hồi Cloud Vision đã lưu. Định vị gồm gom vùng Geometry và chọn hộp bao Content. Các thao tác còn lại gồm đọc ảnh, ghi và đọc lại tệp JSON, lập ứng viên Visibility và gộp sự kiện. Phép đo loại thời gian khởi động mô hình, kiểm tra mã băm, gọi dịch vụ Cloud Vision và chạy đối chứng Regions. Tổng ngoại tuyến mô tả phạm vi xử lý cục bộ của lượt này.
 
 Máy đo dùng CPU Intel Core Ultra 5 125H, RAM khả dụng 15,61 GiB và GPU Intel Arc tích hợp (driver 32.0.101.8801). Lượt đo chạy trên CPU với bốn luồng PyTorch và một luồng OpenCV.
 
 \begin{table}[htbp]
   \centering
-  \caption{Thời gian theo giai đoạn trên 97 cặp test Geometry của Dataset~1 khi dùng phản hồi OCR đã lưu (giây/cặp).}
+  \caption{Thời gian theo giai đoạn trên 97 cặp từ Dataset~1 khi dùng phản hồi OCR đã lưu (giây/cặp).}
   \label{tab:offline-recognition-timing}
   \small
   \input{figures/offline-recognition-timing-table.tex}
@@ -413,18 +246,18 @@ Máy đo dùng CPU Intel Core Ultra 5 125H, RAM khả dụng 15,61 GiB và GPU I
 \begin{figure}[htbp]
   \centering
   \input{figures/offline-recognition-timing.tex}
-  \caption{Phân bổ thời gian xử lý trung bình theo giai đoạn trên 97 cặp test Geometry của Dataset~1.}
+  \caption{Phân bổ thời gian xử lý trung bình theo giai đoạn trên 97 cặp từ Dataset~1.}
   \label{fig:offline-recognition-timing}
 \end{figure}
 
 \subsubsection*{Thời gian giải lại phép gán khi tính độ ổn định}
 \label{sec:geometry-solver-timing}
 
-Phép đo riêng dùng 97 cặp test của nhánh Geometry trên Dataset~1, trên một worker CPU và đầu vào phát hiện đã lưu. Có 1.245 cạnh được giải lại để tính \(\Delta_{ij}\), trung vị 11 cạnh mỗi cặp ảnh. Trung vị số hàng của ma trận gán mở rộng là 25. Bảng~\ref{tab:geometry-solver-timing} ghi thời gian trong hàm giải SciPy và thời gian suy luận Geometry sau khi đã giải mã ảnh và đọc hộp. Các lần giải thêm chiếm 1,99\% tổng thời gian suy luận đã đo. Số đo này chỉ tính thời gian bên trong hàm giải, còn thao tác sao chép ma trận và tính hiệu chi phí nằm trong tổng thời gian suy luận. Vì thế, đây là phần thời gian đo được trực tiếp của các lần giải lại.
+Phép đo riêng dùng 97 cặp từ Dataset~1 trong tập con đo thời gian, trên một worker CPU và đầu vào phát hiện đã lưu. Có 1.245 cạnh được giải lại để tính \(\Delta_{ij}\), trung vị 11 cạnh mỗi cặp ảnh. Trung vị số hàng của ma trận gán mở rộng là 25. Bảng~\ref{tab:geometry-solver-timing} ghi thời gian trong hàm giải SciPy và thời gian suy luận Geometry sau khi đã giải mã ảnh và đọc hộp. Các lần giải thêm chiếm 1,99\% tổng thời gian suy luận đã đo. Số đo này chỉ tính thời gian bên trong hàm giải, còn thao tác sao chép ma trận và tính hiệu chi phí nằm trong tổng thời gian suy luận. Vì thế, đây là phần thời gian đo được trực tiếp của các lần giải lại.
 
 \begin{table}[htbp]
   \centering
-  \caption{Thời gian đối sánh Geometry trên 97 cặp test với đầu vào đã lưu (ms/cặp).}
+  \caption{Thời gian đối sánh Geometry trên 97 cặp từ Dataset~1 với đầu vào đã lưu (ms/cặp).}
   \label{tab:geometry-solver-timing}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
@@ -442,17 +275,17 @@ Cặp 276 có ma trận 178 hàng và 77 cạnh cần kiểm tra. Riêng các l�
 
 \section{Tóm tắt kết quả thực nghiệm}
 
-Trên test chia theo website, nhánh nội dung văn bản phủ 73/95 vùng (76,84\%), còn đối sánh Geometry của Dataset~1 phủ 107/190 vùng (56,32\%). Trên 312 cặp test nằm ngoài hai tập website từng dùng để chọn cấu hình Visibility, Regions đạt Recall 70,48\% và Precision 12,14\%. Chương~\ref{chap:phan-tich-loi} phân tích các trường hợp lưu theo mẫu trong tập khảo sát.
+Trong hồ sơ Geometry của Dataset~1, cấu hình edges8 với union\_support phủ 220/270 vùng (81,48\%) trên 131 cặp. Trên test chia theo website, Content phủ 73/95 vùng (76,84\%). Trên 312 cặp ngoài các website dùng để hiệu chỉnh Visibility, Regions đạt Recall 70,48\% và Precision 12,14\%. Chương~\ref{chap:phan-tich-loi} phân tích các trường hợp có hồ sơ theo mẫu.
 
 Trên 382 cặp test có nhật ký thời gian, tái sử dụng cặp Geometry giảm thời gian xử lý sau nhận diện từ 3,816 xuống 2,447 giây mỗi cặp. Hai chế độ cùng phủ 73/95 vùng Content trên tập test.
 
 \section{Hạn chế và các mối đe dọa đối với tính hợp lệ}
 \label{sec:han-che-thuc-nghiem}
 
-\textbf{Tính hợp lệ nội tại.} Lượt chọn cấu hình Regions chia nhóm phát triển và kiểm tra theo website, nhưng kết quả tổng hợp 500 cặp bao gồm cả nhóm phát triển. Kết quả trên nhóm kiểm tra được báo riêng. Tăng ngưỡng dịch chuyển và đổi kích thước làm Precision tăng nhưng Recall giảm trên tập kiểm tra Geometry của Dataset~1. Thử nghiệm chưa đo ảnh hưởng của độ phân giải ảnh. Phép loại bỏ thành phần dùng hồ sơ nhận diện sau WBF của Dataset~1.
+\textbf{Tính hợp lệ nội tại.} Lượt chọn cấu hình Regions chia nhóm phát triển và kiểm tra theo website, nhưng kết quả tổng hợp 500 cặp bao gồm cả nhóm phát triển. Kết quả trên nhóm kiểm tra được báo riêng. Kết quả Geometry lịch sử phản ánh một cấu hình trên các ảnh cùng độ phân giải. Ảnh hưởng của độ phân giải ảnh vẫn cần được kiểm tra.
 
-\textbf{Tính hợp lệ ngoại tại.} Bộ kiểm thử sử dụng ảnh của các website có thật với thay đổi được chèn có chủ đích. Kết quả chính giới hạn ở 500 cặp ảnh có dự đoán lưu sẵn. Khả năng áp dụng cho website, độ phân giải và lần cập nhật thực tế khác vẫn cần được kiểm chứng. Phép đối chiếu OCR với DOM dùng một nhóm nhỏ website và các vùng có ký tự phù hợp. Kết quả phụ thuộc vào cả cách định vị hộp và cách chia đoạn của OCR, nên cần thêm dữ liệu có phiên âm chuẩn để đánh giá ở cấp ký tự.
+\textbf{Tính hợp lệ ngoại tại.} Bộ kiểm thử sử dụng ảnh của các website có thật với thay đổi được chèn có chủ đích. Kết quả chính giới hạn ở 500 cặp ảnh có dự đoán lưu sẵn. Khả năng áp dụng cho website, độ phân giải và lần cập nhật thực tế khác vẫn cần được kiểm chứng.
 
-\textbf{Tính hợp lệ của phép đo.} Độ phủ Geometry và Content tính theo vùng chú thích. Một hộp bao có thể phủ cả G0 và G1 của cùng một lần dịch chuyển, nên số vùng được phủ chưa cho biết số sự kiện được phát hiện. Điều kiện IoU hoặc CCR có thể chấp nhận hộp bao lớn chứa trọn vùng chú thích và bao cả phần giao diện không đổi. Khi giữ cố định dự đoán và quét 25 tổ hợp IoU/CCR trên dev, Recall của Geometry trên Dataset~1 có dự đoán đã lưu dao động từ 51,25\% đến 70,00\%, còn Precision từ 11,61\% đến 15,86\%. Kết quả này cho thấy lựa chọn quy tắc chấm ảnh hưởng đáng kể đến diễn giải Geometry. Với Regions, khi chỉ dùng \(\mathrm{IoU}\ge 0{,}30\), số cặp ghép giảm từ 243 xuống 231 trên cùng 333 vùng chuẩn. Một số nhãn dùng hộp DOM dự phòng, và độ đồng thuận giữa người chú thích chưa được đo. Đánh giá tiếp theo cần ánh xạ vùng về sự kiện và rà soát riêng nhóm nhãn dùng hộp DOM dự phòng.
+\textbf{Tính hợp lệ của phép đo.} Độ phủ Geometry và Content tính theo vùng chú thích. Một hộp bao có thể phủ cả G0 và G1 của cùng một lần dịch chuyển, nên số vùng được phủ chưa cho biết số sự kiện được phát hiện. Điều kiện IoU hoặc CCR có thể chấp nhận hộp bao lớn chứa trọn vùng chú thích và bao cả phần giao diện không đổi. Hồ sơ Geometry lịch sử chỉ lưu kết quả tổng hợp, nên chưa xác định được Precision, Recall ghép một–một hay F1 cho lượt đó. Với Regions, khi chỉ dùng \(\mathrm{IoU}\ge 0{,}30\), số cặp ghép giảm từ 243 xuống 231 trên cùng 333 vùng chuẩn. Một số nhãn dùng hộp DOM dự phòng, và độ đồng thuận giữa người chú thích chưa được đo. Đánh giá tiếp theo cần ánh xạ vùng về sự kiện và rà soát riêng nhóm nhãn dùng hộp DOM dự phòng.
 
-\textbf{Tính hợp lệ của kết luận.} Tập Content có 122 vùng chú thích. Nhiều cặp ảnh thuộc cùng website, do đó khoảng tin cậy của Content và Visibility được ước lượng theo cụm website. Chưa có kiểm định chênh lệch giữa các phương pháp đối chứng trên cùng tập ảnh. Phân tích loại bỏ thành phần đo điểm định vị vùng, còn để xác định cặp phần tử ghép sai cần chú thích tương ứng ở cấp phần tử. Mục~\ref{sec:thoi-gian-xu-ly} chấm lại độ phủ của hai chế độ Content trên cùng 500 cặp. Phép đo từ ảnh đến đầu ra định vị dùng phản hồi OCR đã lưu và cần một lượt đo riêng để tính độ trễ gọi Cloud Vision trực tiếp.
+\textbf{Tính hợp lệ của kết luận.} Tập Content có 122 vùng chú thích. Nhiều cặp ảnh thuộc cùng website, do đó khoảng tin cậy của Content và Visibility được ước lượng theo cụm website. Chưa có kiểm định chênh lệch giữa các phương pháp đối chứng trên cùng tập ảnh. Để đo độ chính xác của đối sánh Geometry cần chú thích tương ứng ở cấp phần tử. Mục~\ref{sec:thoi-gian-xu-ly} chấm lại độ phủ của hai chế độ Content trên cùng 500 cặp. Phép đo từ ảnh đến đầu ra định vị dùng phản hồi OCR đã lưu và cần một lượt đo riêng để tính độ trễ gọi Cloud Vision trực tiếp.

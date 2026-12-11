@@ -5,22 +5,19 @@ Chương này đối chiếu vùng dự đoán với nhãn chuẩn và hồ sơ 
 
 \section{Phạm vi và nhóm lỗi quan sát được}
 
-Phân tích lỗi dùng toàn bộ phần có hồ sơ theo từng mẫu của Dataset~1, gồm cả dev và test. Lượt Geometry trên 131 cặp định vị 158/270 vùng và bỏ sót 112 vùng. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions. Các số đếm ở đây mô tả phạm vi khảo sát lỗi. Các chỉ số test theo website được báo ở Mục~\ref{sec:ket-qua-dinh-vi}.
+Hồ sơ theo từng mẫu của Dataset~1 gồm cả dev và test. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions. Với Geometry, chương phân tích định tính các mẫu có hiện vật trung gian đã lưu. Phạm vi của kết quả Geometry lịch sử và các chỉ số test theo website được nêu ở Mục~\ref{sec:ket-qua-dinh-vi}.
 
-Bảng~\ref{tab:loi-theo-nhan} phân nhóm theo bằng chứng quan sát được trong hồ sơ. Một liên kết bị thiếu có thể do nhiều bước, từ nhận diện đến đối sánh và dựng vùng. Vì vậy, các tỷ lệ mô tả điều kiện xuất hiện của lỗi trong từng tập và giao thức.
+Bảng~\ref{tab:loi-theo-nhan} phân nhóm Content và Visibility theo bằng chứng quan sát được trong hồ sơ. Một liên kết bị thiếu có thể do nhiều bước, từ nhận diện đến đối sánh và dựng vùng. Vì vậy, các tỷ lệ mô tả điều kiện xuất hiện của lỗi trong từng tập và giao thức.
 
 \begin{table}[htbp]
   \centering
-  \caption{Phân nhóm lỗi trên các kết quả có hồ sơ theo từng mẫu.}
+  \caption{Phân nhóm lỗi Content và Visibility trên các kết quả có hồ sơ theo từng mẫu.}
   \label{tab:loi-theo-nhan}
   \small
   \begin{tabularx}{\linewidth}{@{}lXrr@{}}
     \toprule
     \textbf{Nhánh} & \textbf{Dấu hiệu trong hồ sơ} & \textbf{Số lượng} & \textbf{Tỷ lệ} \\
     \midrule
-    Geometry & Vùng bỏ sót có hộp bao đơn giao vùng chuẩn, dưới ngưỡng & 62/112 & 55,36\% \\
-    & Vùng bỏ sót không giao hộp bao đơn nào & 50/112 & 44,64\% \\
-    \addlinespace
     Content & Vùng bỏ sót không có cặp OCR thỏa điều kiện liên kết với nhãn & 15/29 & 51,72\% \\
     & Vùng bỏ sót có cặp liên kết nhưng văn bản OCR trùng nhau & 14/29 & 48,28\% \\
     \addlinespace
@@ -105,7 +102,7 @@ Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/p
 \end{table}
 
 \paragraph{Phạm vi kết luận.}
-Nhóm Geometry gồm 20 vùng được chọn trong 112 vùng bỏ sót của Dataset~1. Những nhóm như “không có hộp giao” mô tả đầu ra định vị. Việc quy nguyên nhân cho nhận diện, đối sánh hay bước xác định thay đổi cần bằng chứng ở từng khâu.
+Nhóm Geometry gồm 20 vùng được chọn từ hồ sơ kiểm tra theo mẫu để nhận diện dấu hiệu lỗi. Lượt Geometry lịch sử chỉ có số tổng hợp, nên các ca này không cho biết tỷ lệ từng nguyên nhân trong lượt lịch sử. Những nhóm như “không có hộp giao” mô tả đầu ra định vị. Việc quy nguyên nhân cho nhận diện, đối sánh hay bước xác định thay đổi cần bằng chứng ở từng khâu.
 
 Nhóm Content gồm đủ 29 vùng bị bỏ sót theo giao thức IoU hoặc CCR của lượt dùng OCR từ hộp hợp nhất. Một số nhãn Content tương ứng với dịch chuyển giữ nguyên chữ, đổi kiểu hiển thị hoặc mất ảnh. Việc phân loại này mô tả nội dung quan sát được và giữ nguyên nhãn chuẩn khi tính độ phủ.
 

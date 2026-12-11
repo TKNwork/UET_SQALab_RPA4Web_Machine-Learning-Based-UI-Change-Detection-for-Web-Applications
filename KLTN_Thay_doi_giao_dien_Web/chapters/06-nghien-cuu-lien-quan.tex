@@ -14,7 +14,7 @@ Khóa luận của Nguyễn Khánh Linh \cite{linh2026} kết hợp ảnh trư�
 \section{Ghép đặc trưng cục bộ giữa hai ảnh}
 SIFT và ORB tạo đặc trưng cho các điểm ảnh cục bộ \cite{sift2004,orb2011}. Từ các điểm đã ghép, RANSAC ước lượng phép biến đổi trong khi loại trừ các cặp điểm không phù hợp \cite{ransac1981}. SuperGlue dùng mạng học được để ghép tập điểm đặc trưng, còn LoFTR thiết lập liên hệ giữa các vị trí ảnh trước khi tinh chỉnh ở mức cục bộ \cite{superglue2020,loftr2021}. Việc dùng các liên hệ theo điểm ảnh để khoanh vùng thay đổi ở cấp phần tử cần thêm quy tắc ánh xạ điểm sang hộp. Các nút giống nhau có thể tạo nhiều cặp điểm cạnh tranh. Văn bản và quan hệ chứa cung cấp tín hiệu bổ sung trong tình huống đó.
 
-Nghiên cứu dùng SIFT và RANSAC làm đối chứng ghép hộp vì phương pháp có thể chạy trên cùng tập hộp WBF mà không cần huấn luyện thêm. Kết quả trên phần Geometry có dự đoán theo cặp được báo ở Mục~\ref{sec:geometry-matching-test}. SuperGlue và LoFTR được xem xét như hướng ghép theo điểm ảnh học được. Chúng chưa được chạy trên tập đánh giá của báo cáo.
+SIFT và RANSAC có thể dùng để ước lượng phép biến đổi từ các điểm ảnh tương ứng mà không cần huấn luyện thêm. SuperGlue và LoFTR là các hướng ghép điểm ảnh dựa trên mô hình học được.
 
 \section{Nhận diện và định vị phần tử giao diện từ ảnh}
 Rico và VINS cung cấp dữ liệu phục vụ nghiên cứu tìm kiếm và tổ chức giao diện di động \cite{rico2017,vins2021}. UIED kết hợp kỹ thuật phát hiện vùng với nhận diện văn bản để trích xuất phần tử \cite{uied2020}. Screen Parsing dự đoán các phần tử và quan hệ giữa chúng từ một ảnh chụp \cite{screenparsing2021}. PixelWeb cung cấp nhãn chi tiết cho ảnh giao diện Web và được dùng trong bước nhận diện của nghiên cứu hiện tại \cite{pixelweb2025}.
