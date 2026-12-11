@@ -111,3 +111,59 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\section{Hiệu chỉnh đối chứng Pixelmatch}
+\label{sec:pixelmatch-calibration}
+
+Pixelmatch 7.2.0 dùng ngưỡng sai khác màu 0,20 và loại điểm ảnh được xác định là khử răng cưa. Mặt nạ nhị phân được đóng hình thái với phần tử cấu trúc chữ nhật, sau đó tách các thành phần liên thông 8 hướng. Mỗi thành phần đạt số pixel tối thiểu trở thành một hộp giới hạn. Kích thước hai ảnh phải trùng nhau. Bộ chạy báo lỗi khi cặp ảnh không đạt điều kiện này.
+
+Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên dev, gồm 34 cặp Geometry tập đầu và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi chấm test.
+
+\begin{table}[htbp]
+  \centering
+  \caption{F1 trung bình theo ba nhánh trên dev khi hiệu chỉnh bước gom vùng Pixelmatch (\%).}
+  \label{tab:pixelmatch-calibration}
+  \small
+  \begin{tabularx}{.85\linewidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{Phần tử cấu trúc (px)} & \textbf{8 pixel} & \textbf{32 pixel} & \textbf{128 pixel} \\
+    \midrule
+    \(3\times3\)   & 1,34  & 2,43  & 5,68 \\
+    \(9\times5\)   & 8,63  & 10,53 & 12,24 \\
+    \(15\times9\)  & 14,58 & 15,71 & \textbf{16,58} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Khoảng tin cậy của Content và Visibility}
+\label{sec:content-visibility-intervals}
+
+Khảo sát Content dùng toàn bộ 500 cặp đầu có đầu ra nhận diện lưu sẵn. Quy tắc chính IoU hoặc CCR phủ 93/122 vùng (76,23\%, KTC 95\% 64,96--87,42\%). Phép kiểm tra độ nhạy giữ nguyên các dự đoán và chấp nhận thêm hộp bao nằm hoàn toàn trong vùng chú thích. Khi đó, độ phủ là 94/122 (77,05\%, KTC 95\% 65,87--88,00\%).
+
+Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap theo website đã chuẩn hóa. Test chung gồm 382 cặp trên 66 website. Tập con Visibility gồm 312 cặp trên 57 website sau khi loại các website từng tham gia chọn cấu hình.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Khoảng tin cậy 95\% của các phép chấm Content và Visibility trên test (\%).}
+  \label{tab:content-visibility-intervals}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+    \toprule
+    \textbf{Nhánh và cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textbf{Test chung (382 cặp)}} \\
+    Content, đối sánh OCR & 63,71--89,61 & 9,48--18,90 & 60,42--87,14 & 16,64--30,46 \\
+    Content, Pixelmatch & 73,42--93,02 & 1,66--3,65 & 72,16--92,52 & 3,26--7,00 \\
+    Visibility, Baseline & 23,91--46,00 & 4,47--8,49 & 21,99--41,49 & 7,69--13,50 \\
+    Visibility, Image V2 & 28,05--55,10 & 7,11--14,31 & 25,34--49,03 & 11,63--20,88 \\
+    Visibility, Regions & 60,59--89,43 & 7,51--17,72 & 57,00--85,51 & 13,47--29,00 \\
+    Visibility, Pixelmatch & 63,08--89,71 & 3,97--8,43 & 56,60--84,36 & 7,49--15,16 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textbf{Visibility trên các website ngoài tập hiệu chỉnh cũ (312 cặp)}} \\
+    Baseline & 24,45--49,74 & 4,83--9,11 & 23,25--47,13 & 8,27--14,72 \\
+    Image V2 & 27,50--57,67 & 7,17--15,12 & 25,36--53,28 & 11,66--22,49 \\
+    Regions & 57,42--88,78 & 8,17--17,51 & 55,51--85,46 & 14,49--28,57 \\
+    Pixelmatch & 59,07--89,14 & 4,09--7,44 & 52,28--81,52 & 7,67--13,46 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

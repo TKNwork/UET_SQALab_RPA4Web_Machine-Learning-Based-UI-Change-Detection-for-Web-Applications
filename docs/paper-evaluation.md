@@ -71,6 +71,14 @@ Cài hai package đã khóa phiên bản rồi dùng [script đối chứng](../
 
 [Kết quả đã lưu](pixelmatch-baseline-results.json) ghi đủ chín tổ hợp gom vùng trên dev, cấu hình cố định và chỉ số test. Kết quả so sánh Geometry dùng tập đầu có dự đoán đã lưu. Bảng riêng của tập sau chỉ có kết quả Pixelmatch và chưa có đối chứng cho phương pháp Geometry. Các nhánh được so sánh trên dữ liệu đã quan sát, theo cùng split và phép chấm. Pixelmatch yêu cầu hai ảnh cùng kích thước và báo lỗi nếu không trùng.
 
+## Khoảng tin cậy của Content và Visibility
+
+Các chỉ số chính dùng IoU 0,30 hoặc CCR 0,50. Độ phủ Content với điều kiện bao chứa bổ sung được ghi riêng. Trên 500 cặp khảo sát và lượt kiểm tra Regions gốc, bootstrap dùng hostname. Trên test chung 382 cặp và tập con Visibility 312 cặp, bootstrap dùng website đã chuẩn hóa theo manifest. Cả hai cách dùng 10.000 lượt lấy mẫu và hạt giống 20261210. Trên tập con 312 cặp, Pixelmatch và Regions cùng phủ 154/210 vùng, còn F1 lần lượt là 10,32% và 20,71%. [Chỉ số và khoảng tin cậy](x11-test-intervals.json).
+
+Chạy sau khi tạo mặt nạ Pixelmatch bằng lệnh đối chứng ở trên. Thay đường dẫn bằng đúng thư mục truyền cho đối số --work.
+
+    python tools/bootstrap_paper_x11.py --repo . --pixelmatch-masks results/pixelmatch-masks --output results/x11-test-intervals.json
+
 ## Độ nhạy với IoU và CCR
 
 [CSV độ nhạy](paper-overlap-sensitivity.csv) ghi 25 tổ hợp cho mỗi nhánh trên dev. IoU được tăng từ 0,10 đến 0,50 và CCR từ 0,30 đến 0,70, theo bước 0,10. Dự đoán và phạm vi dữ liệu giữ cố định trong toàn bộ phép đối chiếu. Geometry dùng hồ sơ lượt kiểm tra tập đầu, Content dùng dự đoán OCR đã lưu và Visibility dùng Regions. Trên test, chỉ báo kết quả theo cặp ngưỡng IoU 0,30 và CCR 0,50 đã dùng trong báo cáo.

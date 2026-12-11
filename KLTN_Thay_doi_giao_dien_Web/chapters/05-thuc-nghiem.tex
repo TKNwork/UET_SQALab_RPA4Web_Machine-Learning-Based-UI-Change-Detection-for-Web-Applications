@@ -67,9 +67,9 @@ Khi tiền xử lý, các hộp có chiều rộng và chiều cao dương đư�
   \end{tabularx}
 \end{table}
 
-Hai tập Geometry gồm các cặp có nhãn hình học trong dải mã 000–500 và 502–1005. Tất cả ảnh trong hai tập có kích thước \(1536\times826\) px. Website được đếm theo hostname trong URL, bỏ tiền tố \texttt{www.}. Hai tập có hai hostname chung. Các lượt đánh giá nội dung văn bản và trạng thái hiển thị dùng cùng 500 cặp đầu tiên (000–499), có giao với tập Geometry thứ nhất.
+Hai tập Geometry gồm các cặp có nhãn hình học trong dải mã 000–500 và 502–1005. Tất cả ảnh trong hai tập có kích thước \(1536\times826\) px. Website được đếm theo hostname trong URL, bỏ tiền tố \texttt{www.}. Hai tập có hai hostname chung. Content và Visibility dùng toàn bộ 500 cặp đầu (000–499) có đầu ra nhận diện lưu sẵn, kể cả các cặp không có vùng nhãn của nhánh tương ứng. Việc lấy 500 cặp đầu có thể giữ thiên lệch của thứ tự thu thập. Phép đối chiếu hồi cứu chia các website bằng hạt giống cố định, dùng 118 cặp dev và 382 cặp test của mỗi nhánh. Việc chia website tách các trang cùng miền giữa hai phần, còn tính đại diện của 500 cặp vẫn phụ thuộc quá trình thu thập ban đầu.
 
-Metadata ghi \textbf{296 lần chèn Geometry}, mỗi cặp có đúng một bản ghi Geometry, và bộ nhãn có \textbf{691 vùng}. Khóa luận nguồn mô tả việc sinh hộp nhãn từ sai khác điểm ảnh bên trong phần tử chịu tác động, sau đó kiểm tra trực quan trên hai ảnh và chỉnh các hộp bất thường \cite[Mục 3.1.2]{linh2026}. Hồ sơ lưu không ghi người kiểm tra trên từng mẫu. Trường \texttt{fallback} đánh dấu vùng dùng hộp DOM khi không tìm được sai khác điểm ảnh. Một lần chèn có thể tạo nhiều vùng. Ở mẫu Britannica 031, G0 và G1 đánh dấu vị trí trước và sau của cùng một nút dịch chuyển. Trong toàn tập, 684/691 vùng có selector trùng nguyên văn với selector đích của bản ghi Geometry tương ứng. Kiểm tra này đối chiếu chuỗi selector. Tập nhãn vẫn thiếu ID sự kiện đã kiểm duyệt cho từng vùng, nên độ phủ trong nghiên cứu được tính theo vùng.
+Metadata ghi \textbf{296 lần chèn Geometry}, mỗi cặp có đúng một bản ghi Geometry, và bộ nhãn có \textbf{691 vùng}. Khóa luận nguồn mô tả việc sinh hộp nhãn từ sai khác điểm ảnh bên trong phần tử chịu tác động, sau đó kiểm tra trực quan trên hai ảnh và chỉnh các hộp bất thường \cite[Mục 3.1.2]{linh2026}. Hồ sơ lưu không ghi người kiểm tra trên từng mẫu. Trường \texttt{fallback} đánh dấu vùng dùng hộp DOM khi không tìm được sai khác điểm ảnh. Một lần chèn có thể tạo nhiều vùng. Ở mẫu Britannica 031, G0 và G1 đánh dấu vị trí trước và sau của cùng một nút dịch chuyển. Trong toàn tập, 684/691 vùng có selector trùng nguyên văn với selector đích của bản ghi Geometry tương ứng. Kiểm tra này đối chiếu chuỗi selector. Kết quả lịch sử báo độ phủ cấp vùng. Phép chấm cấp sự kiện trên tập test có đầu ra lưu sẵn dùng ánh xạ selector riêng ở Bảng~\ref{tab:geometry-content-test-events}.
 
 Mức dịch tâm trên DOM được tính cho các bản ghi có selector khớp duy nhất ở hai phía, hộp hợp lệ và cùng vị trí cuộn. Bảng~\ref{tab:geometry-dom-distribution} mô tả 21/131 bản ghi chèn của tập đầu và 60/165 của tập sau. Với các mẫu đo được, thẻ \texttt{div} xuất hiện nhiều nhất ở hai tập (8 và 29 bản ghi), tiếp theo theo số lượng ở tập sau là \texttt{li} (12 bản ghi). Phân bố này chỉ mô tả nhóm đủ điều kiện đo.
 
@@ -122,7 +122,7 @@ Mã huấn luyện ghi hệ số 7,5 cho loss hộp và 0,5 cho loss phân loạ
 
 \textbf{Cấu hình định vị thay đổi.} Đối với Geometry, cấu hình edges8 được dùng để xác định các cặp có thay đổi hình học, còn union\_support quy định cách chấm nhóm vùng dự đoán. Đối với Content, các lượt đánh giá sử dụng văn bản OCR lấy từ hộp hợp nhất hoặc trực tiếp từ đầu ra OCR. Đối với Visibility, ba cấu hình \textbf{Baseline}, \textbf{Image} và \textbf{Regions} được đánh giá theo các luồng xử lý đã trình bày ở Mục 4.4.
 
-\textbf{Phạm vi đối chiếu.} Ngoài ví dụ Britannica, Pixelmatch 7.2.0 được chạy trên 665 cặp khác nhau của các tập đánh giá với ngưỡng màu 0,20 và loại điểm ảnh khử răng cưa. Bản đồ sai khác được đóng hình thái, tách thành phần liên thông 8 hướng và lọc theo số điểm ảnh, sau đó chuyển thành hộp. Bộ chạy yêu cầu hai ảnh cùng kích thước và báo lỗi nếu kích thước khác nhau. Chín tổ hợp của ba kernel (3×3, 9×5, 15×9) và ba ngưỡng diện tích (8, 32, 128 điểm ảnh) được thử trên dev. Trung bình F1 của ba nhánh chọn kernel 15×9 và ngưỡng 128. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét định tính trong phần nghiên cứu liên quan.
+\textbf{Phạm vi đối chiếu.} Ngoài ví dụ Britannica, Pixelmatch 7.2.0 được chạy trên 665 cặp khác nhau của các tập đánh giá với ngưỡng màu 0,20 và loại điểm ảnh khử răng cưa. Bản đồ sai khác được đóng hình thái, tách thành phần liên thông 8 hướng và lọc theo số điểm ảnh, sau đó chuyển thành hộp. Bộ chạy yêu cầu hai ảnh cùng kích thước và báo lỗi nếu kích thước khác nhau. Chín tổ hợp được thử trên dev. F1 trung bình của ba nhánh chọn phần tử cấu trúc \(15\times9\) và ngưỡng 128 pixel theo Bảng~\ref{tab:pixelmatch-calibration}. Phương pháp dựa trên DOM của nghiên cứu tiền nhiệm được xem xét định tính trong phần nghiên cứu liên quan.
 
 \subsection{Giao thức đánh giá}
 \label{sec:param-eval}
@@ -160,7 +160,7 @@ Nghiên cứu đánh giá khả năng định vị ba loại thay đổi gồm h
   \end{tabularx}
 \end{table}
 
-Bảng~\ref{tab:5-2} sử dụng hai lượt đánh giá lịch sử với cấu hình edges8 và cách chấm union\_support, gồm 220/270 vùng ở tập đầu và 313/421 vùng ở tập sau.\footnote{Nguồn số tổng hợp gồm \href{https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/README.md}{tài liệu Geometry của dự án} và \href{https://github.com/TKNwork/UET_SQALab_RPA4Web_Machine-Learning-Based-UI-Change-Detection-for-Web-Applications/blob/1cc3a31ac7838dd93af7c32d069ab9828d2a3fc4/output_dataset1/geometry/scripts/analyze_dataset2_failures.py}{mã phân tích tập sau}.} Tổng là 533/691 vùng (77,13\%) trên 296 cặp ảnh. Đối chiếu bộ nhãn hiện có xác nhận mẫu số 691. Tử số lấy từ hồ sơ tổng hợp lịch sử. Tệp chấm và cấu hình gốc ở cấp từng mẫu chưa có trong hồ sơ hiện tại.
+Bảng~\ref{tab:5-2} sử dụng hai lượt đánh giá lịch sử với cấu hình edges8 và cách chấm union\_support, gồm 220/270 vùng ở tập đầu và 313/421 vùng ở tập sau \cite{geometryhistoryfirst,geometryhistorysecond}. Tổng là 533/691 vùng (77,13\%) trên 296 cặp ảnh. Đối chiếu bộ nhãn hiện có xác nhận mẫu số 691. Tử số lấy từ hồ sơ tổng hợp lịch sử. Tệp chấm và cấu hình gốc ở cấp từng mẫu chưa có trong hồ sơ hiện tại.
 
 Phần test theo website của tập đầu có 97 cặp với 190 vùng nhãn. Các dự đoán còn lưu định vị 107 vùng (56,32\%) và đạt Recall 50,00\% theo ghép một–một. Kết quả test này dùng trong các phép đối chứng ở Mục~\ref{sec:pixelmatch-test}. Phần test của tập sau chưa có đầu ra cùng cấu hình để kiểm chứng.
 
@@ -168,7 +168,7 @@ Ví dụ Pixelmatch ở Chương 2 minh họa sự khác nhau giữa bản đồ
 
 \subsubsection*{Thay đổi nội dung văn bản}
 
-Trên 382 cặp thuộc test theo website, cấu hình sử dụng văn bản OCR từ hộp hợp nhất định vị được \textbf{73/95 vùng chú thích (76,84\%)} theo quy tắc IoU hoặc CCR. Precision đạt 13,49\% và Recall đạt 73,68\%. Đây là đối chiếu hồi cứu trên đầu ra còn lưu. Trong khảo sát gốc trên 500 cặp, cấu hình phủ 93/122 vùng (76,23\%, KTC 95\% 64,96--87,42\%). Thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích đưa độ phủ khảo sát lên 77,05\% (94/122, KTC 95\% 65,87--88,00\%) trên cùng đầu ra dự đoán.
+Trên 382 cặp thuộc test theo website, cấu hình sử dụng văn bản OCR từ hộp hợp nhất định vị được \textbf{73/95 vùng chú thích (76,84\%, KTC 95\% 63,71--89,61\%)} theo quy tắc IoU hoặc CCR. Precision đạt 13,49\% (KTC 95\% 9,48--18,90\%) và Recall đạt 73,68\% (KTC 95\% 60,42--87,14\%). Đây là đối chiếu hồi cứu trên đầu ra còn lưu. Khảo sát gốc trên 500 cặp dùng cùng quy tắc chính và các phép kiểm tra độ nhạy trình bày tại Mục~\ref{sec:content-visibility-intervals} của phụ lục.
 
 Hình~\ref{fig:content-047} và Hình~\ref{fig:content-099} minh họa hai trường hợp hai chuỗi khác nhau được ghép đúng. Các hộp OCR trên từng ảnh có thể khác về chiều rộng. Hộp bao ghi lại vùng cần rà soát ở cả hai trạng thái.
 
@@ -232,7 +232,7 @@ Hình~\ref{fig:visibility-001} cho ví dụ Regions định vị đúng dòng ch
   \end{tabularx}
 \end{table}
 
-Test chung 382 cặp vẫn chứa 70 cặp thuộc 9 website từng dùng để chọn cấu hình Image V2 hoặc Regions. Bảng~\ref{tab:visibility-common-test} đối chiếu ba cấu hình trên 312 cặp test thuộc các website còn lại, giữ cùng nhãn và bộ chấm IoU hoặc CCR. Regions đạt Recall và F1 cao nhất trong ba cấu hình. Đây là đối chiếu trên đầu ra lưu sẵn của tập khảo sát. Lượt kiểm tra riêng theo cách chia gốc của Regions gồm 425 cặp, đạt Recall 196/273 (71,79\%, KTC 95\% 57,54--84,56\%).
+Trên 500 cặp, Regions có 255 vùng nhãn được phủ khi mỗi dự đoán có thể phủ nhiều vùng. Phép ghép một–một giữ 243 cặp hợp lệ, tương ứng Recall 243/333 (72,97\%). Test chung 382 cặp chứa 70 cặp thuộc 9 website từng dùng để chọn cấu hình Image V2 hoặc Regions. Bảng~\ref{tab:visibility-common-test} đối chiếu ba cấu hình trên 312 cặp test thuộc các website còn lại, giữ cùng nhãn và bộ chấm IoU hoặc CCR. Regions đạt Recall và F1 cao nhất trong ba cấu hình. Bảng~\ref{tab:content-visibility-intervals} ghi khoảng tin cậy. Lượt kiểm tra riêng theo cách chia gốc của Regions gồm 425 cặp còn lại sau khi dành 75 cặp để chọn cấu hình. Trong 273 vùng nhãn của lượt này, phép ghép một–một giữ 196 cặp, tương ứng Recall 71,79\% (KTC 95\% 57,54--84,56\%).
 
 \begin{table}[htbp]
   \centering
@@ -277,7 +277,7 @@ Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã
   \end{tabularx}
 \end{table}
 
-Pixelmatch có F1 cao hơn trên Geometry tập đầu. Khi phần tử dịch chuyển, bản đồ sai khác có thể tạo hai vùng tách rời, như hai vị trí của nút Britannica ở Hình~\ref{fig:britannica-pixelmatch}. Hai vùng có thể được chấm đúng độc lập ở cấp vùng, trong khi một hộp bao chung của phương pháp đối sánh chỉ được ghép với nhiều nhất một vùng nhãn. Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh, độc lập với YOLO, OCR và đối sánh. Regions có F1 20,51\% so với 10,85\% của Pixelmatch trên cùng 382 cặp.
+Pixelmatch có F1 cao hơn trên Geometry tập đầu. Khi phần tử dịch chuyển, bản đồ sai khác có thể tạo hai vùng tách rời, như hai vị trí của nút Britannica ở Hình~\ref{fig:britannica-pixelmatch}. Hai vùng có thể được chấm đúng độc lập ở cấp vùng, trong khi một hộp bao chung của phương pháp đối sánh chỉ được ghép với nhiều nhất một vùng nhãn. Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh. Trên test chung, Regions có F1 20,51\% so với 10,85\% của Pixelmatch. Khi giới hạn ở 312 cặp ngoài các website dùng để chọn cấu hình cũ, cả hai phương pháp phủ 154/210 vùng, còn F1 lần lượt là 20,71\% và 10,32\%. Khoảng tin cậy nằm ở Bảng~\ref{tab:content-visibility-intervals}.
 
 \subsubsection*{Đối chứng ghép hộp cho Geometry}
 \label{sec:geometry-matching-test}
