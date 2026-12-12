@@ -69,11 +69,13 @@ def main(repo, chapters):
         ratio(content_coverage), f"{regions['pairs']} ",
         *(percent(regions_metrics[m]["value"]) for m in ("precision", "recall")),
     ]
-    check_tokens(chapters / "tom-tat.tex", [*common, f"{timing['all']['pairs']} "])
+    content_comparison = load(repo, "pixelmatch-baseline-results.json")["test"]["content"]
+    content_f1 = [percent(content_comparison[mode]["f1"]) for mode in ("stored_pipeline", "pixelmatch")]
+    check_tokens(chapters / "tom-tat.tex", [*common, *content_f1, f"{timing['all']['pairs']} "])
     check_tokens(chapters / "07-ket-luan.tex", [
         *common, f"{content['pairs']} ", percent(content_coverage["value"]),
         percent(regions_metrics["f1"]["value"]), percent(pixelmatch["metrics"]["f1"]["value"]),
-        ratio(regions_coverage), *means,
+        ratio(regions_coverage), *means, *content_f1,
     ])
 
 
@@ -148,6 +150,17 @@ def audit_tables(repo, chapters):
         *(f"{event[m]:.2f}".replace(".",",") for m in ("predictions_per_pair","mean_matched_area_ratio")),
         f"{event['events_covered']}/{event['events']}",
     ]])
+    timed=load(repo,"paper-split-audit.json")["content_timing"]["shared_test"]
+    tested=load(repo,"content-reuse-evaluation.json")["summary"]["test"]
+    entries=[]
+    for time_key,score_key,name in (("baseline","separate","Gán riêng"),
+                                   ("reuse","reuse","Tái sử dụng Geometry")):
+        time=timed[time_key]
+        coverage=tested[score_key]["metrics"]
+        entries.append([name,*(f"{time[m]:.3f}".replace(".",",") for m in ("mean","median","p95")),
+                        str(time["predictions"]),f"{coverage['covered']}/{coverage['regions']}"])
+    expect_cells(chapter,"tab:5-8",entries)
+
     rows=[]
     for key,name in (("Content","Content, đối sánh OCR"),("Pixelmatch content","Content, Pixelmatch"),
                      ("Baseline","Visibility, Baseline"),("Image V2","Visibility, Image V2"),
@@ -165,6 +178,29 @@ def audit_tables(repo, chapters):
         else f"{100*float(pixelweb[m]):.1f}".replace(".",",")+"%"
         for m in ("precision","recall","map50","map50_95")
     ]])
+
+
+
+
+def audit_error_breakdown(repo, chapters):
+    chapter=(chapters/"06-phan-tich-loi.tex").read_text(encoding="utf-8")
+    table=chapter.split(r"\label{tab:nguyen-nhan-loi}",1)[1].split(r"\end{table}",1)[0]
+    blocks=re.split(r"(?m)^\s*\\multicolumn\{5\}",table)[1:]
+    groups=(("geometry_cached","missed"),("content","missed"),("visibility","missed"),("visibility","unmatched"))
+    with (repo/"docs/paper-f01-cause-labels.csv").open(encoding="utf-8-sig",newline="") as stream:
+        evidence=list(csv.DictReader(stream))
+    if len(blocks)!=len(groups):
+        raise ValueError("Expected four F01 evidence groups in Table 6.2")
+    for block,group in zip(blocks,groups,strict=True):
+        members=[row for row in evidence if (row["branch"],row["outcome"])==group]
+        counts=Counter(row["cause"] for row in members)
+        visual=Counter(row["cause"] for row in members if row["review_basis"].startswith("image_and_"))
+        expected=Counter((str(n),percent(n/len(members)),str(visual[cause]),str(n-visual[cause]))
+                         for cause,n in counts.items())
+        actual=Counter(re.findall(r" & (\d+) & (\d+,\d+) & (\d+) & (\d+) \\\\",block))
+        if expected!=actual:
+            raise ValueError(f"Table 6.2 disagrees with saved labels for {group}")
+    print(f"tab:nguyen-nhan-loi: {len(evidence)} reviewed cases and four sampling denominators verified")
 
 
 
@@ -274,6 +310,7 @@ if __name__ == "__main__":
     chapters = args.chapters or args.repo / "KLTN_Thay_doi_giao_dien_Web/chapters"
     main(args.repo, chapters)
     audit_tables(args.repo, chapters)
+    audit_error_breakdown(args.repo, chapters)
     verify_inventory(args.repo, chapters)
     if args.inventory:
         inventory(chapters)

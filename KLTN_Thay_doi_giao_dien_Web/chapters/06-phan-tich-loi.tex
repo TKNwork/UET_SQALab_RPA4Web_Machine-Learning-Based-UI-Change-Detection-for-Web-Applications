@@ -51,7 +51,7 @@ Trong 29 vùng Content bị bỏ sót theo quy tắc IoU hoặc CCR, 15 vùng th
 \section{Nguyên nhân lỗi theo hồ sơ kiểm chứng}
 \label{sec:nguyen-nhan-loi}
 
-Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/paper-f01-cause-labels.csv}. Mỗi dòng là một vùng chú thích bị bỏ sót hoặc một hộp dự đoán không được ghép. Cột “Ảnh và hồ sơ” ghi số ca đã xem ảnh trước và sau cùng dữ liệu OCR, dự đoán hoặc dấu vết xử lý. Cột “Chỉ hồ sơ” ghi số ca kiểm tra qua đầu ra và tập ứng viên đã lưu.
+Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/paper-f01-cause-labels.csv}. Mỗi dòng là một vùng chú thích bị bỏ sót hoặc một hộp dự đoán không được ghép. Tỷ lệ lấy số ca chia cho tổng số ca trong từng nhóm. Cột “Ảnh và hồ sơ” ghi số ca đã xem ảnh trước và sau cùng dữ liệu OCR, dự đoán hoặc dấu vết xử lý. Cột “Chỉ hồ sơ” ghi số ca kiểm tra qua đầu ra và tập ứng viên đã lưu.
 
 \begin{table}[!htbp]
   \centering
@@ -59,44 +59,45 @@ Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/p
   \label{tab:nguyen-nhan-loi}
   \footnotesize
   \renewcommand{\arraystretch}{1.04}
-  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
     \toprule
-    \textbf{Nguyên nhân hoặc dấu hiệu} & \textbf{Số ca} & \textbf{Ảnh và hồ sơ} & \textbf{Chỉ hồ sơ} \\
+    \textbf{Nguyên nhân hoặc dấu hiệu} & \textbf{Số ca} & \textbf{Tỷ lệ (\%)} & \textbf{Ảnh và hồ sơ} & \textbf{Chỉ hồ sơ} \\
     \midrule
-    \multicolumn{4}{@{}l@{}}{\textbf{Geometry — 20 vùng bỏ sót xem ảnh và hồ sơ}} \\
-    Phần tử dịch chuyển, không có hộp giao vùng chú thích & 10 & 10 & 0 \\
-    Hộp của thành phần con có độ chồng lấn dưới ngưỡng & 6 & 6 & 0 \\
-    Dự đoán rời rạc trên các thành phần của vùng chứa & 2 & 2 & 0 \\
-    Hộp dự đoán tập trung ở thẻ liền kề & 1 & 1 & 0 \\
-    Phần tử đổi kích thước, không có hộp giao vùng chú thích & 1 & 1 & 0 \\
+    \multicolumn{5}{@{}l@{}}{\textbf{Geometry — 20 vùng bỏ sót xem ảnh và hồ sơ}} \\
+    Phần tử dịch chuyển, không có hộp giao vùng chú thích & 10 & 50,00 & 10 & 0 \\
+    Hộp của thành phần con có độ chồng lấn dưới ngưỡng & 6 & 30,00 & 6 & 0 \\
+    Dự đoán rời rạc trên các thành phần của vùng chứa & 2 & 10,00 & 2 & 0 \\
+    Hộp dự đoán tập trung ở thẻ liền kề & 1 & 5,00 & 1 & 0 \\
+    Phần tử đổi kích thước, không có hộp giao vùng chú thích & 1 & 5,00 & 1 & 0 \\
     \addlinespace
-    \multicolumn{4}{@{}l@{}}{\textbf{Content — 29 vùng bỏ sót xem ảnh và hồ sơ OCR}} \\
-    Văn bản giữ nguyên, phần tử dịch chuyển & 6 & 6 & 0 \\
-    Thay đổi đồng thời nội dung và hình học & 4 & 4 & 0 \\
-    Chữ xuất hiện, hộp OCR chỉ có ở một ảnh & 4 & 4 & 0 \\
-    Vùng ảnh trước và sau trùng điểm ảnh & 3 & 3 & 0 \\
-    Ảnh biến mất trong vùng mang nhãn Content & 3 & 3 & 0 \\
-    Có chữ thay đổi, thiếu cặp liên kết đạt tiêu chí & 3 & 3 & 0 \\
-    Chỉ đổi kiểu hiển thị trong vùng chú thích & 2 & 2 & 0 \\
-    Biểu tượng được thay bằng chữ & 1 & 1 & 0 \\
-    Hộp định vị có IoU và CCR dưới ngưỡng & 1 & 1 & 0 \\
-    Chữ chuyển từ nhãn sang phần gợi ý trong ô nhập & 1 & 1 & 0 \\
-    Chữ được thay bằng ký hiệu nhỏ & 1 & 1 & 0 \\
+    \multicolumn{5}{@{}l@{}}{\textbf{Content — 29 vùng bỏ sót xem ảnh và hồ sơ OCR}} \\
+    Văn bản giữ nguyên, phần tử dịch chuyển & 6 & 20,69 & 6 & 0 \\
+    Thay đổi đồng thời nội dung và hình học & 4 & 13,79 & 4 & 0 \\
+    Chữ xuất hiện, hộp OCR chỉ có ở một ảnh & 4 & 13,79 & 4 & 0 \\
+    Vùng ảnh trước và sau trùng điểm ảnh & 3 & 10,34 & 3 & 0 \\
+    Ảnh biến mất trong vùng mang nhãn Content & 3 & 10,34 & 3 & 0 \\
+    Có chữ thay đổi, thiếu cặp liên kết đạt tiêu chí & 3 & 10,34 & 3 & 0 \\
+    Chỉ đổi kiểu hiển thị trong vùng chú thích & 2 & 6,90 & 2 & 0 \\
+    Biểu tượng được thay bằng chữ & 1 & 3,45 & 1 & 0 \\
+    Hộp định vị có IoU và CCR dưới ngưỡng & 1 & 3,45 & 1 & 0 \\
+    Chữ chuyển từ nhãn sang phần gợi ý trong ô nhập & 1 & 3,45 & 1 & 0 \\
+    Chữ được thay bằng ký hiệu nhỏ & 1 & 3,45 & 1 & 0 \\
     \addlinespace
-    \multicolumn{4}{@{}l@{}}{\textbf{Visibility — 90 vùng bỏ sót của Regions}} \\
-    Tập hộp đã lưu không có liên kết đạt IoU hoặc CCR & 54 & 6 & 48 \\
-    Ứng viên bị loại ở bước lọc độ tương đồng & 22 & 5 & 17 \\
-    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 12 & 1 & 11 \\
-    Mất liên kết đạt ngưỡng sau khử trùng vùng & 2 & 2 & 0 \\
+    \multicolumn{5}{@{}l@{}}{\textbf{Visibility — 90 vùng bỏ sót của Regions}} \\
+    Tập hộp đã lưu không có liên kết đạt IoU hoặc CCR & 54 & 60,00 & 6 & 48 \\
+    Ứng viên bị loại ở bước lọc độ tương đồng & 22 & 24,44 & 5 & 17 \\
+    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 12 & 13,33 & 1 & 11 \\
+    Mất liên kết đạt ngưỡng sau khử trùng vùng & 2 & 2,22 & 2 & 0 \\
     \addlinespace
-    \multicolumn{4}{@{}l@{}}{\textbf{Visibility — 9 hộp dự đoán không được ghép, chọn để minh họa}} \\
-    Hộp bao một phần của vùng thay đổi lớn hơn & 2 & 2 & 0 \\
-    Nội dung dịch chuyển khi thêm banner & 2 & 2 & 0 \\
-    Nội dung dịch chuyển khi ẩn banner & 1 & 1 & 0 \\
-    Nội dung dịch chuyển ngoài vùng Visibility & 1 & 1 & 0 \\
-    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 1 & 1 & 0 \\
-    Thay đổi kiểu hiển thị ngoài vùng Visibility & 1 & 1 & 0 \\
-    Thay đổi chữ ngoài vùng Visibility & 1 & 1 & 0 \\
+    \multicolumn{5}{@{}l@{}}{\textbf{Visibility — 9 hộp dự đoán không được ghép, chọn minh họa}} \\
+    Hộp bao một phần của vùng thay đổi lớn hơn & 2 & 22,22 & 2 & 0 \\
+    Nội dung dịch chuyển khi thêm banner & 2 & 22,22 & 2 & 0 \\
+    Nội dung dịch chuyển khi ẩn banner & 1 & 11,11 & 1 & 0 \\
+    Nội dung dịch chuyển ngoài vùng Visibility & 1 & 11,11 & 1 & 0 \\
+    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 1 & 11,11 & 1 & 0 \\
+    Thay đổi kiểu hiển thị ngoài vùng Visibility & 1 & 11,11 & 1 & 0 \\
+    Thay đổi chữ ngoài vùng Visibility & 1 & 11,11 & 1 & 0 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -106,4 +107,4 @@ Nhóm Geometry gồm 20 vùng được chọn từ hồ sơ kiểm tra theo mẫ
 
 Nhóm Content gồm đủ 29 vùng bị bỏ sót theo giao thức IoU hoặc CCR của lượt dùng OCR từ hộp hợp nhất. Một số nhãn Content tương ứng với dịch chuyển giữ nguyên chữ, đổi kiểu hiển thị hoặc mất ảnh. Việc phân loại này mô tả nội dung quan sát được và giữ nguyên nhãn chuẩn khi tính độ phủ.
 
-Nhóm Visibility gồm đủ 90 vùng bị bỏ sót của cấu hình Regions, trong đó 14 vùng có đối chiếu ảnh và 76 vùng được kiểm tra qua hồ sơ. Với 54 vùng không có ứng viên đạt ngưỡng trong tập đã lưu, hồ sơ chưa cho biết hộp bị mất ở bước phát hiện sai khác, gom điểm ảnh hay lọc trước khi lưu. Nhóm 9 hộp không được ghép được chọn để minh họa từ 1.784 hộp. Số đếm của nhóm này mô tả các ca đã xem.
+Nhóm Visibility gồm đủ 90 vùng bị bỏ sót của cấu hình Regions, trong đó 14 vùng có đối chiếu ảnh và 76 vùng được kiểm tra qua hồ sơ. Với 54 vùng không có ứng viên đạt ngưỡng trong tập đã lưu, hồ sơ chưa cho biết hộp bị mất ở bước phát hiện sai khác, gom điểm ảnh hay lọc trước khi lưu. Nhóm 9 hộp không được ghép được chọn để minh họa từ 1.784 hộp. Tỷ lệ của nhóm này mô tả các ca đã xem. Các tỷ lệ trong Bảng~\ref{tab:nguyen-nhan-loi} phản ánh phạm vi lấy mẫu của từng nhóm.

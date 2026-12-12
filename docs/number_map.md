@@ -9,7 +9,7 @@
 | 3,816 và 2,447 giây/cặp trên 382 cặp | Mục 5.2.2, Bảng 5.7 và Kết luận | Thời gian sau nhận diện, trung bình trong lượt đo gốc. [Biên bản phân tập và thời gian](paper-split-audit.json). |
 | Hai chế độ Content cùng phủ 73/95 vùng | Mục 5.2.2, Bảng 5.7 và Kết luận | Chấm đầu ra hai chế độ trên tập test. [Kết quả theo mẫu](content-reuse-evaluation.json). |
 | 154/210 vùng, F1 20,71% và 10,32% | Mục 5.2.1, Bảng 5.4, Bảng A.6 và Kết luận | Regions và Pixelmatch trên 312 cặp Visibility. [Chỉ số hai cấu hình trên common_test](x11-test-intervals.json). |
-| F1 Content của đối sánh OCR cao hơn Pixelmatch | Bảng 5.5 và Kết luận | 22,80% so với 4,80% trên cùng 382 cặp. [Kết quả đối chiếu](pixelmatch-baseline-results.json). |
+| F1 Content của đối sánh OCR và Pixelmatch | Tóm tắt, Bảng 5.5 và Kết luận | 22,80% so với 4,80% trên cùng 382 cặp. [Kết quả đối chiếu](pixelmatch-baseline-results.json). |
 
 Chạy từ thư mục gốc để đối chiếu các số thập phân, tỷ lệ và quy mô mẫu trong Tóm tắt và Kết luận với hồ sơ đã lưu:
 
@@ -35,3 +35,6 @@ Phép kiểm tra Geometry đối chiếu số tổng hợp trong hồ sơ E01 v�
 Tham số của phép chấm và thuật toán thuộc các bảng Phụ lục A. Mức tin cậy 95%, hai phân vị bootstrap, giới hạn trục hình và ví dụ 1/2 ở Chương 3 là thiết lập hoặc số minh họa.
 
 Hình 2.2 giữ bản đồ sai khác từ hình gốc ở commit d9ad4ef. Mặt nạ Pixelmatch lưu của đợt đối chiếu mới có 13.054 điểm khác biệt, đều nằm trong hai vùng chú thích. Hồ sơ này chưa xác nhận số 13.753 và 97,44% của hình cũ, nên các số cũ đã được rút khỏi phần diễn giải. Con số mới chỉ dùng để đối chiếu nguồn.
+
+
+Ở Bảng 6.2, tỷ lệ cho từng dấu hiệu dùng mẫu số riêng của bốn nhóm trong [CSV đã gán nhãn](paper-f01-cause-labels.csv): 20 vùng Geometry bỏ sót, 29 vùng Content bỏ sót, 90 vùng Visibility bỏ sót và 9 hộp Visibility được chọn để minh họa. Không dùng các tỷ lệ này để suy rộng về lượt Geometry lịch sử hoặc toàn bộ hộp Visibility không được ghép.

@@ -243,15 +243,15 @@ Thực nghiệm đo thời gian xử lý trên \textbf{500 cặp ảnh} để đ
 
 \begin{table}[htbp]
   \centering
-  \caption[Thời gian và số dự đoán Content]{Thời gian sau nhận diện (giây/cặp) và số dự đoán Content đơn lẻ trong lượt đo gốc trên 382 cặp kiểm tra.}
+  \caption[Thời gian và độ phủ Content]{Đối chiếu hai chế độ Content trên 382 cặp kiểm tra của Dataset~1. Thời gian (giây/cặp) lấy từ lượt đo gốc. Độ phủ được chấm từ đầu ra lưu sẵn theo IoU hoặc CCR.}
   \label{tab:5-8}
   \small
-  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
     \toprule
-    \textbf{Chế độ xử lý Content} & \textbf{Trung bình} & \textbf{Trung vị} & \textbf{p95} & \textbf{Số dự đoán} \\
+    \textbf{Chế độ Content} & \textbf{Trung bình} & \textbf{Trung vị} & \textbf{p95} & \textbf{Hộp đơn} & \textbf{Độ phủ} \\
     \midrule
-    Gán riêng & 3,816 & 2,838 & 10,193 & 498 \\
-    Tái sử dụng cặp Geometry & 2,447 & 1,904 & 5,618 & 497 \\
+    Gán riêng & 3,816 & 2,838 & 10,193 & 498 & 73/95 \\
+    Tái sử dụng Geometry & 2,447 & 1,904 & 5,618 & 497 & 73/95 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -262,7 +262,7 @@ Thời gian trong Bảng~\ref{tab:5-8} bao gồm \textbf{đọc ảnh và JSON p
 
 Lượt đo gốc dùng bốn worker. Hồ sơ của lượt này chỉ lưu số worker. Lượt kiểm chứng sau đó dùng Intel Core Ultra 5 125H (14 lõi, 18 luồng logic) với bốn tiến trình. Trên 382 cặp kiểm tra, thời gian trung bình sau nhận diện giảm từ 1,354 xuống 0,854 giây/cặp (36,90\%). Trong đó, thời gian của riêng bước suy luận Content giảm từ 0,927 xuống 0,411 giây/cặp. Các thời gian này mô tả hai lượt đo riêng biệt.
 
-Lượt kiểm chứng chấm lại đầu ra định vị của cả hai chế độ trên cùng 500 cặp và cùng nhãn Content. Mỗi dự đoán đơn lẻ hoặc nhóm được chấm bằng hộp bao. Một vùng được tính là phủ nếu khớp một dự đoán với \(\mathrm{IoU}\ge 0{,}30\) hoặc \(\mathrm{CCR}\ge 0{,}50\). Cả hai chế độ phủ đúng cùng các vùng chú thích: 73/95 (76,84\%) trên 382 cặp kiểm tra và 93/122 (76,23\%) trên toàn bộ 500 cặp. Trên tập kiểm tra, số dự đoán đơn lẻ giảm từ 498 xuống 497, cùng 21 nhóm ở mỗi chế độ. Mẫu duy nhất có thay đổi số dự đoán là 223\_alistapart\_com (từ 7 xuống 6). Mẫu này có nhãn Visibility và không có nhãn Content. Đầu ra Geometry trùng khớp trên cả 500 cặp.
+Lượt kiểm chứng chấm lại đầu ra định vị của cả hai chế độ trên cùng 500 cặp và cùng nhãn Content. Mỗi dự đoán đơn lẻ hoặc nhóm được chấm bằng hộp bao. Một vùng được tính là phủ nếu khớp một dự đoán với \(\mathrm{IoU}\ge 0{,}30\) hoặc \(\mathrm{CCR}\ge 0{,}50\). Trên 382 cặp kiểm tra, hai chế độ phủ đúng cùng 73/95 vùng (76,84\%), như thể hiện trong Bảng~\ref{tab:5-8}. Khi xét cả 500 cặp, hai chế độ cùng phủ 93/122 vùng (76,23\%). Trên tập kiểm tra, số dự đoán đơn lẻ giảm từ 498 xuống 497, cùng 21 nhóm ở mỗi chế độ. Mẫu duy nhất có thay đổi số dự đoán là 223\_alistapart\_com (từ 7 xuống 6). Mẫu này có nhãn Visibility và không có nhãn Content. Đầu ra Geometry trùng khớp trên cả 500 cặp.
 
 \subsubsection*{Thời gian từng giai đoạn khi dùng phản hồi OCR đã lưu}
 
