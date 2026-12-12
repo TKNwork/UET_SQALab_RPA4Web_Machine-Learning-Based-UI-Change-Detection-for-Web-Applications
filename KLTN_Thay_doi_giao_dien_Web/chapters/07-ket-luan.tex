@@ -6,3 +6,9 @@ Nghiên cứu đề xuất phương pháp định vị thay đổi giao diện W
 Theo hồ sơ lịch sử của Dataset~1, Geometry phủ 220/270 vùng (81,48\%) trên 131 cặp. Trên test chia theo website, Content phủ 73/95 vùng (76,84\%) trên 382 cặp. Trên 312 cặp Visibility thuộc các website ngoài phạm vi hiệu chỉnh, Regions đạt Recall 70,48\%, Precision 12,14\% và F1 20,71\%. Trên 382 cặp Content test, tái sử dụng các cặp Geometry đủ điều kiện giảm thời gian xử lý sau nhận diện từ 3,816 xuống 2,447 giây/cặp trong lượt đo gốc. Hai chế độ phủ cùng 73/95 vùng Content khi chấm lại.
 
 Trên cùng tập test Content, đối sánh OCR đạt F1 cao hơn Pixelmatch. Trên 312 cặp Visibility đã nêu, Regions và Pixelmatch cùng phủ 154/210 vùng, với F1 lần lượt là 20,71\% và 10,32\%. Precision của Regions vẫn thấp, làm tăng số vùng phải rà soát. Kết quả dựa trên thay đổi được chèn có chủ đích trong Dataset~1. Kiểm chứng trên các lần cập nhật thực tế và giảm số ứng viên sai là hai hướng phát triển tiếp theo.
+
+\section*{Tính sẵn có của mã và dữ liệu}
+
+Kho mã RPA4Web của dự án lưu mã xử lý, bộ chấm \path{evaluate.py}, manifest phân tập theo website và các kết quả dùng để dựng bảng, hình. Tệp \path{docs/paper-evaluation.md} mô tả giao thức và cách chạy bộ chấm. Tệp \path{docs/number_map.md} liên kết số liệu trong Tóm tắt và Kết luận với hồ sơ tương ứng. Kết quả Geometry lịch sử hiện truy vết được qua hồ sơ tổng hợp~\cite{geometryhistoryfirst}.
+
+Các nguồn dữ liệu gồm bộ kiểm thử của nghiên cứu tiền nhiệm~\cite{linh2026} và PixelWeb~\cite{pixelweb2025,pixelwebdata}. Quyền sử dụng và phân phối ảnh, nhãn và trọng số cần được đối chiếu với điều khoản của từng nguồn trước khi đóng gói để phát hành.

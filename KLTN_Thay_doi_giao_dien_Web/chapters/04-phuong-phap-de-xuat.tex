@@ -21,7 +21,7 @@ Hình~\ref{fig:quy-trinh} mô tả ba bước chính. Bước đầu xử lý t�
 
 Ảnh chuẩn và ảnh kiểm thử được xử lý độc lập bằng cùng một quy trình. Trên mỗi ảnh, \textbf{YOLO26} \cite{yolo26paper,yolo26} cung cấp hộp giới hạn, nhãn và điểm tin cậy của các vùng được phát hiện. \textbf{OCR} cung cấp hộp giới hạn của từng đoạn văn bản cùng nội dung nhận dạng. \textbf{OpenCV} bổ sung các hộp hình học suy ra từ đường viền, chủ yếu là khung chữ nhật và đường phân cách. Các hộp từ ba nguồn đều được biểu diễn theo tọa độ pixel trên ảnh chụp để có thể đối chiếu trực tiếp.
 
-Trong cấu hình xử lý theo lô đã kiểm chứng, các phát hiện của YOLO26 được chia theo diện tích hộp. Hộp có diện tích dưới \(1.024\,\mathrm{px}^{2}\) thuộc nhóm nhỏ, hộp từ \(1.024\) đến dưới \(9.216\,\mathrm{px}^{2}\) thuộc nhóm vừa, và các hộp còn lại thuộc nhóm lớn. Ngưỡng điểm tin cậy tương ứng là 0,10, 0,50 và 0,85. Kết quả OCR được lọc ở ngưỡng 0,80. Sau bước này, cùng một khu vực giao diện có thể chứa nhiều phát hiện từ các nguồn khác nhau.
+Trong cấu hình xử lý theo lô của Dataset~1, các phát hiện của YOLO26 được chia theo diện tích hộp. Hộp có diện tích dưới \(1.024\,\mathrm{px}^{2}\) thuộc nhóm nhỏ, hộp từ \(1.024\) đến dưới \(9.216\,\mathrm{px}^{2}\) thuộc nhóm vừa, và các hộp còn lại thuộc nhóm lớn. Ngưỡng điểm tin cậy tương ứng là 0,10, 0,50 và 0,85. Kết quả OCR được lọc ở ngưỡng 0,80. Sau bước này, cùng một khu vực giao diện có thể chứa nhiều phát hiện từ các nguồn khác nhau.
 
 \textbf{OCR.} Luồng theo lô gọi Google Cloud Vision API v1 với chế độ \path{DOCUMENT_TEXT_DETECTION} \cite{cloudvisionocr}. Yêu cầu để trống \texttt{languageHints}, cho phép dịch vụ tự nhận diện ngôn ngữ. Đầu ra được lấy ở cấp đoạn văn và giữ các đoạn đạt độ tin cậy từ 0,80. Phiên bản ghi nhận được là v1 của API. Phản hồi lưu không ghi mã phiên bản mô hình OCR phía dịch vụ.
 
@@ -32,7 +32,7 @@ Trong cấu hình xử lý theo lô đã kiểm chứng, các phát hiện của
 
 Trong luồng xử lý theo lô, hệ thống trước hết xét quan hệ hình học giữa các hộp ban đầu. Khi một hộp có nhiều ứng viên cha hợp lệ, vùng chứa có diện tích nhỏ nhất được chọn làm cha trực tiếp. Quy tắc này cho phép phân biệt các cấp bố cục. Chẳng hạn, một nhãn có thể nằm trong cả nút và khung quảng bá, nhưng nút là vùng chứa trực tiếp của nhãn.
 
-Tiếp theo, \textbf{Weighted Boxes Fusion (WBF)} \cite{wbf2021} hợp nhất các hộp gần trùng đủ điều kiện. Hệ thống sắp các hộp theo điểm tin cậy giảm dần và lập nhóm quanh từng hộp hạt giống. Trong cấu hình đã kiểm chứng, hai hộp chỉ được xét gom theo WBF khi có IoU từ 0,85 trở lên và thuộc một trong các cặp nguồn được hỗ trợ: YOLO–YOLO, YOLO–OCR hoặc YOLO–OpenCV với phát hiện OpenCV là hộp chữ nhật. Với nhóm \(S\), tọa độ của hộp hợp nhất được tính theo từng thành phần:
+Tiếp theo, \textbf{Weighted Boxes Fusion (WBF)} \cite{wbf2021} hợp nhất các hộp gần trùng đủ điều kiện. Hệ thống sắp các hộp theo điểm tin cậy giảm dần và lập nhóm quanh từng hộp hạt giống. Trong cấu hình xử lý theo lô của Dataset~1, hai hộp chỉ được xét gom theo WBF khi có IoU từ 0,85 trở lên và thuộc một trong các cặp nguồn được hỗ trợ: YOLO–YOLO, YOLO–OCR hoặc YOLO–OpenCV với phát hiện OpenCV là hộp chữ nhật. Với nhóm \(S\), tọa độ của hộp hợp nhất được tính theo từng thành phần:
 
 \begin{equation}
 b_{\mathrm{fused}} = \frac{\sum_{i\in S} w_i b_i}{\sum_{i\in S} w_i},
@@ -40,7 +40,7 @@ b_{\mathrm{fused}} = \frac{\sum_{i\in S} w_i b_i}{\sum_{i\in S} w_i},
 \label{eq:weighted-box-fusion}
 \end{equation}
 
-trong đó \(s_{i}\) là điểm tin cậy của phát hiện và \(\alpha_{i}\) là hệ số nguồn. Cấu hình đã kiểm chứng dùng \(\alpha_{i}=1,2\) cho YOLO và \(1,0\) cho OCR hoặc OpenCV. Phép hợp nhất tạo một hộp mới từ các tọa độ thành viên và lưu thông tin về nguồn đóng góp.
+trong đó \(s_{i}\) là điểm tin cậy của phát hiện và \(\alpha_{i}\) là hệ số nguồn. Cấu hình xử lý theo lô dùng \(\alpha_{i}=1,2\) cho YOLO và \(1,0\) cho OCR hoặc OpenCV. Phép hợp nhất tạo một hộp mới từ các tọa độ thành viên và lưu thông tin về nguồn đóng góp.
 
 \subsection{Xuất biểu diễn phần tử}
 
@@ -149,9 +149,9 @@ Phương pháp tạo nhóm vùng thay đổi theo hai cơ chế. Với \textbf{c
 \subsection{Định vị thay đổi nội dung văn bản}
 \label{sec:param-content-region}
 
-Trong luồng tích hợp đã kiểm chứng, hệ thống xét các cặp Content đã ghép có văn bản OCR khác nhau. Pixel được tính là thay đổi khi độ chênh cường độ giữa hai vùng đã căn chỉnh vượt 30. Cấu hình giữ cặp khi tỷ lệ pixel thay đổi đạt ít nhất 0,025. Đầu ra lưu hộp văn bản ở từng ảnh và hộp bao tương ứng. Nhóm cục bộ dùng khoảng hở tối đa 32 px ở cả hai ảnh và sai khác vectơ dịch chuyển tối đa 24 px.
+Trong luồng tích hợp dùng cho Dataset~1, hệ thống xét các cặp Content đã ghép có văn bản OCR khác nhau. Pixel được tính là thay đổi khi độ chênh cường độ giữa hai vùng đã căn chỉnh vượt 30. Cấu hình giữ cặp khi tỷ lệ pixel thay đổi đạt ít nhất 0,025. Đầu ra lưu hộp văn bản ở từng ảnh và hộp bao tương ứng. Nhóm cục bộ dùng khoảng hở tối đa 32 px ở cả hai ảnh và sai khác vectơ dịch chuyển tối đa 24 px.
 
-Một nhãn vừa đổi chữ vừa dịch chuyển không còn đủ điều kiện làm mốc OCR trùng chữ. Geometry vẫn có thể ghép hộp nút nhờ hình dạng và vị trí hoặc nhờ mốc khác còn giữ nguyên trong hộp. Content xét nhãn theo phép gán riêng hoặc tái sử dụng cặp Geometry khi đủ điều kiện, rồi kiểm tra sai khác ảnh. Khi hai nhánh dự đoán cùng cặp ID trước--sau, đầu ra ghi cả hai loại thay đổi trong cùng một bản ghi. Nếu Geometry đánh dấu hộp nút còn Content đánh dấu nhãn con, đầu ra ghi hai bản ghi riêng. Bảng~\ref{tab:mixed-control} kiểm tra hành vi này trên ảnh có thay đổi đồng thời.
+Một nhãn vừa đổi chữ vừa dịch chuyển không còn đủ điều kiện làm mốc OCR trùng chữ. Geometry vẫn có thể ghép hộp nút nhờ hình dạng và vị trí hoặc nhờ mốc khác còn giữ nguyên trong hộp. Content xét nhãn theo phép gán riêng hoặc tái sử dụng cặp Geometry khi đủ điều kiện, rồi kiểm tra sai khác ảnh. Khi hai nhánh dự đoán cùng cặp ID trước--sau, đầu ra ghi cả hai loại thay đổi trong cùng một bản ghi. Nếu Geometry đánh dấu hộp nút còn Content đánh dấu nhãn con, đầu ra ghi hai bản ghi riêng. Bảng~\ref{tab:mixed-control} kiểm tra hành vi này trên cặp ảnh tổng hợp với hộp và chữ được cung cấp sau bước nhận diện.
 
 \subsection{Định vị thay đổi trạng thái hiển thị}
 \label{sec:param-visibility}
@@ -160,7 +160,7 @@ Nhánh Visibility có ba cấu hình. Với \textbf{Baseline}, hệ thống lấ
 
 Với \textbf{Regions}, ứng viên được tạo trực tiếp từ hai ảnh, độc lập với đầu ra YOLO, OCR và phép đối sánh phần tử. Cấu hình difference\_9x5 lấy độ lệch lớn nhất giữa ba kênh RGB ở mỗi điểm ảnh, áp dụng ngưỡng 20 và phép đóng hình thái với phần tử cấu trúc \(9\times 5\). Từ các thành phần liên thông, hệ thống lọc vùng quá nhỏ hoặc quá lớn và tạo các hộp ứng viên. Với mỗi ứng viên, hệ thống tìm vùng cắt tương ứng trong ảnh còn lại và giữ ứng viên khi độ tương quan tốt nhất nhỏ hơn 0,65. Đầu ra gồm hộp giới hạn và phía ảnh quan sát được vùng. Nhánh này tương ứng với đường xử lý trực tiếp từ cặp ảnh trong Hình~\ref{fig:quy-trinh}.
 
-Image V2 và Regions đều tìm crop trong cửa sổ đệm 80 px theo chiều ngang và 180 px theo chiều dọc. Image V2 lọc ứng viên baseline ở mức tương đồng từ 0,85 và thêm vùng ảnh ở mức dưới 0,25. Regions giữ thành phần có ít nhất 8 pixel và mỗi cạnh từ 3 px, bỏ hộp vượt 35\% diện tích ảnh và nới hộp 2 px trước khi so crop. Phụ lục~\ref{app:assignment-config} ghi cấu hình các nhánh và nguồn xác định từng ngưỡng.
+Image V2 và Regions đều tìm crop trong cửa sổ đệm 80 px theo chiều ngang và 180 px theo chiều dọc. Image V2 lọc ứng viên baseline ở mức tương đồng từ 0,85 và thêm vùng ảnh ở mức dưới 0,25. Regions giữ thành phần có ít nhất 8 pixel và mỗi cạnh từ 3 px, bỏ hộp vượt 35\% diện tích ảnh và nới hộp 2 px trước khi so crop. Lượt phát triển Visibility gốc chọn nhóm \texttt{difference\_9x5} và ngưỡng tương đồng 0,65 trên 75 cặp phát triển theo website. Phụ lục~\ref{app:assignment-config} ghi cấu hình các nhánh và nguồn xác định từng ngưỡng.
 
 Mục~\ref{sec:ket-qua-dinh-vi} báo cáo kết quả định vị của từng cấu hình theo cùng giao thức. Kết quả của Regions phản ánh khả năng định vị vùng thay đổi hiển thị của nhánh xử lý ảnh.
 
