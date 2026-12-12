@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import csv
 import json
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -22,47 +23,67 @@ def intersects(a, b):
     return min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1])
 
 
-def render(root, figure, cases):
-    panel_width, panel_height = 775, 176
-    canvas = Image.new("RGB", (1590, 812), "white")
+def render(root, figure, cases, rejected_bbox):
+    width, height, gap = 380, 174, 10
+    canvas = Image.new("RGB", (1590, 918), "white")
     draw = ImageDraw.Draw(canvas)
-    font = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 34)
-    small = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 29)
-    ink, target_color, prediction_color = "#17263a", "#00978c", "#e98517"
-    draw.text((18, 8), "Nhãn chuẩn", font=font, fill="#006c65")
-    draw.text((245, 8), "Dự đoán", font=font, fill="#9a4b00")
-    draw.text((790, 8), "Ảnh chuẩn (trái) và ảnh kiểm thử (phải)", font=small, fill=ink)
+    font = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 31)
+    small = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 27)
+    ink, target_color, prediction_color = "#17263a", "#00796e", "#a64a00"
+    draw.text((18, 7), "Nhãn chuẩn (liền)", font=small, fill=target_color)
+    draw.text((313, 7), "Dự đoán (liền)", font=small, fill=prediction_color)
+    draw.text((558, 7), "Bị lọc (nét đứt)", font=small, fill=ink)
 
     for i, (sample, title, focus, targets, predictions) in enumerate(cases):
         directory, = (root / "dataset1").glob(f"{sample}_*")
-        x = 18 + (i % 2) * (panel_width + 7)
-        y = 65 + (i // 2) * 248
-        draw.text((x, y), title, font=font, fill=ink)
-        width, height = 380, panel_height
-        extent_x = focus[2] - focus[0]
-        extent_y = focus[3] - focus[1]
-        scale = min(width / (extent_x + 72), height / (extent_y + 48), 3.3)
-        crop_width, crop_height = round(width / scale), round(height / scale)
-        for side, filename in enumerate(("baseline.png", "inject.png")):
-            with Image.open(directory / filename) as image:
-                left = max(0, min(round((focus[0] + focus[2] - crop_width) / 2), image.width - crop_width))
-                top = max(0, min(round((focus[1] + focus[3] - crop_height) / 2), image.height - crop_height))
-                clip = (left, top, left + crop_width, top + crop_height)
+        x, y = 18 + (i % 2) * 784, 57 + (i // 2) * 285
+        before_path, after_path = (directory / name for name in ("baseline.png", "inject.png"))
+        with Image.open(before_path) as before, Image.open(after_path) as after:
+            common_width = min(before.width, after.width)
+            common_height = min(before.height, after.height)
+            scale = min(width / (focus[2] - focus[0] + 72), height / (focus[3] - focus[1] + 48), 3.3)
+            crop_width = min(common_width, round(width / scale))
+            crop_height = min(common_height, round(height / scale))
+            if crop_width == 0 or crop_height == 0:
+                raise ValueError(f"Empty shared crop for {sample}")
+            left = max(0, min(round((focus[0] + focus[2] - crop_width) / 2), common_width - crop_width))
+            top = max(0, min(round((focus[1] + focus[3] - crop_height) / 2), common_height - crop_height))
+            clip = (left, top, left + crop_width, top + crop_height)
+            for side, image in enumerate((before, after)):
+                offset = x + side * (width + gap)
+                draw.text((offset, y), ("Ảnh chuẩn", "Ảnh kiểm thử")[side], font=small, fill=ink)
                 panel = image.convert("RGB").crop(clip).resize((width, height), Image.Resampling.LANCZOS)
-            overlay = ImageDraw.Draw(panel)
-            for boxes, color in ((predictions, prediction_color), (targets, target_color)):
-                for box in boxes:
-                    if not intersects(box, clip):
-                        continue
-                    coords = (
-                        round((box[0] - left) * width / crop_width), round((box[1] - top) * height / crop_height),
-                        round((box[2] - left) * width / crop_width), round((box[3] - top) * height / crop_height),
+                overlay = ImageDraw.Draw(panel)
+
+                def scaled(box):
+                    return (
+                        round((box[0] - left) * width / crop_width),
+                        round((box[1] - top) * height / crop_height),
+                        round((box[2] - left) * width / crop_width),
+                        round((box[3] - top) * height / crop_height),
                     )
-                    overlay.rectangle(coords, outline=ink, width=7)
-                    overlay.rectangle(coords, outline=color, width=4)
-            offset = x + side * (width + 12)
-            canvas.paste(panel, (offset, y + 46))
-            draw.rectangle((offset - 1, y + 45, offset + width, y + 46 + height), outline="#87919b")
+
+                for boxes, color in ((predictions, prediction_color), (targets, target_color)):
+                    for box in boxes:
+                        if intersects(box, clip):
+                            coords = scaled(box)
+                            overlay.rectangle(coords, outline="white", width=7)
+                            overlay.rectangle(coords, outline=color, width=4)
+                if sample == "043" and side == 0:
+                    x0, y0, x1, y1 = scaled(rejected_bbox)
+                    for x_start in range(x0, x1, 14):
+                        for edge in (y0, y1):
+                            segment = (x_start, edge, min(x_start + 7, x1), edge)
+                            overlay.line(segment, fill="white", width=7)
+                            overlay.line(segment, fill=ink, width=4)
+                    for y_start in range(y0, y1, 14):
+                        for edge in (x0, x1):
+                            segment = (edge, y_start, edge, min(y_start + 7, y1))
+                            overlay.line(segment, fill="white", width=7)
+                            overlay.line(segment, fill=ink, width=4)
+                canvas.paste(panel, (offset, y + 37))
+                draw.rectangle((offset, y + 37, offset + width, y + 37 + height), outline="#87919b")
+        draw.text((x, y + 219), title, font=font, fill=ink)
     canvas.save(figure, optimize=True)
 
 
@@ -72,6 +93,7 @@ def summarize(root, output, figure):
     visibility = root / "artifacts/visibility_research_v3/scores.json"
     rows = []
     cases = []
+    rejected_bbox = None
 
     def record(branch, sample, unit, index, outcome, diagnostic, box, evidence):
         rows.append((branch, sample, unit, index, outcome, diagnostic, *box, evidence))
@@ -132,7 +154,13 @@ def summarize(root, output, figure):
             record("visibility", sample, "gt", target["original_gt_index"], outcome, diagnostic, box, evidence)
             if (sample, i) == ("043", 0):
                 assert diagnostic == "no_valid_link" and not item["candidates"]
-                cases.append((sample, f"Visibility {sample} · Không có ứng viên", box, [box], []))
+                proposal = read(visibility.parent / "proposals" / f"{item['sample']}.json")
+                rejected, = proposal["pools"]["difference_9x5"]
+                similarity = rejected["image_evidence"]["similarity"]
+                assert rejected["side"] == "before" and intersects(rejected["bbox"], box)
+                assert similarity >= 0.65 and math.isclose(similarity, 0.6547, abs_tol=0.00005)
+                rejected_bbox = rejected["bbox"]
+                cases.append((sample, f"Visibility {sample} · Bị lọc do ảnh tương đồng", box, [box], []))
         for i, candidate in enumerate(item["candidates"]):
             box = candidate["bbox"]
             outcome = "matched" if i in matched_candidates else "unmatched"
@@ -145,12 +173,12 @@ def summarize(root, output, figure):
     counts = Counter((row[0], row[2], row[4], row[5]) for row in rows)
     expected = {("geometry_cached", "gt"): 270, ("content", "gt"): 122, ("visibility", "gt"): 333, ("visibility", "prediction"): 2027}
     assert Counter((row[0], row[2]) for row in rows) == expected
-    assert len(cases) == 6
+    assert len(cases) == 6 and rejected_bbox is not None
     with output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("branch", "sample", "unit", "index", "outcome", "diagnostic", "x0", "y0", "x1", "y1", "source"))
         writer.writerows(rows)
-    render(root, figure, cases[:4] + sorted(cases[4:], key=lambda case: case[0], reverse=True))
+    render(root, figure, cases[:4] + sorted(cases[4:], key=lambda case: case[0], reverse=True), rejected_bbox)
     for key, value in sorted(counts.items()):
         print(*key, value)
 

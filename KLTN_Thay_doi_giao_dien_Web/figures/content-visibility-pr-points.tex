@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.111cm,y=.235cm,font=\footnotesize]
+\foreach \v in {0,5,10,15,20} {
+  \draw[black!18] (0,\v) -- (100,\v);
+  \node[anchor=east] at (-1,\v) {\v};}
+\foreach \v in {0,20,40,60,80,100} {
+  \draw[black!18] (\v,0) -- (\v,20);
+  \node[anchor=north] at (\v,-.4) {\v};}
+\draw[->] (0,0) -- (102,0);
+\draw[->] (0,0) -- (0,21);
+\node at (50,-3.5) {Recall (\%)};
+\node[rotate=90] at (-10,10) {Precision (\%)};
+\node[inner sep=0pt] at (73.684,13.487) {$ \bullet $};
+\node[anchor=west] at (14,26) {$ \bullet $\enspace Content, đối sánh OCR};
+\node[inner sep=0pt] at (83.158,2.470) {$ \circ $};
+\node[anchor=west] at (14,23) {$ \circ $\enspace Content, Pixelmatch};
+\node[inner sep=0pt] at (72.285,11.950) {$ \nabla $};
+\node[anchor=west] at (59,26) {$ \nabla $\enspace Visibility, Regions};
+\node[inner sep=0pt] at (70.412,5.877) {$ \triangle $};
+\node[anchor=west] at (59,23) {$ \triangle $\enspace Visibility, Pixelmatch};
+\end{tikzpicture}

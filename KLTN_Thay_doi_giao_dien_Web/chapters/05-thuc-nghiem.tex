@@ -15,7 +15,7 @@ Chương này đánh giá khả năng định vị vùng thay đổi giữa hai 
 
 \begin{table}[htbp]
   \centering
-  \caption{Phạm vi Geometry trong hồ sơ lịch sử và phép chia theo website cho Content, Visibility trên Dataset 1. Mỗi ô ghi số cặp ảnh và số vùng nhãn.}
+  \caption[Phạm vi đánh giá Dataset 1]{Phạm vi Geometry trong hồ sơ lịch sử và phép chia theo website cho Content, Visibility trên Dataset 1. Mỗi ô ghi số cặp ảnh và số vùng nhãn.}
   \label{tab:5-1}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
@@ -110,7 +110,7 @@ Hình~\ref{fig:visibility-001} cho ví dụ Regions định vị đúng dòng ch
 
 \begin{table}[htbp]
   \centering
-  \caption{Kết quả khảo sát gốc trên 500 cặp ảnh với 333 vùng chú thích thay đổi trạng thái hiển thị.}
+  \caption[Khảo sát Visibility trên 500 cặp ảnh]{Kết quả khảo sát gốc trên 500 cặp ảnh với 333 vùng chú thích thay đổi trạng thái hiển thị.}
   \label{tab:5-3}
   \small
   \begin{tabularx}{\linewidth}{@{}>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.78\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.50\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
@@ -180,11 +180,20 @@ Bảng~\ref{tab:pixelmatch-test} so sánh Pixelmatch với các dự đoán đã
 
 Ở Content, đối sánh OCR giảm số hộp mỗi cặp và tăng Precision, còn Pixelmatch đạt độ phủ và Recall cao hơn. Với Visibility, Regions dùng sai khác RGB và lọc tương đồng trực tiếp trên cặp ảnh. Trên test chung, Regions có F1 20,51\% so với 10,85\% của Pixelmatch. Khi giới hạn ở 312 cặp ngoài các website dùng để chọn cấu hình cũ, cả hai phương pháp phủ 154/210 vùng, còn F1 lần lượt là 20,71\% và 10,32\%. Khoảng tin cậy nằm ở Bảng~\ref{tab:content-visibility-intervals}.
 
+Hình~\ref{fig:content-visibility-pr-points} đặt các giá trị Precision và Recall của Bảng~\ref{tab:pixelmatch-test} trên cùng trục. Mỗi dấu là kết quả của một cấu hình đã cố định.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/content-visibility-pr-points.tex}
+  \caption[Precision và Recall trên 382 cặp test]{Các điểm Precision và Recall của Content và Visibility trên 382 cặp test của Dataset~1. Hình dùng dự đoán đã lưu và luật ghép một--một, với mỗi cấu hình được chấm tại một bộ ngưỡng.}
+  \label{fig:content-visibility-pr-points}
+\end{figure}
+
 \subsubsection*{Độ phủ cấp sự kiện và kích thước dự đoán}
 
 \begin{table}[htbp]
   \centering
-  \caption{Chấm vùng và sự kiện Content trên test theo website. Cột sự kiện dùng những lần chèn được ánh xạ đầy đủ với nhãn.}
+  \caption[Kết quả Content ở cấp vùng và sự kiện]{Chấm vùng và sự kiện Content trên test theo website. Cột sự kiện dùng những lần chèn được ánh xạ đầy đủ với nhãn.}
   \label{tab:content-test-events}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
@@ -208,7 +217,7 @@ Thực nghiệm đo thời gian xử lý trên \textbf{500 cặp ảnh} để đ
 
 \begin{table}[htbp]
   \centering
-  \caption{Thời gian sau nhận diện (giây/cặp) và số dự đoán Content đơn lẻ trong lượt đo gốc trên 382 cặp test.}
+  \caption[Thời gian và số dự đoán Content]{Thời gian sau nhận diện (giây/cặp) và số dự đoán Content đơn lẻ trong lượt đo gốc trên 382 cặp test.}
   \label{tab:5-8}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
@@ -237,7 +246,7 @@ Máy đo dùng CPU Intel Core Ultra 5 125H, RAM khả dụng 15,61 GiB và GPU I
 
 \begin{table}[htbp]
   \centering
-  \caption{Thời gian theo giai đoạn trên 97 cặp từ Dataset~1 khi dùng phản hồi OCR đã lưu (giây/cặp).}
+  \caption[Thời gian từng giai đoạn xử lý]{Thời gian theo giai đoạn trên 97 cặp từ Dataset~1 khi dùng phản hồi OCR đã lưu (giây/cặp).}
   \label{tab:offline-recognition-timing}
   \small
   \input{figures/offline-recognition-timing-table.tex}
