@@ -14,6 +14,20 @@ Ba trục phân tầng được tính riêng:
 
 Với cả hai cấu hình, kết quả test là 107/190. Hai vùng đổi kết quả khi so từng vùng. Cấu hình đầy đủ phủ vùng 0 ở mẫu 028 và bỏ sót vùng 0 ở mẫu 187. Nhóm lặp có độ phủ 12/26 và nhóm duy nhất có 69/108. Nhóm có bằng chứng OCR đạt 88/144 và nhóm thiếu OCR đạt 19/46. Tần suất chuỗi OCR có thể khác tần suất phần tử thật nếu OCR đọc sai hoặc gộp các dòng. Kết quả theo nhóm mô tả dữ liệu quan sát, còn phép loại mốc kiểm tra chênh lệch trên cùng vùng.
 
+## Bảng phân tầng từ hồ sơ đã lưu
+
+| Trục phân tầng | Nhóm | Vùng nhãn | Độ phủ đầy đủ | Độ phủ khi tắt mốc |
+| --- | --- | ---: | ---: | ---: |
+| Mốc OCR trên cặp ảnh | Có | 190 | 107/190 | 107/190 |
+| Mốc OCR trên cặp ảnh | Thiếu | 0 | — | — |
+| OCR trong vùng nhãn | Có | 144 | 88/144 | 88/144 |
+| OCR trong vùng nhãn | Thiếu | 46 | 19/46 | 19/46 |
+| Tần suất chuỗi | Lặp | 26 | 12/26 | 12/26 |
+| Tần suất chuỗi | Duy nhất | 108 | 69/108 | 69/108 |
+| Tần suất chuỗi | Thiếu chuỗi đủ dài | 56 | 26/56 | 26/56 |
+
+Lượt này có mốc hợp lệ trên 500/500 cặp. Không có vùng thuộc nhóm cặp ảnh thiếu mốc, nên bảng để trống tỷ lệ cho nhóm đó. Độ phủ quan sát thấp hơn ở vùng có chuỗi lặp hoặc thiếu hộp OCR. Tổng độ phủ bằng nhau khi bật và tắt mốc, nên khác biệt giữa các nhóm chưa đủ để quy nguyên nhân cho mốc OCR. Bảng ghi kết quả của lượt kiểm tra hồi cứu đã lưu, với phạm vi riêng so với báo cáo Geometry lịch sử.
+
 ## Đối chiếu một số hệ chữ
 
 Quét DOM của các ảnh có vị trí cuộn bằng 0 và lấy văn bản một dòng dài 3–120 ký tự với hộp nằm trọn trong ảnh. Nhóm tiếng Việt yêu cầu website miền .vn và có ký tự đặc trưng trong văn bản. Nhóm CJK yêu cầu có ký tự Hán, Kana hoặc Hangul. Nếu hai hộp DOM có cùng văn bản và IoU từ 0,60, giữ hộp nhỏ hơn. Một đoạn DOM được xem là trùng khi tìm thấy một hộp OCR với IoU từ 0,30 và chuỗi trùng sau chuẩn hóa Unicode NFC, chữ thường và khoảng trắng. Kết quả phản ánh cả sai khác phân đoạn và định vị, ngoài nội dung OCR. [Đối chiếu DOM–OCR theo ảnh](ocr-script-sample-audit.json).

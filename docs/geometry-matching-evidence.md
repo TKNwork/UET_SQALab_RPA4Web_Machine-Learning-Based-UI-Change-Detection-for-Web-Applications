@@ -16,6 +16,26 @@ Chạy với đường dẫn tới lượt kiểm tra Geometry đã lưu và t�
 
     python tools/evaluate_geometry_matching_baselines.py --repo . --replay results/geometry/e01-replay-d9ad4ef --inventory results/geometry/t04-dataset-inventory/summary.json --output results/geometry/matching-baselines
 
+## Bảng đối chiếu từ đầu ra đã lưu
+
+Bảng dùng 97 cặp test và 190 vùng Geometry của Dataset 1. Đây là lượt đối chiếu bộ ghép trong hồ sơ phát triển. Bản báo cáo dùng riêng kết quả Geometry lịch sử.
+
+| Phương pháp | Vùng được phủ | Precision | F1 |
+| --- | ---: | ---: | ---: |
+| B1 · Tâm gần nhất | 102/190 | 7,87% | 13,52% |
+| B2 · Hungarian, IoU và tâm | 115/190 | 8,37% | 14,53% |
+| B3 · SIFT và RANSAC | 97/190 | 9,49% | 15,59% |
+| Phương pháp đầy đủ | 107/190 | 8,48% | 14,50% |
+
+| Nhóm kiểm tra | B1 | B2 | B3 | Phương pháp đầy đủ |
+| --- | ---: | ---: | ---: | ---: |
+| Tâm dịch trên 100 px theo DOM (1 cặp), độ phủ | 2/2 | 2/2 | 2/2 | 0/2 |
+| Có chuỗi OCR lặp (46 cặp), độ phủ | 43/88 | 50/88 | 35/88 | 44/88 |
+
+Nhóm dịch lớn có một cặp đo được, nên kết quả chỉ mô tả cặp đó. Trong nhóm chuỗi lặp, B2 phủ nhiều vùng hơn phương pháp đầy đủ. Chuỗi OCR lặp là dấu hiệu dùng để chọn nhóm, còn độ chính xác ghép từng phần tử cần nhãn tương ứng độc lập.
+
+SIFT và RANSAC được dùng làm đối chứng vì chạy với cùng hộp đầu vào mà không đòi hỏi huấn luyện thêm. LoFTR cần một mô hình ghép điểm học được và quy tắc chuyển các cặp điểm thành cặp hộp. Mục 7.3 của báo cáo trình bày sự khác biệt giữa hai cách biểu diễn.
+
 ## Đối chiếu nguồn của phương pháp DOM
 
 Thông tin tác giả, tên đề tài, năm và đơn vị đào tạo của khóa luận Nguyễn Khánh Linh được đối chiếu trên bìa PDF trong hồ sơ nghiên cứu. SHA-256 của bản PDF đã xem là B4909887A2801A6D745047152C71183440B0222AB31D3428AAE844EE3D1E6D11. Mục 3.2.5 và Bảng 3.5 của khóa luận xác nhận phép chấm bounding box với IoU ≥ 0,50, chấm độc lập trên hai phía ảnh rồi cộng dồn trên toàn bộ 1.006 cặp. Báo cáo hiện tại chỉ tham chiếu định tính vì phạm vi dữ liệu, cách biểu diễn vùng và luật chấm khác nhau.
