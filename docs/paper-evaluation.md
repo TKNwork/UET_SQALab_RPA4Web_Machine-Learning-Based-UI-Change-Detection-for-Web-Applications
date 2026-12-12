@@ -118,7 +118,7 @@ Lưới ngưỡng chuyển động dùng bốn mức tuyệt đối hoặc bốn
     python tools/replay_geometry_perception.py --repo . --replay results/geometry/e01-replay-d9ad4ef --output results/geometry/perception-ablation
     python tools/evaluate_geometry_ablation.py --repo . --replay results/geometry/e01-replay-d9ad4ef --perception results/geometry/perception-ablation --output results/geometry/matching-ablation --workers 4
 
-Hai hình quét ngưỡng trong Chương 5 đọc trực tiếp từ bảng IoU/CCR và khóa `dev` trong kết quả ablation. Script ghi mã TikZ để biên dịch cùng LaTeX.
+Hai hình quét ngưỡng Geometry trong hồ sơ đối chứng, ngoài kết quả lịch sử của Chương 5, đọc trực tiếp từ bảng IoU/CCR và khóa `dev` trong kết quả ablation. Script ghi mã TikZ để biên dịch cùng LaTeX.
 
     python tools/build_geometry_sensitivity_figures.py --overlap docs/paper-overlap-sensitivity.csv --ablation docs/geometry-ablation-results.json --output KLTN_Thay_doi_giao_dien_Web/figures
 
@@ -136,3 +136,10 @@ Trong thư mục báo cáo, chạy XeLaTeX, Biber rồi XeLaTeX hai lần để 
     biber main
     xelatex -interaction=nonstopmode -halt-on-error main.tex
     xelatex -interaction=nonstopmode -halt-on-error main.tex
+
+
+## Biểu đồ Precision và Recall
+
+Hình 5.6 dùng bốn điểm từ các cấu hình cố định trên test chung gồm 382 cặp. Hình A.1 dùng bốn ngưỡng tương đồng đã lưu cho Regions trên 75 cặp phát triển gốc. Hai hình dùng các tệp kết quả đã lưu và có phạm vi đánh giá riêng.
+
+    python tools/build_paper_precision_recall_figure.py docs/pixelmatch-baseline-results.json KLTN_Thay_doi_giao_dien_Web/figures/content-visibility-pr-points.tex --regions-dev artifacts/visibility_research_v3/ablation_dev.csv KLTN_Thay_doi_giao_dien_Web/figures/regions-pr-dev.tex

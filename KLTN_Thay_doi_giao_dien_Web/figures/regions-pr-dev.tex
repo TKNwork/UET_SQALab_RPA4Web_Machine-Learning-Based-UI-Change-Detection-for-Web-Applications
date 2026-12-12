@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.112cm,y=.8cm,font=\footnotesize]
+\foreach \y/\p in {0/8,1/9,2/10,3/11,4/12,5/13} {
+  \draw[black!18] (0,\y) -- (100,\y);
+  \node[anchor=east] at (-1,\y) {\p};}
+\foreach \x in {0,20,40,60,80,100} {
+  \draw[black!18] (\x,0) -- (\x,5);
+  \node[anchor=north] at (\x,-.14) {\x};}
+\draw[->] (0,0) -- (102,0);
+\draw[->] (0,0) -- (0,5.25);
+\node at (50,-1.05) {Recall (\%)};
+\node[rotate=90] at (-10,2.5) {Precision (\%)};
+\draw[thick] (51.667,2.653) -- (78.333,3.408) -- (78.333,2.129) -- (78.333,1.038);
+\filldraw[draw=black,fill=white] (51.667,2.653) circle (1.7pt);
+\node[anchor=east] at (49.667,2.653) {0,45};
+\filldraw[fill=black] (78.333,3.408) circle (1.7pt);
+\node[anchor=west] at (80.333,3.408) {0,65};
+\filldraw[draw=black,fill=white] (78.333,2.129) circle (1.7pt);
+\node[anchor=west] at (80.333,2.129) {0,85};
+\filldraw[draw=black,fill=white] (78.333,1.038) circle (1.7pt);
+\node[anchor=west] at (80.333,1.038) {0,95};
+\end{tikzpicture}

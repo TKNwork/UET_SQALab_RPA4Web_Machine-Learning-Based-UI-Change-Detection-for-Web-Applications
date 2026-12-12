@@ -169,6 +169,42 @@ Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap the
 \end{table}
 
 
+\section{Precision và Recall khi chọn ngưỡng Regions}
+\label{sec:regions-pr-dev}
+
+Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ sơ chọn cấu hình trên 75 cặp phát triển gốc của Dataset~1 với 60 vùng chú thích Visibility. Khi nới ngưỡng từ 0,65 lên 0,85 hoặc 0,95, số vùng được ghép vẫn là 47, còn số ứng viên tăng. Cấu hình đã chọn dùng ngưỡng 0,65.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/regions-pr-dev.tex}
+  \caption[Precision--Recall khi chọn ngưỡng Regions]{Precision và Recall của Regions trên tập phát triển gốc. Mỗi nhãn cạnh điểm ghi ngưỡng tương đồng của vùng ảnh cắt. Dấu đặc là cấu hình đã chọn. Trục Precision hiển thị từ 8\% đến 13\% để phân biệt các điểm.}
+  \label{fig:regions-pr-dev}
+\end{figure}
+
+\section{Thuật ngữ và ký hiệu}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thuật ngữ và ký hiệu dùng trong báo cáo.}
+  \small
+  \begin{tabularx}{\linewidth}{@{}p{4.8cm}X@{}}
+    \toprule
+    \textbf{Thuật ngữ hoặc ký hiệu} & \textbf{Cách dùng trong báo cáo} \\
+    \midrule
+    Nhãn chuẩn (\textit{ground truth}) & Chú thích tham chiếu dùng khi chấm. Vùng chú thích là một vùng trong bộ nhãn chuẩn. \\
+    Hộp giới hạn (\textit{bounding box}) & Hộp chữ nhật bao phần tử hoặc vùng thay đổi trên một ảnh. \\
+    Hộp bao \(U\) (\textit{enclosing box}) & Hộp chữ nhật nhỏ nhất chứa các hộp cần xét, chẳng hạn vị trí trước và sau của nút trong Hình~\ref{fig:britannica-doi-sanh}. \\
+    Geometry, Content, Visibility & Thay đổi hình học, nội dung văn bản và trạng thái hiển thị. \\
+    Độ phủ vùng (\textit{coverage}) & Tỷ lệ vùng chú thích có ít nhất một liên kết hợp lệ. \\
+    Precision, Recall, F1 & Các độ đo tính từ kết quả ghép một--một trong giao thức định vị. \\
+    \(G_0,G_1\) và \(C,B,T\) & Hai vùng chú thích của một lần dịch chuyển, và ba hộp khung, nút, nhãn trong ví dụ Britannica. \\
+    \(\Delta_{ij}\) & Mức tăng chi phí phép gán khi cấm cạnh \((i,j)\). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Tỷ lệ định vị trong các bảng đánh giá chính được trình bày đến hai chữ số thập phân. Chỉ số trích từ nhật ký xác thực PixelWeb dùng độ phân giải của số đã in trong nhật ký.
+
 \chapter{Kết quả bổ trợ}
 
 \section{Tinh chỉnh và xác thực bộ phát hiện trên PixelWeb}
