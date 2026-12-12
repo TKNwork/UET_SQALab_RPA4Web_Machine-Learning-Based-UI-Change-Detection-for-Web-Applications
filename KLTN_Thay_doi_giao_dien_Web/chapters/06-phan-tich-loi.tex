@@ -1,11 +1,11 @@
 \chapter{Phân tích lỗi}
 \label{chap:phan-tich-loi}
 
-Chương này đối chiếu vùng dự đoán với nhãn chuẩn và hồ sơ đánh giá đã lưu của Dataset~1. Geometry và Content xác định vùng được định vị theo quy tắc độ phủ. Với Visibility, một vùng chuẩn được tính là định vị đúng khi có cặp dự đoán được chọn sau ghép một--một. Vùng chuẩn thiếu cặp được tính là bỏ sót. Dự đoán Visibility không được ghép được tính vào phần sai của Precision trên bộ nhãn hiện có. Cách đếm này phụ thuộc vào phạm vi chú thích và quy tắc ghép.
+Chương này đối chiếu vùng dự đoán với nhãn chuẩn và hồ sơ đánh giá đã lưu của Dataset~1. Geometry và Content xác định vùng được định vị theo quy tắc độ phủ. Với Visibility, một vùng chú thích được tính là định vị đúng khi có cặp dự đoán được chọn sau ghép một--một. Vùng chuẩn thiếu cặp được tính là bỏ sót. Dự đoán Visibility không được ghép được tính vào phần sai của Precision trên bộ nhãn hiện có. Cách đếm này phụ thuộc vào phạm vi chú thích và quy tắc ghép.
 
 \section{Phạm vi và nhóm lỗi quan sát được}
 
-Hồ sơ theo từng mẫu của Dataset~1 gồm cả dev và test. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions. Với Geometry, chương phân tích định tính các mẫu có hiện vật trung gian đã lưu. Phạm vi của kết quả Geometry lịch sử và các chỉ số test theo website được nêu ở Mục~\ref{sec:ket-qua-dinh-vi}.
+Hồ sơ theo từng mẫu của Dataset~1 gồm cả tập phát triển và tập kiểm tra. Content dùng 122 vùng của cấu hình OCR từ hộp đã hợp nhất. Visibility dùng 333 vùng và 2.027 dự đoán của cấu hình Regions. Với Geometry, chương phân tích định tính các mẫu có hiện vật trung gian đã lưu. Phạm vi của kết quả Geometry lịch sử và các chỉ số trên tập kiểm tra chia theo website được nêu ở Mục~\ref{sec:ket-qua-dinh-vi}.
 
 Bảng~\ref{tab:loi-theo-nhan} phân nhóm Content và Visibility theo bằng chứng quan sát được trong hồ sơ. Một liên kết bị thiếu có thể do nhiều bước, từ nhận diện đến đối sánh và dựng vùng. Vì vậy, các tỷ lệ mô tả điều kiện xuất hiện của lỗi trong từng tập và giao thức.
 
@@ -32,18 +32,18 @@ Bảng~\ref{tab:loi-theo-nhan} phân nhóm Content và Visibility theo bằng ch
 
 \section{Hình học và trạng thái hiển thị}
 
-Một trường hợp Geometry được định vị đúng là nút đăng ký ở mẫu Britannica (031). Hộp bao \(U\) phủ cả hai vùng của cùng một lần dịch chuyển, như trình bày ở Hình~\ref{fig:britannica-doi-sanh}. Hai ô Geometry trong Hình~\ref{fig:phan-tich-loi} minh họa các trường hợp bỏ sót ở lượt kiểm tra đã lưu. Mẫu 062 dịch liên kết \textit{Reply} sang trái 120 px. Tại vị trí chuẩn, không có hộp bao đơn giao nhãn. Ở mẫu 081, dự đoán là một dải hẹp nằm trong vùng chuẩn rộng hơn của nút. Độ chồng lấn của dải hẹp không đủ để định vị vùng chuẩn theo giao thức đang dùng.
+Một trường hợp Geometry được định vị đúng là nút đăng ký ở mẫu Britannica (031). Hộp bao \(U\) phủ cả hai vùng của cùng một lần dịch chuyển, như trình bày ở Hình~\ref{fig:britannica-doi-sanh}. Hai ô Geometry trong Hình~\ref{fig:phan-tich-loi} minh họa các trường hợp bỏ sót ở lượt kiểm tra đã lưu. Mẫu 062 dịch liên kết \textit{Reply} sang trái 120 px. Tại vị trí chuẩn, không có hộp bao đơn giao nhãn. Ở mẫu 081, dự đoán là một dải hẹp nằm trong vùng chú thích rộng hơn của nút. Độ chồng lấn của dải hẹp không đủ để định vị vùng chú thích theo giao thức đang dùng.
 
 Trong nhánh Visibility, mẫu 043 mất chữ \textit{Vision} ở thanh điều hướng. Tập ứng viên lưu sẵn có một hộp đạt tiêu chí hình học quanh chữ này. Hộp bị loại vì độ tương đồng ảnh là 0,6547, vượt ngưỡng 0,65. Ở mẫu 038, ứng viên bao nút \textit{Shop iPhone} đổi màu. Bản ghi chèn thay đổi gắn nhãn kiểu hiển thị cho nút và nhãn trạng thái hiển thị cho biểu tượng Apple ở vị trí khác. Trường hợp này minh họa cách sai khác điểm ảnh có thể tạo ứng viên ngoài loại thay đổi đang chấm.
 
 \section{Các thay đổi văn bản bị bỏ sót}
 
-Trong 29 vùng Content bị bỏ sót theo quy tắc IoU hoặc CCR, 15 vùng thiếu cặp OCR đủ điều kiện liên kết với nhãn và 14 vùng có cặp liên kết mà văn bản OCR trùng nhau. Ở mẫu 026, chữ gợi ý \textit{Email} xuất hiện ở ảnh kiểm thử, còn vùng tương ứng ở ảnh chuẩn trống. Hồ sơ không có cặp OCR liên kết đủ điều kiện tại đó. Ở mẫu 075, metadata ghi thao tác đổi kiểu viết hoa của nhãn \textit{Magic Brush}, trong khi hai chuỗi OCR dùng để đối sánh trùng nhau. Cả hai trường hợp đều không sinh dự đoán Content liên kết với vùng chuẩn. Mẫu Wikipedia (008) cho ví dụ định vị đúng khi cặp OCR ghi nhận \textit{Create account} đổi thành \textit{Sign up} và hộp bao đạt ngưỡng.
+Trong 29 vùng Content bị bỏ sót theo quy tắc IoU hoặc CCR, 15 vùng thiếu cặp OCR đủ điều kiện liên kết với nhãn và 14 vùng có cặp liên kết mà văn bản OCR trùng nhau. Ở mẫu 026, chữ gợi ý \textit{Email} xuất hiện ở ảnh kiểm thử, còn vùng tương ứng ở ảnh chuẩn trống. Hồ sơ không có cặp OCR liên kết đủ điều kiện tại đó. Ở mẫu 075, metadata ghi thao tác đổi kiểu viết hoa của nhãn \textit{Magic Brush}, trong khi hai chuỗi OCR dùng để đối sánh trùng nhau. Cả hai trường hợp đều không sinh dự đoán Content liên kết với vùng chú thích. Mẫu Wikipedia (008) cho ví dụ định vị đúng khi cặp OCR ghi nhận \textit{Create account} đổi thành \textit{Sign up} và hộp bao đạt ngưỡng.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{figures/phan-tich-loi.png}
-  \caption[Sáu trường hợp chẩn đoán từ Dataset 1]{Sáu trường hợp chẩn đoán từ Dataset~1. Nét liền xanh là vùng chuẩn, nét liền cam là hộp dự đoán. Nét đứt ở mẫu 043 là ứng viên trước lọc. Hai ảnh của mỗi cặp dùng cùng vùng cắt.}
+  \caption[Sáu trường hợp chẩn đoán từ Dataset 1]{Sáu trường hợp chẩn đoán từ Dataset~1. Nét liền xanh là vùng chú thích, nét liền cam là hộp dự đoán. Nét đứt ở mẫu 043 là ứng viên trước lọc. Hai ảnh của mỗi cặp dùng cùng vùng cắt.}
   \label{fig:phan-tich-loi}
 \end{figure}
 
@@ -64,11 +64,11 @@ Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/p
     \textbf{Nguyên nhân hoặc dấu hiệu} & \textbf{Số ca} & \textbf{Ảnh và hồ sơ} & \textbf{Chỉ hồ sơ} \\
     \midrule
     \multicolumn{4}{@{}l@{}}{\textbf{Geometry — 20 vùng bỏ sót xem ảnh và hồ sơ}} \\
-    Phần tử dịch chuyển, không có hộp giao vùng chuẩn & 10 & 10 & 0 \\
+    Phần tử dịch chuyển, không có hộp giao vùng chú thích & 10 & 10 & 0 \\
     Hộp của thành phần con có độ chồng lấn dưới ngưỡng & 6 & 6 & 0 \\
     Dự đoán rời rạc trên các thành phần của vùng chứa & 2 & 2 & 0 \\
     Hộp dự đoán tập trung ở thẻ liền kề & 1 & 1 & 0 \\
-    Phần tử đổi kích thước, không có hộp giao vùng chuẩn & 1 & 1 & 0 \\
+    Phần tử đổi kích thước, không có hộp giao vùng chú thích & 1 & 1 & 0 \\
     \addlinespace
     \multicolumn{4}{@{}l@{}}{\textbf{Content — 29 vùng bỏ sót xem ảnh và hồ sơ OCR}} \\
     Văn bản giữ nguyên, phần tử dịch chuyển & 6 & 6 & 0 \\

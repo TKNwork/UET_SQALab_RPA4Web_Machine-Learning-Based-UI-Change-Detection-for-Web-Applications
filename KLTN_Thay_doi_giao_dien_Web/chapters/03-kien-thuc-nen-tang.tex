@@ -67,7 +67,7 @@ A=\begin{pmatrix}
 \end{cases}
 \label{eq:assignment-dummies}
 \end{equation}
-trong đó \(C\) là ma trận \(m\times n\) của các cặp thật, \(M=10^9\) biểu diễn cạnh bị cấm và \(\lambda\) là tổng chi phí bỏ ghép hai đầu. Một phần tử thật chỉ có thể ghép với nút giả tương ứng của chính nó. Hai nút giả ghép với nhau có chi phí bằng 0. Hệ thống thay \(C_{ij}\) bằng \(M\) nếu cặp vi phạm điều kiện hợp lệ hoặc chi phí lớn hơn \(\min(C_{\max},\lambda)\). Sau khi tìm phép gán có tổng chi phí nhỏ nhất, cặp thật có chi phí từ \(\lambda\) trở lên được tính là chưa ghép. Vì nghiệm được tối ưu trên cả ma trận, cạnh được chọn cho một phần tử có thể thay đổi khi ứng viên của phần tử khác thay đổi. Phần tử chưa ghép có thể do bộ nhận diện bỏ sót, nên cần kiểm tra thêm trước khi kết luận về thay đổi hiển thị.
+trong đó \(C\) là ma trận \(m\times n\) của các cặp thật, \(M=10^9\) biểu diễn cạnh bị cấm và \(\lambda\) là tổng chi phí bỏ ghép hai đầu. Một phần tử thật chỉ có thể ghép với nút giả tương ứng của chính nó. Hai nút giả ghép với nhau có chi phí bằng 0. Hệ thống thay \(C_{ij}\) bằng \(M\) nếu cặp vi phạm điều kiện hợp lệ hoặc chi phí lớn hơn \(\min(C_{\max},\lambda)\). Sau khi tìm phép gán có tổng chi phí nhỏ nhất, cặp thật có chi phí từ \(\lambda\) trở lên được tính là chưa ghép. Vì nghiệm được tối ưu trên cả ma trận, cạnh được chọn cho một phần tử có thể thay đổi khi ứng viên của phần tử khác thay đổi. Một phần tử chưa ghép có thể bắt nguồn từ lỗi nhận diện. Bằng chứng ảnh giúp phân biệt trường hợp này với thay đổi hiển thị.
 
 \subsection*{Tín hiệu đối sánh và độ ổn định của cặp ghép}
 
@@ -80,9 +80,9 @@ Chi phí ghép có thể kết hợp vị trí, kích thước, nội dung văn 
 \label{eq:assignment-gap}
 \end{equation}
 
-Với cùng một cấu hình tính chi phí, giá trị \(\Delta_{ij}\) nhỏ cho thấy vẫn có phương án thay thế với chi phí gần tương đương. Giá trị lớn hơn cho thấy việc loại cặp đã chọn làm chi phí tổng thể tăng nhiều hơn. Giá trị này biểu thị độ nhạy của lời giải đối với hàm chi phí hiện hành. Muốn dùng \(\Delta_{ij}\) để dự báo cặp ghép sai, cần đối chiếu với nhãn đúng sai ở cấp phần tử.
+Với cùng một cấu hình tính chi phí, giá trị \(\Delta_{ij}\) nhỏ cho thấy vẫn có phương án thay thế với chi phí gần tương đương. Giá trị lớn hơn cho thấy việc loại cặp đã chọn làm chi phí tổng thể tăng nhiều hơn. Giá trị này biểu thị độ nhạy của lời giải đối với hàm chi phí hiện hành. Đánh giá khả năng dự báo cặp ghép sai của \(\Delta_{ij}\) đòi hỏi nhãn tương ứng được xác nhận ở cấp phần tử.
 
-Với \(N=m+n\) là số hàng của ma trận mở rộng, mô hình chi phí của một lần giải gán dày kiểu Hungarian là \(O(N^3)\) thời gian và \(O(N^2)\) bộ nhớ cho ma trận. Mã triển khai dùng biến thể Jonker--Volgenant của SciPy. Sau khi giải lần đầu để có \(J^*\), mã sao chép ma trận và giải lại cho từng cạnh bị cấm. Với \(k\) cạnh cần kiểm tra, các lượt giải chiếm \(O((k+1)N^3)\) theo mô hình trên, cùng \(O(kN^2)\) thao tác sao chép. Mỗi lượt chỉ giữ một bản sao. Có thể giải riêng các thành phần liên thông của đồ thị cạnh thật hợp lệ khi các thành phần độc lập và chi phí bỏ ghép vẫn tách theo phần tử. Phép đo từng lượt giải được báo ở Mục~\ref{sec:geometry-solver-timing}.
+Với \(N=m+n\) là số hàng của ma trận mở rộng, mô hình chi phí của một lần giải gán dày kiểu Hungarian là \(O(N^3)\) thời gian và \(O(N^2)\) bộ nhớ cho ma trận. Mã triển khai dùng biến thể Jonker--Volgenant của SciPy. Sau khi giải lần đầu để có \(J^*\), mã sao chép ma trận và giải lại cho từng cạnh bị cấm. Với \(k\) cạnh được giải lại, các lượt giải chiếm \(O((k+1)N^3)\) theo mô hình trên, cùng \(O(kN^2)\) thao tác sao chép. Mỗi lượt chỉ giữ một bản sao. Có thể giải riêng các thành phần liên thông của đồ thị cạnh thật hợp lệ khi các thành phần độc lập và chi phí bỏ ghép vẫn tách theo phần tử. Phép đo từng lượt giải được báo ở Mục~\ref{sec:geometry-solver-timing}.
 
 \section{Độ đo đánh giá}
 
@@ -150,9 +150,9 @@ Với Geometry, \(R\) là hộp bao của hai vị trí của một phần tử,
   \operatorname{Coverage}_{\text{vùng}}=\frac{N_{\text{phủ}}}{N_{\text{nhãn}}},
   \label{eq:region-coverage}
 \end{equation}
-trong đó \(N_{\text{phủ}}\) đếm các vùng nhãn có ít nhất một liên kết đạt \eqref{eq:change-overlap-rule}. IoU trong \eqref{eq:change-iou} phạt phần dự đoán vượt ra ngoài nhãn. CCR trong \eqref{eq:change-ccr} giúp ghi nhận từng vị trí khi một hộp bao đi qua hai vị trí của cùng một phần tử. Một hộp lớn có thể đạt CCR cao dù bao nhiều vùng không đổi. Khi có đầu ra theo từng dự đoán, báo cáo thêm Precision và số dự đoán để đánh giá báo động giả. Phân tích độ nhạy có thể chấm riêng theo IoU để đo ảnh hưởng của điều kiện CCR.
+trong đó \(N_{\text{phủ}}\) đếm các vùng chú thích có ít nhất một liên kết đạt \eqref{eq:change-overlap-rule}. IoU trong \eqref{eq:change-iou} phạt phần dự đoán vượt ra ngoài nhãn. CCR trong \eqref{eq:change-ccr} giúp ghi nhận từng vị trí khi một hộp bao đi qua hai vị trí của cùng một phần tử. Một hộp lớn có thể đạt CCR cao dù bao nhiều vùng không đổi. Khi có đầu ra theo từng dự đoán, báo cáo thêm Precision và số dự đoán để đánh giá báo động giả. Phân tích độ nhạy có thể chấm riêng theo IoU để đo ảnh hưởng của điều kiện CCR.
 
-Độ phủ ở \eqref{eq:region-coverage} cho phép một hộp phủ nhiều vùng nhãn. Khi tính Precision, Recall và F1, bộ chấm chọn ghép một–một giữa dự đoán và vùng nhãn. Tập ghép ưu tiên số liên kết hợp lệ lớn nhất, rồi ưu tiên tổng IoU. Gọi \(\mathcal{M}\) là tập cặp được chọn, \(m_{\mathrm{g}}=|\mathcal{M}|\) là số cặp ghép, \(N_{\text{dự đoán}}\) là số vùng dự đoán và \(N_{\text{nhãn}}\) là số vùng nhãn.
+Độ phủ ở \eqref{eq:region-coverage} cho phép một hộp phủ nhiều vùng chú thích. Khi tính Precision, Recall và F1, bộ chấm chọn ghép một–một giữa dự đoán và vùng chú thích. Tập ghép ưu tiên số liên kết hợp lệ lớn nhất, rồi ưu tiên tổng IoU. Gọi \(\mathcal{M}\) là tập cặp được chọn, \(m_{\mathrm{g}}=|\mathcal{M}|\) là số cặp ghép, \(N_{\text{dự đoán}}\) là số vùng dự đoán và \(N_{\text{nhãn}}\) là số vùng chú thích.
 \begin{equation}
 \operatorname{Precision}=\frac{m_{\mathrm{g}}}{N_{\text{dự đoán}}},\quad
 \operatorname{Recall}=\frac{m_{\mathrm{g}}}{N_{\text{nhãn}}},\quad
@@ -169,7 +169,7 @@ Với \(N_{\mathrm{cặp}}\) cặp ảnh, mật độ dự đoán là số dự 
 \label{eq:prediction-density-area}
 \end{equation}
 
-Khi từng vùng chuẩn đã được liên kết với một sự kiện, gọi \(\mathcal{E}\) là tập sự kiện trong phạm vi đánh giá, \(G_e\) là tập vùng nhãn của sự kiện \(e\) và \(G^+\) là tập vùng có ít nhất một liên kết hợp lệ. Độ phủ cấp sự kiện, được bộ chấm ghi là Recall cấp sự kiện, yêu cầu phủ đủ các vùng của một sự kiện.
+Khi từng vùng chú thích đã được liên kết với một sự kiện, gọi \(\mathcal{E}\) là tập sự kiện trong phạm vi đánh giá, \(G_e\) là tập vùng chú thích của sự kiện \(e\) và \(G^+\) là tập vùng có ít nhất một liên kết hợp lệ. Độ phủ cấp sự kiện, được bộ chấm ghi là Recall cấp sự kiện, yêu cầu phủ đủ các vùng của một sự kiện.
 
 \begin{equation}
 \operatorname{Coverage}_{\text{sự kiện}}=

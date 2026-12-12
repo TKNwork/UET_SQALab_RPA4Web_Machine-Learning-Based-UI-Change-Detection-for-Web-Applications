@@ -35,7 +35,7 @@ Bảng~\ref{tab:assignment-config} ghi các giá trị từ cấu hình \texttt{
 Trong Geometry, hai đầu chỉ được ghép trực tiếp nếu cùng cấp OCR. Cặp OCR duy nhất qua kiểm tra kích thước và độ tin cậy được khóa trước khi tính ma trận. Trong Content, chữ trùng chỉ làm giảm chi phí và cặp khác cấp OCR chịu một chi phí bổ sung. Sau khi giải ma trận, hệ thống đánh dấu cặp thiếu chắc chắn khi \(\Delta_{ij}\) nhỏ hơn ngưỡng tương ứng.
 
 \section{Tham số theo các bước xử lý}
-Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác định giá trị. “Mặc định” là giá trị trong mã hoặc cấu hình đã lưu. Hồ sơ chưa xác định được quy trình chọn trên dev cho các ngưỡng được ghi là mặc định.
+Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác định giá trị. “Mặc định” là giá trị trong mã hoặc cấu hình đã lưu. Hồ sơ chưa xác định được quy trình chọn trên tập phát triển cho các ngưỡng được ghi là mặc định.
 
 \begin{table}[htbp]
   \centering
@@ -71,7 +71,7 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
     \textbf{Tham số} & \textbf{Giá trị} & \textbf{Mục} & \textbf{Nguồn chọn}\\
     \midrule
     IoU gom trùng hộp đại diện & 0,70 & \ref{sec:param-normalization} & Mặc định đối sánh \\
-    Tương đồng chuỗi dùng khi gom trùng và lập danh sách mốc & 0,92 & \ref{sec:param-normalization} & Giữ mốc, ba mức cho cùng điểm trên dev \\
+    Tương đồng chuỗi dùng khi gom trùng và lập danh sách mốc & 0,92 & \ref{sec:param-normalization} & Giữ mốc, ba mức cho cùng điểm trên tập phát triển \\
     Tỷ lệ chứa khi tách quan hệ cha con khỏi gom trùng & \(85\%\) & \ref{sec:param-normalization} & Mặc định đối sánh \\
     Mốc OCR, độ dài và confidence & \(\ge3\) ký tự; \(\ge0{,}50\) nếu có & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
     Mốc OCR, tỷ số kích thước & \(\le6\) & \ref{sec:param-geometry-match} & Mặc định đối sánh \\
@@ -101,10 +101,10 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
     Nhóm Geometry, khoảng hở hộp và dung sai vectơ & 64 px; lớn hơn giữa 12 px và \(25\%\) độ dịch lớn nhất & \ref{sec:param-geometry-region} & Mặc định nhóm \\
     Content, đổi cường độ và tỷ lệ pixel đổi & \(>30\); \(\ge0{,}025\) & \ref{sec:param-content-region} & Mặc định Content \\
     Nhóm Content, khoảng hở và sai khác chuyển động & 32 px; 24 px & \ref{sec:param-content-region} & Mặc định Content \\
-    Visibility Image/Regions, đệm tìm crop ngang/dọc & \(\pm80/\pm180\) px & \ref{sec:param-visibility} & Mặc định vùng tìm \\
-    Visibility Image V2, ngưỡng giữ vùng ảnh mới và loại baseline còn thấy & \(<0{,}25\); \(\ge0{,}85\) & \ref{sec:param-visibility} & 0,25 do chọn trên 75 cặp dev cũ; 0,85 mặc định \\
+    Visibility Image/Regions, đệm tìm vùng ảnh cắt ngang/dọc & \(\pm80/\pm180\) px & \ref{sec:param-visibility} & Mặc định vùng tìm \\
+    Visibility Image V2, ngưỡng giữ vùng ảnh mới và loại baseline còn thấy & \(<0{,}25\); \(\ge0{,}85\) & \ref{sec:param-visibility} & 0,25 do chọn trên 75 cặp phát triển cũ; 0,85 mặc định \\
     Visibility Regions, sai khác RGB & \(>20\) & \ref{sec:param-visibility} & Mặc định tạo ứng viên \\
-    Visibility Regions, kernel đóng hình thái và ngưỡng tương đồng crop & \(9\times5\); \(<0{,}65\) & \ref{sec:param-visibility} & Chọn trên 75 cặp dev cũ \\
+    Visibility Regions, kernel đóng hình thái và ngưỡng tương đồng vùng ảnh cắt & \(9\times5\); \(<0{,}65\) & \ref{sec:param-visibility} & Chọn trên 75 cặp phát triển cũ \\
     Visibility Regions, tối thiểu pixel và chiều mỗi cạnh & 8 pixel; 3 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
     Visibility Regions, diện tích tối đa và nới mỗi biên & \(35\%\) ảnh; 2 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
     IoU hoặc CCR của phép chấm vùng & \(\ge0{,}30\) hoặc \(\ge0{,}50\) & \ref{sec:param-eval} & Giao thức đánh giá, giữ để đối chiếu lịch sử \\
@@ -117,11 +117,11 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
 
 Pixelmatch 7.2.0 dùng ngưỡng sai khác màu 0,20 và loại điểm ảnh được xác định là khử răng cưa. Mặt nạ nhị phân được đóng hình thái với phần tử cấu trúc chữ nhật, sau đó tách các thành phần liên thông 8 hướng. Mỗi thành phần đạt số pixel tối thiểu trở thành một hộp giới hạn. Kích thước hai ảnh phải trùng nhau. Bộ chạy báo lỗi khi cặp ảnh không đạt điều kiện này.
 
-Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên dev, gồm 34 cặp Geometry dev trong Dataset~1 và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi chấm test.
+Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên tập phát triển, gồm 34 cặp phát triển Geometry trong Dataset~1 và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi chấm tập kiểm tra.
 
 \begin{table}[htbp]
   \centering
-  \caption[Hiệu chỉnh đối chứng Pixelmatch]{F1 trung bình theo ba nhánh trên dev khi hiệu chỉnh bước gom vùng Pixelmatch (\%).}
+  \caption[Hiệu chỉnh đối chứng Pixelmatch]{F1 trung bình theo ba nhánh trên tập phát triển khi hiệu chỉnh bước gom vùng Pixelmatch (\%).}
   \label{tab:pixelmatch-calibration}
   \small
   \begin{tabularx}{.85\linewidth}{@{}Xrrr@{}}
@@ -140,18 +140,18 @@ Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của b
 
 Khảo sát Content dùng toàn bộ 500 cặp đầu có đầu ra nhận diện lưu sẵn. Quy tắc chính IoU hoặc CCR phủ 93/122 vùng (76,23\%, KTC 95\% 64,96--87,42\%). Phép kiểm tra độ nhạy giữ nguyên các dự đoán và chấp nhận thêm hộp bao nằm hoàn toàn trong vùng chú thích. Khi đó, độ phủ là 94/122 (77,05\%, KTC 95\% 65,87--88,00\%).
 
-Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap theo website đã chuẩn hóa. Test chung gồm 382 cặp trên 66 website. Tập con Visibility gồm 312 cặp trên 57 website sau khi loại các website từng tham gia chọn cấu hình.
+Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap theo website đã chuẩn hóa. Tập kiểm tra chung gồm 382 cặp trên 66 website. Tập con Visibility gồm 312 cặp trên 57 website sau khi loại các website từng tham gia chọn cấu hình.
 
 \begin{table}[htbp]
   \centering
-  \caption{Khoảng tin cậy 95\% của các phép chấm Content và Visibility trên test (\%).}
+  \caption{Khoảng tin cậy 95\% của các phép chấm Content và Visibility trên tập kiểm tra (\%).}
   \label{tab:content-visibility-intervals}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
     \toprule
     \textbf{Nhánh và cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
     \midrule
-    \multicolumn{5}{@{}l}{\textbf{Test chung (382 cặp)}} \\
+    \multicolumn{5}{@{}l}{\textbf{Tập kiểm tra chung (382 cặp)}} \\
     Content, đối sánh OCR & 63,71--89,61 & 9,48--18,90 & 60,42--87,14 & 16,64--30,46 \\
     Content, Pixelmatch & 73,42--93,02 & 1,66--3,65 & 72,16--92,52 & 3,26--7,00 \\
     Visibility, Baseline & 23,91--46,00 & 4,47--8,49 & 21,99--41,49 & 7,69--13,50 \\
@@ -195,6 +195,8 @@ Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ 
     Hộp giới hạn (\textit{bounding box}) & Hộp chữ nhật bao phần tử hoặc vùng thay đổi trên một ảnh. \\
     Hộp bao \(U\) (\textit{enclosing box}) & Hộp chữ nhật nhỏ nhất chứa các hộp cần xét, chẳng hạn vị trí trước và sau của nút trong Hình~\ref{fig:britannica-doi-sanh}. \\
     Geometry, Content, Visibility & Thay đổi hình học, nội dung văn bản và trạng thái hiển thị. \\
+    Ảnh chuẩn, ảnh kiểm thử & Hai ảnh của cùng trang Web, lần lượt trước và sau thay đổi. \\
+    Tập phát triển, tập kiểm tra & Hai phần dữ liệu dùng cho chọn cấu hình và đánh giá. Các thuật ngữ tương ứng trong hồ sơ là \textit{dev} và \textit{test}. \\
     Độ phủ vùng (\textit{coverage}) & Tỷ lệ vùng chú thích có ít nhất một liên kết hợp lệ. \\
     Precision, Recall, F1 & Các độ đo tính từ kết quả ghép một--một trong giao thức định vị. \\
     \(G_0,G_1\) và \(C,B,T\) & Hai vùng chú thích của một lần dịch chuyển, và ba hộp khung, nút, nhãn trong ví dụ Britannica. \\
@@ -203,7 +205,7 @@ Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ 
   \end{tabularx}
 \end{table}
 
-Tỷ lệ định vị trong các bảng đánh giá chính được trình bày đến hai chữ số thập phân. Chỉ số trích từ nhật ký xác thực PixelWeb dùng độ phân giải của số đã in trong nhật ký.
+Precision, Recall, F1 và độ phủ dùng hai chữ số thập phân. mAP dùng một chữ số thập phân theo nhật ký PixelWeb. Hai số 89,10\% và 74,80\% chỉ bổ sung số 0 cuối để thống nhất cách trình bày. Thời gian theo giây hoặc mili giây dùng ba chữ số thập phân. Mức giảm thời gian được tính trước khi làm tròn các số hiển thị.
 
 \chapter{Kết quả bổ trợ}
 
@@ -240,7 +242,7 @@ Bảng~\ref{tab:5-4} trích dòng xác thực \path{pixelweb_ui_v26/weights/best
     \toprule
     \textbf{Precision} & \textbf{Recall} & \textbf{\(\mathrm{mAP}_{50}\)} & \textbf{\(\mathrm{mAP}_{50:95}\)} \\
     \midrule
-    89,1\% & 74,8\% & 80,0\% & 72,9\% \\
+    89,10\% & 74,80\% & 80,0\% & 72,9\% \\
     \bottomrule
   \end{tabularx}
 \end{table}
