@@ -140,6 +140,17 @@ Trong thư mục báo cáo, chạy XeLaTeX, Biber rồi XeLaTeX hai lần để 
 
 ## Biểu đồ Precision và Recall
 
-Hình 5.6 dùng bốn điểm từ các cấu hình cố định trên test chung gồm 382 cặp. Hình A.1 dùng bốn ngưỡng tương đồng đã lưu cho Regions trên 75 cặp phát triển gốc. Hai hình dùng các tệp kết quả đã lưu và có phạm vi đánh giá riêng.
+Biểu đồ đối chiếu ở Mục 5.2.1 dùng bốn điểm từ các cấu hình cố định trên test chung gồm 382 cặp. Hình A.1 dùng bốn ngưỡng tương đồng đã lưu cho Regions trên 75 cặp phát triển gốc. Hai hình dùng các tệp kết quả đã lưu và có phạm vi đánh giá riêng.
 
     python tools/build_paper_precision_recall_figure.py docs/pixelmatch-baseline-results.json KLTN_Thay_doi_giao_dien_Web/figures/content-visibility-pr-points.tex --regions-dev artifacts/visibility_research_v3/ablation_dev.csv KLTN_Thay_doi_giao_dien_Web/figures/regions-pr-dev.tex
+
+
+## Hình đối chiếu mẫu 043 và chi phí giải gán
+
+Bốn cấu hình dùng cùng cặp ảnh và cùng vùng cắt trên Dataset 1. [Hộp đã trích và SHA-256 nguồn](paper-metrics/visibility-comparison-043.json) lưu các đầu ra từ bộ chấm Baseline, Image V2 và Regions. [Mặt nạ Pixelmatch](paper-metrics/pixelmatch-mask-043.png) được nhóm bằng phần tử cấu trúc 15 × 9 và giữ thành phần liên thông 8 hướng có ít nhất 128 pixel, theo cấu hình đã chốt trong hồ sơ Pixelmatch. Hộp Pixelmatch được chiếu vào cả hai ảnh vì bản đồ sai khác không gán phía.
+
+    python tools/build_visibility_comparison_043.py --repo . --evidence docs/paper-metrics/visibility-comparison-043.json --output KLTN_Thay_doi_giao_dien_Web/figures/visibility-comparison-043.png
+
+[Nhật ký giải gán](geometry-assignment-timing.json) lưu kích thước ma trận và thời gian giải lại theo từng mẫu. Biểu đồ dùng thang log cho các thời gian dương và báo số mẫu bằng 0 riêng. Dữ liệu đo thời gian chưa gắn nhãn đúng sai cho các cặp phần tử.
+
+    python tools/build_geometry_solver_plot.py docs/geometry-assignment-timing.json KLTN_Thay_doi_giao_dien_Web/figures/geometry-solver-cost.tex

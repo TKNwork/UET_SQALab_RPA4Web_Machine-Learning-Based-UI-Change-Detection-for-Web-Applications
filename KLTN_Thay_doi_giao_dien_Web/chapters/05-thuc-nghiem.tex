@@ -38,7 +38,7 @@ Hình~\ref{fig:vi-du-du-lieu-kiem-thu} minh họa ba loại thay đổi được
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth,keepaspectratio]{figures/vi-du-du-lieu-kiem-thu.png}
-  \caption{Các vùng cắt từ Dataset 1 ở mẫu 355 (hình học), 047 (nội dung) và 267 (hiển thị). Khung nét đứt đánh dấu vùng chú thích, gồm hai vị trí của cùng tiêu đề ở mẫu 355.}
+  \caption[Mẫu minh họa từ Dataset 1]{Các vùng cắt từ Dataset 1 ở mẫu 355 (hình học), 047 (nội dung) và 267 (hiển thị). Khung nét đứt đánh dấu vùng chú thích, gồm hai vị trí của cùng tiêu đề ở mẫu 355.}
   \label{fig:vi-du-du-lieu-kiem-thu}
 \end{figure}
 
@@ -68,7 +68,21 @@ Kết quả Geometry lấy từ hồ sơ lịch sử. Với Content và Visibili
 
 \subsubsection*{Thay đổi hình học}
 
-Trong lượt đánh giá lịch sử trên 131 cặp có nhãn Geometry của Dataset~1, cấu hình edges8 với union\_support phủ 220/270 vùng chú thích (81,48\%) \cite{geometryhistoryfirst}. Hồ sơ lưu số tổng hợp. Chỉ số này đo tỷ lệ vùng chú thích được định vị theo giao thức ở Mục~\ref{sec:param-eval}.
+Trong lượt đánh giá lịch sử trên 131 cặp có nhãn Geometry của Dataset~1, cấu hình edges8 với union\_support phủ 220/270 vùng chú thích (81,48\%) \cite{geometryhistoryfirst}. Hồ sơ lưu số tổng hợp, được tóm tắt ở Bảng~\ref{tab:geometry-historical}. Chỉ số này đo tỷ lệ vùng chú thích được định vị theo giao thức ở Mục~\ref{sec:param-eval}.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Kết quả Geometry lịch sử trên Dataset 1]{Kết quả Geometry lịch sử trên Dataset~1 theo cấu hình edges8 và giao thức union\_support.}
+  \label{tab:geometry-historical}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{Cặp ảnh} & \textbf{Vùng chú thích} & \textbf{Vùng được phủ} & \textbf{Độ phủ} \\
+    \midrule
+    edges8 và union\_support & 131 & 270 & 220 & 81,48\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \subsubsection*{Thay đổi nội dung văn bản}
 
@@ -104,7 +118,7 @@ Hình~\ref{fig:visibility-001} cho ví dụ Regions định vị đúng dòng ch
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{figures/vi-du-visibility-038.png}
-  \caption{Mẫu Visibility 038. Ứng viên bao nút “Shop iPhone” đổi kiểu hiển thị, tách khỏi nhãn chuẩn tại biểu tượng Apple.}
+  \caption[Mẫu Visibility 038]{Mẫu Visibility 038. Ứng viên bao nút “Shop iPhone” đổi kiểu hiển thị, tách khỏi nhãn chuẩn tại biểu tượng Apple.}
   \label{fig:visibility-038}
 \end{figure}
 
@@ -142,7 +156,7 @@ Phạm vi tập kiểm tra chung gồm 382 cặp, trong đó có 70 cặp thuộ
 
 \begin{table}[htbp]
   \centering
-  \caption{Định vị Visibility trên 312 cặp kiểm tra thuộc website ngoài hai tập chọn cấu hình gốc.}
+  \caption[Kết quả Visibility trên 312 cặp]{Định vị Visibility trên 312 cặp kiểm tra thuộc website ngoài hai tập chọn cấu hình gốc.}
   \label{tab:visibility-common-test}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
@@ -152,6 +166,7 @@ Phạm vi tập kiểm tra chung gồm 382 cặp, trong đó có 70 cặp thuộ
     Baseline & 1.043 & 35,24\% & 6,71\% & 33,33\% & 11,17\% \\
     Image V2 & 750 & 40,95\% & 10,53\% & 37,62\% & 16,46\% \\
     Regions & 1.219 & 73,33\% & 12,14\% & 70,48\% & 20,71\% \\
+    Pixelmatch & 2.444 & 73,33\% & 5,61\% & 65,24\% & 10,32\% \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -189,6 +204,15 @@ Hình~\ref{fig:content-visibility-pr-points} đặt các giá trị Precision v�
   \input{figures/content-visibility-pr-points.tex}
   \caption[Precision và Recall trên 382 cặp kiểm tra]{Các điểm Precision và Recall của Content và Visibility trên 382 cặp kiểm tra của Dataset~1. Hình dùng dự đoán đã lưu và luật ghép một--một, với mỗi cấu hình được chấm tại một bộ ngưỡng.}
   \label{fig:content-visibility-pr-points}
+\end{figure}
+
+Hình~\ref{fig:visibility-comparison-043} so sánh bốn cấu hình trên mẫu 043, với cùng vùng cắt ở mỗi ảnh. Baseline và Image V2 giữ một hộp quanh chữ \textit{Vision} ở ảnh chuẩn. Pixelmatch gom chữ này cùng nội dung kế bên vào một hộp rộng, còn Regions loại ứng viên ở bước lọc tương đồng. Chương~\ref{chap:phan-tich-loi} phân tích dấu vết xử lý của Regions trên mẫu này.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/visibility-comparison-043.png}
+  \caption[Đối chiếu Visibility trên mẫu 043]{Đối chiếu Pixelmatch, Baseline, Image V2 và Regions trên cùng cặp ảnh của mẫu 043. Pixelmatch tạo hộp từ bản đồ sai khác chung, nên hộp của cấu hình này được chiếu lên cả hai ảnh.}
+  \label{fig:visibility-comparison-043}
 \end{figure}
 
 \subsubsection*{Độ phủ cấp sự kiện và kích thước dự đoán}
@@ -283,6 +307,15 @@ Phép đo riêng dùng 97 cặp từ Dataset~1 trong tập con đo thời gian, 
 \end{table}
 
 Cặp 276 có ma trận 178 hàng và 77 cạnh được giải lại. Riêng các lần giải lại của cặp này mất 382,581 ms ở lượt đo trong bảng và 430,372 ms ở lượt lặp. Lượt lặp có cùng kích thước ma trận và số cạnh được giải lại trên tất cả 97 cặp. Tỷ lệ thời gian giải lại trên tổng thời gian suy luận trong lượt lặp là 2,19\%. Kết quả cho thấy chi phí ở một số cặp nhiều phần tử có thể lớn hơn đáng kể so với trung vị.
+
+Hình~\ref{fig:geometry-solver-cost} cho thấy thời gian giải lại thay đổi theo kích thước bài toán. Các điểm dùng phép đo trên đầu vào đã lưu. Hình mô tả chi phí tính toán khi đánh giá độ ổn định của cặp ghép.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/geometry-solver-cost.tex}
+  \caption[Chi phí giải lại phép gán Geometry]{Thời gian giải lại phép gán theo số hàng của ma trận mở rộng trên tập con đo thời gian của Dataset~1. Trục thời gian dùng thang log.}
+  \label{fig:geometry-solver-cost}
+\end{figure}
 
 \section{Tóm tắt kết quả thực nghiệm}
 

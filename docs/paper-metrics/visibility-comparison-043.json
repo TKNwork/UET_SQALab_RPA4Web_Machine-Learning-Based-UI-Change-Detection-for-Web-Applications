@@ -1,0 +1,176 @@
+{
+  "sample": "043_apple_com",
+  "ground_truth": {
+    "side": "before",
+    "box": [
+      653,
+      86,
+      686,
+      96
+    ]
+  },
+  "methods": {
+    "Baseline": [
+      {
+        "side": "before",
+        "box": [
+          652.0,
+          87.0,
+          686.0,
+          96.0
+        ]
+      }
+    ],
+    "Image V2": [
+      {
+        "side": "before",
+        "box": [
+          652.0,
+          87.0,
+          686.0,
+          96.0
+        ]
+      }
+    ],
+    "Regions": [],
+    "Pixelmatch": [
+      {
+        "side": "both",
+        "box": [
+          1191,
+          84,
+          1208,
+          98
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          329,
+          87,
+          361,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          393,
+          87,
+          422,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          451,
+          87,
+          486,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          511,
+          87,
+          562,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          583,
+          87,
+          637,
+          95
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          653,
+          87,
+          765,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          783,
+          87,
+          863,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          885,
+          87,
+          976,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          1001,
+          87,
+          1079,
+          96
+        ]
+      },
+      {
+        "side": "both",
+        "box": [
+          1108,
+          87,
+          1158,
+          97
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "Baseline": {
+      "file": "artifacts/visibility_baseline/scores.jsonl",
+      "sha256": "ba29d44a51f0f323390946706053bb0443e96c66dd0bb85be64a009dd77f2c36",
+      "matches": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "Image V2": {
+      "file": "artifacts/visibility_image_v2/scores_strict.json",
+      "sha256": "63db4a9a89e500aef1495a1c5af62b5f63b0ed5e43c4495f63242eebefff2be7",
+      "matches": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "Regions": {
+      "file": "artifacts/visibility_research_v3/scores.json",
+      "sha256": "101dd09e5ea94eb83b9afa5c00683145a03a8e6bddb15f6e4c37134a0599b96f",
+      "matches": []
+    },
+    "Pixelmatch": {
+      "file": "docs/paper-metrics/pixelmatch-mask-043.png",
+      "sha256": "3c027695371dbee48421d93dc410f1e629e7914b311fab8bb519818872279579",
+      "kernel": [
+        15,
+        9
+      ],
+      "min_component_pixels": 128
+    },
+    "baseline.png": "f7ef3a2b635333e95c46c082924f58892ae476cf7d945ca4f370c5d10cba2179",
+    "inject.png": "bfcb1c11fdcfe2472383f614b0493ba1811002353fcd90263d5a8179e4e3f322"
+  }
+}
