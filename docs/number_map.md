@@ -31,6 +31,7 @@ Phép kiểm tra Geometry đối chiếu số tổng hợp trong hồ sơ E01 v�
 | 49 và 48 hộp; 2,6497 và 0,7706 | Số hộp lần lượt sau WBF và sau chọn đại diện. Hai giá trị Δ thuộc hai cấu hình trên mẫu 031. | [Dấu vết nhận diện và đối sánh](chapter4-pipeline-evidence.md), [kiểm tra ma trận gán](britannica-assignment-audit.json). |
 | 15/29, 14/29 và các số ở Bảng 6.1 | Lấy số theo loại nhánh, đơn vị, kết quả và dấu hiệu trong CSV. | [CSV chẩn đoán](paper-f01-cases.csv). |
 | 24/24, 21/24 và các nhóm đối chứng | Phép thử sau nhận diện trên cặp tổng hợp trong Phụ lục B.2. | [Kết quả theo cặp](mixed-change-results.json). |
+| Bảng B.3 (ablation Geometry) | Phân tích thành phần hồi cứu trên 97 cặp kiểm tra `geometry_first`. | [Kết quả ablation](geometry-ablation-results.json). |
 
 Tham số của phép chấm và thuật toán thuộc các bảng Phụ lục A. Mức tin cậy 95%, hai phân vị bootstrap, giới hạn trục hình và ví dụ 1/2 ở Chương 3 là thiết lập hoặc số minh họa.
 

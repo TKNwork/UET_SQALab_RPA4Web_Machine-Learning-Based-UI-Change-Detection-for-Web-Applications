@@ -207,6 +207,31 @@ def audit_error_breakdown(repo, chapters):
     print(f"tab:nguyen-nhan-loi + tab:nguyen-nhan-bo-sung: {len(evidence)} reviewed cases and nine sampling denominators verified")
 
 
+def audit_geometry_ablation(repo, chapters):
+    appendix=(chapters/"appendix-assignment-config.tex").read_text(encoding="utf-8")
+    table=appendix.split(r"\label{tab:geometry-ablation-test}",1)[1].split(r"\end{table}",1)[0]
+    ablation=load(repo,"geometry-ablation-results.json")["test"]
+    variants=(
+        "full","no_region_group","no_ocr_lock_shift","no_container",
+        "no_anchor","no_duplicate","perception:no_wbf","perception:yolo_ocr","perception:yolo",
+    )
+    rows=re.findall(r" & (\d+,\d+\\%) & (\d+,\d+\\%) & (\d+,\d+\\%) & (\d+,\d+\\%) & (\d+,\d+) \\\\",table)
+    if len(rows)!=len(variants):
+        raise ValueError("Expected nine rows in tab:geometry-ablation-test")
+    for row,key in zip(rows,variants,strict=True):
+        m=ablation[key]
+        expected=(
+            percent(m["coverage"])+r"\%",
+            percent(m["precision"])+r"\%",
+            percent(m["recall"])+r"\%",
+            percent(m["f1"])+r"\%",
+            f"{m['predictions_per_pair']:.2f}".replace(".",","),
+        )
+        if row!=expected:
+            raise ValueError(f"tab:geometry-ablation-test mismatch for {key}: {row} != {expected}")
+    print(f"tab:geometry-ablation-test: {len(variants)} variants verified")
+
+
 
 def verify_inventory(repo, chapters):
     """Match observed percentages and printed ratios to the sources for each chapter."""
@@ -273,6 +298,15 @@ def verify_inventory(repo, chapters):
         controls=[r for r in mixed if r["condition"] == condition]
         examples.add(f"{sum(r[key] for r in controls)}/{len(controls)}")
 
+    ablation=load(repo,"geometry-ablation-results.json")["test"]
+    ablation_tokens={
+        token
+        for m in ablation.values()
+        for token in (
+            pct(m["coverage"]), pct(m["precision"]), pct(m["recall"]), pct(m["f1"]),
+            f"{m['covered']}/{m['regions']}",
+        )
+    }
     configuration={"2%","15%","25%","35%","80%","85%","40/64"}
     allowed={
         "03-kien-thuc-nen-tang.tex":{"1/2"},  # One match for two annotated regions in the example
@@ -281,7 +315,7 @@ def verify_inventory(repo, chapters):
         "06-phan-tich-loi.tex":diagnostic,
         "07-ket-luan.tex":measures,
         "tom-tat.tex":measures,
-        "appendix-assignment-config.tex":measures|detector|examples|configuration|{"8%","13%","90%","10%","95%"},
+        "appendix-assignment-config.tex":measures|detector|examples|configuration|ablation_tokens|{"8%","13%","90%","10%","95%"},
     }
     for name, values in read_inventory(chapters):
         unexpected=set(values)-allowed.get(name,set())
@@ -315,6 +349,7 @@ if __name__ == "__main__":
     main(args.repo, chapters)
     audit_tables(args.repo, chapters)
     audit_error_breakdown(args.repo, chapters)
+    audit_geometry_ablation(args.repo, chapters)
     verify_inventory(args.repo, chapters)
     if args.inventory:
         inventory(chapters)

@@ -272,3 +272,32 @@ YOLO26m đạt \textbf{80,0\% \(\mathrm{mAP}_{50}\)} và \textbf{72,9\% \(\mathr
 \end{table}
 
 Nhãn đã đổi chữ không được khóa làm mốc OCR ở cả 24 ca. Ba ca Content bỏ sót đều dịch 260 px và không có dòng chữ thứ hai trong nút. Trong 21 ca quan sát được cả hai loại thay đổi, có 10 ca mà cùng một cặp nhãn sinh một bản ghi mang cả hai loại. Các ca còn lại có tín hiệu Geometry ở nút và tín hiệu Content ở nhãn. Hai nhóm kiểm soát xác nhận Geometry nhận đủ 8/8 nút chỉ dịch chuyển và Content nhận đủ 6/6 nhãn đổi chữ khi khung nút đứng yên.
+
+\section{Phân tích thành phần và chỉ số Geometry hồi cứu trên Dataset 1}
+\label{sec:geometry-ablation-appendix}
+
+Để bổ sung chỉ số Precision, Recall, F1 cho nhánh Geometry và đánh giá vai trò của từng thành phần, hồ sơ \path{docs/geometry-ablation-results.json} chạy lại phép gán và khâu nhận diện trên 97 cặp kiểm tra (190 vùng chú thích) thuộc tập \texttt{geometry\_first} chia theo website. Đây là phép đối chiếu hồi cứu từ đầu vào và quy tắc chấm thống nhất (\path{evaluate.py}), tách biệt với kết quả Geometry lịch sử 220/270 (81,48\%) trong Chương~5 vốn chỉ lưu độ phủ tổng hợp.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Phân tích thành phần Geometry trên 97 cặp kiểm tra]{Kết quả phân tích thành phần (ablation) và chỉ số ghép một--một cho Geometry trên 97 cặp kiểm tra (190 vùng) thuộc tập \texttt{geometry\_first} của Dataset~1.}
+  \label{tab:geometry-ablation-test}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    \textbf{Biến thể cấu hình} & \textbf{Độ phủ} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Hộp/cặp} \\
+    \midrule
+    Đầy đủ (YOLO + OCR + OpenCV + WBF) & 56,32\% & 8,48\% & 50,00\% & 14,50\% & 11,55 \\
+    Bỏ gom vùng (\texttt{no\_region\_group}) & 50,00\% & 9,49\% & 39,47\% & 15,31\% & 8,14 \\
+    Bỏ khóa mốc OCR (\texttt{no\_ocr\_lock\_shift}) & 56,84\% & 8,98\% & 50,53\% & 15,25\% & 11,02 \\
+    Bỏ hộp chứa (\texttt{no\_container}) & 55,79\% & 8,47\% & 49,47\% & 14,46\% & 11,44 \\
+    Bỏ toàn bộ neo OCR (\texttt{no\_anchor}) & 56,32\% & 8,97\% & 50,00\% & 15,21\% & 10,92 \\
+    Bỏ gom trùng (\texttt{no\_duplicate}) & 56,32\% & 8,48\% & 50,00\% & 14,50\% & 11,55 \\
+    Bỏ WBF (\texttt{perception:no\_wbf}) & 56,32\% & 8,47\% & 50,00\% & 14,49\% & 11,56 \\
+    Chỉ YOLO + OCR (bỏ OpenCV) & 41,05\% & 7,54\% & 34,74\% & 12,39\% & 9,02 \\
+    Chỉ YOLO (\texttt{perception:yolo}) & 2,11\% & 12,90\% & 2,11\% & 3,62\% & 0,32 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:geometry-ablation-test} cho thấy nguồn hộp bổ trợ từ OpenCV đóng vai trò quyết định đối với độ phủ Geometry: khi bỏ OpenCV (chỉ giữ YOLO + OCR), độ phủ giảm từ 56,32\% xuống 41,05\% (78/190 vùng), còn khi chỉ dùng YOLO thì độ phủ chỉ đạt 2,11\% (4/190 vùng). Cơ chế gom vùng giúp tăng độ phủ từ 50,00\% lên 56,32\% và Recall từ 39,47\% lên 50,00\%, đổi lại làm tăng số hộp trung bình mỗi cặp từ 8,14 lên 11,55. Ngược lại, bỏ khóa mốc OCR hoặc bỏ neo OCR trên lượt chạy lại này làm giảm nhẹ số hộp dự đoán và cho F1 nhỉnh hơn cấu hình đầy đủ (15,25\% và 15,21\% so với 14,50\%). Các chỉ số Precision, Recall và F1 của lượt Geometry lịch sử (220/270) hiện vẫn chưa tính được do thiếu đầu ra dự đoán theo từng cặp.
