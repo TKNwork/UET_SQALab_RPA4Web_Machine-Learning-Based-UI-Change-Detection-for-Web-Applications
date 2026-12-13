@@ -184,23 +184,27 @@ def audit_tables(repo, chapters):
 
 def audit_error_breakdown(repo, chapters):
     chapter=(chapters/"06-phan-tich-loi.tex").read_text(encoding="utf-8")
-    table=chapter.split(r"\label{tab:nguyen-nhan-loi}",1)[1].split(r"\end{table}",1)[0]
-    blocks=re.split(r"(?m)^\s*\\multicolumn\{5\}",table)[1:]
-    groups=(("geometry_cached","missed"),("content","missed"),("visibility","missed"),("visibility","unmatched"))
     with (repo/"docs/paper-f01-cause-labels.csv").open(encoding="utf-8-sig",newline="") as stream:
         evidence=list(csv.DictReader(stream))
-    if len(blocks)!=len(groups):
-        raise ValueError("Expected four F01 evidence groups in Table 6.2")
-    for block,group in zip(blocks,groups,strict=True):
-        members=[row for row in evidence if (row["branch"],row["outcome"])==group]
-        counts=Counter(row["cause"] for row in members)
-        visual=Counter(row["cause"] for row in members if row["review_basis"].startswith("image_and_"))
-        expected=Counter((str(n),percent(n/len(members)),str(visual[cause]),str(n-visual[cause]))
-                         for cause,n in counts.items())
-        actual=Counter(re.findall(r" & (\d+) & (\d+,\d+) & (\d+) & (\d+) \\\\",block))
-        if expected!=actual:
-            raise ValueError(f"Table 6.2 disagrees with saved labels for {group}")
-    print(f"tab:nguyen-nhan-loi: {len(evidence)} reviewed cases and four sampling denominators verified")
+    tables=(
+        ("tab:nguyen-nhan-loi",(("geometry_cached","missed"),("content","missed"),("visibility","missed"),("visibility","unmatched"))),
+        ("tab:nguyen-nhan-bo-sung",(("geometry_cached","covered"),("geometry_cached","unmatched"),("content","covered"),("content","unmatched"),("visibility","matched"))),
+    )
+    for label,groups in tables:
+        table=chapter.split(rf"\label{{{label}}}",1)[1].split(r"\end{table}",1)[0]
+        blocks=re.split(r"(?m)^\s*\\multicolumn\{5\}",table)[1:]
+        if len(blocks)!=len(groups):
+            raise ValueError(f"Expected {len(groups)} F01 evidence groups in {label}")
+        for block,group in zip(blocks,groups,strict=True):
+            members=[row for row in evidence if (row["branch"],row["outcome"])==group]
+            counts=Counter(row["cause"] for row in members)
+            visual=Counter(row["cause"] for row in members if row["review_basis"].startswith("image_and_"))
+            expected=Counter((str(n),percent(n/len(members)),str(visual[cause]),str(n-visual[cause]))
+                             for cause,n in counts.items())
+            actual=Counter(re.findall(r" & (\d+) & (\d+,\d+) & (\d+) & (\d+) \\\\",block))
+            if expected!=actual:
+                raise ValueError(f"{label} disagrees with saved labels for {group}")
+    print(f"tab:nguyen-nhan-loi + tab:nguyen-nhan-bo-sung: {len(evidence)} reviewed cases and nine sampling denominators verified")
 
 
 

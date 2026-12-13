@@ -37,4 +37,4 @@ Tham số của phép chấm và thuật toán thuộc các bảng Phụ lục A
 Hình 2.2 giữ bản đồ sai khác từ hình gốc ở commit d9ad4ef. Mặt nạ Pixelmatch lưu của đợt đối chiếu mới có 13.054 điểm khác biệt, đều nằm trong hai vùng chú thích. Hồ sơ này chưa xác nhận số 13.753 và 97,44% của hình cũ, nên các số cũ đã được rút khỏi phần diễn giải. Con số mới chỉ dùng để đối chiếu nguồn.
 
 
-Ở Bảng 6.2, tỷ lệ cho từng dấu hiệu dùng mẫu số riêng của bốn nhóm trong [CSV đã gán nhãn](paper-f01-cause-labels.csv): 20 vùng Geometry bỏ sót, 29 vùng Content bỏ sót, 90 vùng Visibility bỏ sót và 9 hộp Visibility được chọn để minh họa. Không dùng các tỷ lệ này để suy rộng về lượt Geometry lịch sử hoặc toàn bộ hộp Visibility không được ghép.
+Ở Bảng 6.2 và Bảng 6.3, tỷ lệ cho từng dấu hiệu dùng mẫu số riêng của chín nhóm trong [CSV đã gán nhãn](paper-f01-cause-labels.csv) (259 ca, tối thiểu 20 ca đúng, 20 ca bỏ sót và 20 ca báo nhầm cho mỗi nhánh Geometry, Content và Visibility). Không dùng các tỷ lệ này để suy rộng về lượt Geometry lịch sử hoặc toàn bộ hộp dự đoán không được ghép.

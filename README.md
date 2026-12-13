@@ -73,6 +73,18 @@ Hướng dẫn input, output, lệnh chạy và giới hạn từng luồng: [WO
 
 Đánh giá baseline và ablation của báo cáo dùng [bộ chấm thống nhất và split theo website](docs/paper-evaluation.md).
 
+## Tái lập số liệu và gói bằng chứng báo cáo
+
+Từ checkout sạch (không cần tải dataset hoặc trọng số mô hình), có thể kiểm tra tính nhất quán giữa toàn bộ số liệu trong báo cáo LaTeX và hồ sơ bằng chứng đã lưu:
+
+```powershell
+python tools/check_numbers.py
+```
+
+- **Gói bằng chứng tối thiểu trong Git:** `splits/` (phân tập dev/test theo website), `docs/number_map.md` (ánh xạ số liệu Tóm tắt/Kết luận), `docs/paper-evaluation.md`, `docs/paper-metrics/`, `docs/x11-test-intervals.json`, `docs/pixelmatch-baseline-results.json`, `docs/content-reuse-evaluation.json`, `docs/offline-recognition-timing.json`, `docs/paper-f01-cases.csv` và `docs/paper-f01-cause-labels.csv`.
+- **Chạy lại bộ chấm thống nhất (`evaluate.py`):** cần tệp dự đoán và nhãn chuẩn theo định dạng mô tả tại [paper-evaluation.md](docs/paper-evaluation.md). Chạy kiểm thử đơn vị của bộ chấm bằng `python -m pytest -q tests/test_paper_evaluate.py` (khi đã cài `pytest`).
+- **Quyền phân phối và giới hạn tái lập:** Ảnh và nhãn `dataset1/` kế thừa từ nghiên cứu tiền nhiệm (`linh2026`), bộ dữ liệu và trọng số nhận diện (`yl26best.pt`) gắn với PixelWeb (`pixelweb2025`); quyền phân phối công khai từng nguồn cần đối chiếu điều khoản gốc trước khi phát hành. Kết quả Geometry lịch sử 220/270 (Bảng 5.2) hiện chỉ có số tổng hợp trong hồ sơ E01 (#1), chưa có đầu ra từng mẫu để tái hiện từ checkout sạch.
+
 ## Cấu hình đường dẫn
 
 ```powershell

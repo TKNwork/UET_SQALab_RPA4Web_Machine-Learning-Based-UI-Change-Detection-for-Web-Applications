@@ -51,7 +51,7 @@ Trong 29 vùng Content bị bỏ sót theo quy tắc IoU hoặc CCR, 15 vùng th
 \section{Nguyên nhân lỗi theo hồ sơ kiểm chứng}
 \label{sec:nguyen-nhan-loi}
 
-Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/paper-f01-cause-labels.csv}. Mỗi dòng là một vùng chú thích bị bỏ sót hoặc một hộp dự đoán không được ghép. Tỷ lệ lấy số ca chia cho tổng số ca trong từng nhóm. Cột “Ảnh và hồ sơ” ghi số ca đã xem ảnh trước và sau cùng dữ liệu OCR, dự đoán hoặc dấu vết xử lý. Cột “Chỉ hồ sơ” ghi số ca kiểm tra qua đầu ra và tập ứng viên đã lưu.
+Bảng~\ref{tab:nguyen-nhan-loi} và Bảng~\ref{tab:nguyen-nhan-bo-sung} tổng hợp 259 dòng của tệp \path{docs/paper-f01-cause-labels.csv}, gồm tối thiểu 20 ca đúng, 20 ca bỏ sót và 20 ca báo nhầm cho mỗi nhánh Geometry, Content và Visibility. Mỗi dòng là một vùng chú thích (đúng hoặc bỏ sót) hoặc một hộp dự đoán không được ghép (báo nhầm). Tỷ lệ lấy số ca chia cho tổng số ca trong từng nhóm. Cột “Ảnh và hồ sơ” ghi số ca đã xem ảnh trước và sau cùng dữ liệu OCR, dự đoán hoặc dấu vết xử lý. Cột “Chỉ hồ sơ” ghi số ca kiểm tra qua đầu ra và tập ứng viên đã lưu.
 
 \begin{table}[!htbp]
   \centering
@@ -90,14 +90,52 @@ Bảng~\ref{tab:nguyen-nhan-loi} tổng hợp 148 dòng của tệp \path{docs/p
     Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 12 & 13,33 & 1 & 11 \\
     Mất liên kết đạt ngưỡng sau khử trùng vùng & 2 & 2,22 & 2 & 0 \\
     \addlinespace
-    \multicolumn{5}{@{}l@{}}{\textbf{Visibility — 9 hộp dự đoán không được ghép, chọn minh họa}} \\
-    Hộp bao một phần của vùng thay đổi lớn hơn & 2 & 22,22 & 2 & 0 \\
-    Nội dung dịch chuyển khi thêm banner & 2 & 22,22 & 2 & 0 \\
-    Nội dung dịch chuyển khi ẩn banner & 1 & 11,11 & 1 & 0 \\
-    Nội dung dịch chuyển ngoài vùng Visibility & 1 & 11,11 & 1 & 0 \\
-    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 1 & 11,11 & 1 & 0 \\
-    Thay đổi kiểu hiển thị ngoài vùng Visibility & 1 & 11,11 & 1 & 0 \\
-    Thay đổi chữ ngoài vùng Visibility & 1 & 11,11 & 1 & 0 \\
+    \multicolumn{5}{@{}l@{}}{\textbf{Visibility — 20 hộp dự đoán không được ghép, xem ảnh và hồ sơ}} \\
+    Thay đổi chữ ngoài vùng Visibility & 4 & 20,00 & 4 & 0 \\
+    Thay đổi kiểu hiển thị ngoài vùng Visibility & 3 & 15,00 & 3 & 0 \\
+    Hộp bao một phần của vùng thay đổi lớn hơn & 3 & 15,00 & 3 & 0 \\
+    Nội dung dịch chuyển ngoài vùng Visibility & 3 & 15,00 & 3 & 0 \\
+    Nội dung dịch chuyển khi thêm banner & 2 & 10,00 & 2 & 0 \\
+    Vùng không đổi hoặc sai khác viền nhỏ ngoài nhãn & 2 & 10,00 & 2 & 0 \\
+    Có liên kết đạt ngưỡng, không được chọn khi ghép một--một & 1 & 5,00 & 1 & 0 \\
+    Nội dung dịch chuyển khi ẩn banner & 1 & 5,00 & 1 & 0 \\
+    Thay đổi hiển thị phụ ngoài hộp nhãn chính & 1 & 5,00 & 1 & 0 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Phân nhóm 100 ca bổ sung (đúng và báo nhầm) trên ảnh và hồ sơ kiểm chứng.}
+  \label{tab:nguyen-nhan-bo-sung}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.04}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+    \toprule
+    \textbf{Nguyên nhân hoặc dấu hiệu} & \textbf{Số ca} & \textbf{Tỷ lệ (\%)} & \textbf{Ảnh và hồ sơ} & \textbf{Chỉ hồ sơ} \\
+    \midrule
+    \multicolumn{5}{@{}l@{}}{\textbf{Geometry — 20 vùng định vị đúng xem ảnh và hồ sơ}} \\
+    Hộp bao đơn phủ vùng chú thích đạt ngưỡng & 18 & 90,00 & 18 & 0 \\
+    Hộp đơn dưới ngưỡng, được phủ qua hợp nhóm (union\_support) & 2 & 10,00 & 2 & 0 \\
+    \addlinespace
+    \multicolumn{5}{@{}l@{}}{\textbf{Geometry — 20 hộp dự đoán không được ghép xem ảnh và hồ sơ}} \\
+    Dự đoán ở phần tử dịch chuyển lân cận hoặc ngoài nhãn Geometry & 14 & 70,00 & 14 & 0 \\
+    Hộp trên thành phần con hoặc giao một phần nhãn dưới ngưỡng & 6 & 30,00 & 6 & 0 \\
+    \addlinespace
+    \multicolumn{5}{@{}l@{}}{\textbf{Content — 20 vùng định vị đúng xem ảnh và hồ sơ OCR}} \\
+    Hai chuỗi OCR khác nhau kèm sai khác điểm ảnh & 18 & 90,00 & 18 & 0 \\
+    Sai khác nhỏ về ký tự/dấu kèm đổi điểm ảnh & 2 & 10,00 & 2 & 0 \\
+    \addlinespace
+    \multicolumn{5}{@{}l@{}}{\textbf{Content — 20 hộp dự đoán không được ghép xem ảnh và hồ sơ OCR}} \\
+    Văn bản không đổi, nhiễu hoặc cắt dòng OCR & 10 & 50,00 & 10 & 0 \\
+    Xuất hiện, ẩn hoặc dịch chuyển ngoài nhánh Content làm đổi OCR & 6 & 30,00 & 6 & 0 \\
+    Chữ hoặc kiểu chữ đổi trên cặp không gắn nhãn Content & 3 & 15,00 & 3 & 0 \\
+    Bắt trúng thay đổi chữ nhưng hộp bao dưới ngưỡng & 1 & 5,00 & 1 & 0 \\
+    \addlinespace
+    \multicolumn{5}{@{}l@{}}{\textbf{Visibility — 20 vùng định vị đúng xem ảnh và hồ sơ}} \\
+    Phần tử biến mất, ứng viên ảnh chuẩn khớp một--một & 15 & 75,00 & 15 & 0 \\
+    Phần tử xuất hiện, ứng viên ảnh kiểm thử khớp một--một & 5 & 25,00 & 5 & 0 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -107,4 +145,4 @@ Nhóm Geometry gồm 20 vùng được chọn từ hồ sơ kiểm tra theo mẫ
 
 Nhóm Content gồm đủ 29 vùng bị bỏ sót theo giao thức IoU hoặc CCR của lượt dùng OCR từ hộp hợp nhất. Một số nhãn Content tương ứng với dịch chuyển giữ nguyên chữ, đổi kiểu hiển thị hoặc mất ảnh. Việc phân loại này mô tả nội dung quan sát được và giữ nguyên nhãn chuẩn khi tính độ phủ.
 
-Nhóm Visibility gồm đủ 90 vùng bị bỏ sót của cấu hình Regions, trong đó 14 vùng có đối chiếu ảnh và 76 vùng được kiểm tra qua hồ sơ. Với 54 vùng không có ứng viên đạt ngưỡng trong tập đã lưu, hồ sơ chưa cho biết hộp bị mất ở bước phát hiện sai khác, gom điểm ảnh hay lọc trước khi lưu. Nhóm 9 hộp không được ghép được chọn để minh họa từ 1.784 hộp. Tỷ lệ của nhóm này mô tả các ca đã xem. Các tỷ lệ trong Bảng~\ref{tab:nguyen-nhan-loi} phản ánh phạm vi lấy mẫu của từng nhóm.
+Nhóm Visibility gồm đủ 90 vùng bị bỏ sót của cấu hình Regions, trong đó 14 vùng có đối chiếu ảnh và 76 vùng được kiểm tra qua hồ sơ. Với 54 vùng không có ứng viên đạt ngưỡng trong tập đã lưu, hồ sơ chưa cho biết hộp bị mất ở bước phát hiện sai khác, gom điểm ảnh hay lọc trước khi lưu. Nhóm 20 hộp Visibility không được ghép được lấy mẫu trải đều trên 1.784 hộp báo nhầm, còn năm nhóm trong Bảng~\ref{tab:nguyen-nhan-bo-sung} (mỗi nhóm 20 ca) hoàn thiện đủ 20 ca đúng, 20 ca bỏ sót và 20 ca báo nhầm cho cả ba nhánh từ ảnh và dấu vết xử lý đã lưu. Các tỷ lệ trong hai bảng phản ánh phạm vi lấy mẫu của từng nhóm.
