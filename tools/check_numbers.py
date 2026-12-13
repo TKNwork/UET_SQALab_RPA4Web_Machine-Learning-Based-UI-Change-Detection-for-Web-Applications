@@ -298,10 +298,11 @@ def verify_inventory(repo, chapters):
         controls=[r for r in mixed if r["condition"] == condition]
         examples.add(f"{sum(r[key] for r in controls)}/{len(controls)}")
 
-    ablation=load(repo,"geometry-ablation-results.json")["test"]
+    ablation_data=load(repo,"geometry-ablation-results.json")
     ablation_tokens={
         token
-        for m in ablation.values()
+        for split_key in ("dev","test")
+        for m in ablation_data[split_key].values()
         for token in (
             pct(m["coverage"]), pct(m["precision"]), pct(m["recall"]), pct(m["f1"]),
             f"{m['covered']}/{m['regions']}",

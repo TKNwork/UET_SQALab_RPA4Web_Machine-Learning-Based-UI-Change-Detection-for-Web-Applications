@@ -181,6 +181,25 @@ Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ 
   \label{fig:regions-pr-dev}
 \end{figure}
 
+\section{Độ nhạy ngưỡng chấm và ngưỡng dịch chuyển Geometry}
+\label{sec:geometry-sensitivity-charts}
+
+Hình~\ref{fig:geometry-overlap-sensitivity} và Hình~\ref{fig:geometry-shift-sensitivity} trực quan hóa độ nhạy của nhánh Geometry trên tập phát triển \texttt{geometry\_first} (34 cặp, 80 vùng chú thích). Trên lưới ngưỡng chấm \(\mathrm{IoU}\times\mathrm{CCR}\) (\path{docs/paper-overlap-sensitivity.csv}), điểm mặc định \((0{,}30;\,0{,}50)\) đạt độ phủ 63,75\% và giữ mức ổn định khi nới hoặc siết nhẹ ngưỡng CCR quanh 0,50. Khi thay đổi ngưỡng dịch chuyển từ 2 px lên 16 px (\path{docs/geometry-ablation-results.json}), độ phủ, Recall và Precision thay đổi không đáng kể trong vùng 2--8 px và chỉ giảm nhẹ độ phủ ở mốc 16 px.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/geometry-overlap-sensitivity.tex}
+  \caption[Bản đồ nhiệt độ phủ Geometry theo ngưỡng IoU và CCR]{Bản đồ nhiệt độ phủ (\%) của Geometry trên tập phát triển \texttt{geometry\_first} khi quét lưới ngưỡng IoU và CCR. Ô viền nét đứt đánh dấu cặp ngưỡng mặc định \((0{,}30;\,0{,}50)\).}
+  \label{fig:geometry-overlap-sensitivity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/geometry-shift-sensitivity.tex}
+  \caption[Độ nhạy của Geometry theo ngưỡng dịch chuyển]{Độ phủ, Recall và Precision của Geometry trên tập phát triển \texttt{geometry\_first} theo ngưỡng dịch chuyển từ 2 đến 16 px. Đường nét đứt dọc đánh dấu mốc 8 px.}
+  \label{fig:geometry-shift-sensitivity}
+\end{figure}
+
 \section{Thuật ngữ và ký hiệu}
 
 \begin{table}[htbp]
