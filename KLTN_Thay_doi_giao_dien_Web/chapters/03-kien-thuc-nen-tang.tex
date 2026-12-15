@@ -134,7 +134,7 @@ CCR bằng 1 khi vùng dự đoán chứa toàn bộ vùng chú thích. Trong v�
 
 \subsection{Độ phủ vùng thay đổi được chú thích}
 
-Trong phép chấm chuẩn cho Geometry, Content và Visibility, một vùng chú thích được tính là đã được định vị nếu có vùng dự đoán thỏa ít nhất một trong hai điều kiện:
+Khi đánh giá Geometry, Content và Visibility, một vùng chú thích được tính là đã được định vị nếu có vùng dự đoán thỏa ít nhất một trong hai điều kiện:
 
 \begin{equation}
   \operatorname{IoU}(R,G)\geq 0{,}30 \qquad \text{hoặc} \qquad
@@ -142,7 +142,7 @@ Trong phép chấm chuẩn cho Geometry, Content và Visibility, một vùng ch�
   \label{eq:change-overlap-rule}
 \end{equation}
 
-Với Geometry, \(R\) là hộp bao của hai vị trí của một phần tử, hoặc hợp hình học của các hộp bao thành viên khi chấm nhóm theo union\_support. Với Content, \(R\) là hộp bao của dự đoán đơn lẻ hoặc nhóm. Với Visibility, \(R\) là hộp ứng viên ở phía ảnh quan sát được vùng. Chương 5 ghi riêng kết quả khảo sát Content có thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích.
+Với Geometry, \(R\) là hộp bao của hai vị trí của một phần tử, hoặc hợp hình học của các hộp bao thành viên khi đánh giá nhóm theo union\_support. Với Content, \(R\) là hộp bao của dự đoán đơn lẻ hoặc nhóm. Với Visibility, \(R\) là hộp ứng viên ở phía ảnh quan sát được vùng. Chương 5 ghi riêng kết quả khảo sát Content có thêm điều kiện chấp nhận hộp bao nằm hoàn toàn trong vùng chú thích.
 
 Độ phủ được tính trên toàn bộ các vùng chú thích thuộc tập đánh giá:
 
@@ -150,9 +150,9 @@ Với Geometry, \(R\) là hộp bao của hai vị trí của một phần tử,
   \operatorname{Coverage}_{\text{vùng}}=\frac{N_{\text{phủ}}}{N_{\text{nhãn}}},
   \label{eq:region-coverage}
 \end{equation}
-trong đó \(N_{\text{phủ}}\) đếm các vùng chú thích có ít nhất một liên kết đạt \eqref{eq:change-overlap-rule}. IoU trong \eqref{eq:change-iou} phạt phần dự đoán vượt ra ngoài nhãn. CCR trong \eqref{eq:change-ccr} giúp ghi nhận từng vị trí khi một hộp bao đi qua hai vị trí của cùng một phần tử. Một hộp lớn có thể đạt CCR cao dù bao nhiều vùng không đổi. Khi có đầu ra theo từng dự đoán, báo cáo thêm Precision và số dự đoán để đánh giá báo động giả. Phân tích độ nhạy có thể chấm riêng theo IoU để đo ảnh hưởng của điều kiện CCR.
+trong đó \(N_{\text{phủ}}\) đếm các vùng chú thích có ít nhất một liên kết đạt \eqref{eq:change-overlap-rule}. IoU trong \eqref{eq:change-iou} phạt phần dự đoán vượt ra ngoài nhãn. CCR trong \eqref{eq:change-ccr} giúp ghi nhận từng vị trí khi một hộp bao đi qua hai vị trí của cùng một phần tử. Một hộp lớn có thể đạt CCR cao dù bao nhiều vùng không đổi. Khi có đầu ra theo từng dự đoán, báo cáo thêm Precision và số dự đoán để đánh giá báo động giả. Phân tích độ nhạy có thể chỉ dùng IoU để đo ảnh hưởng của điều kiện CCR.
 
-Độ phủ ở \eqref{eq:region-coverage} cho phép một hộp phủ nhiều vùng chú thích. Khi tính Precision, Recall và F1, bộ chấm chọn ghép một–một giữa dự đoán và vùng chú thích. Tập ghép ưu tiên số liên kết hợp lệ lớn nhất, rồi ưu tiên tổng IoU. Gọi \(\mathcal{M}\) là tập cặp được chọn, \(m_{\mathrm{g}}=|\mathcal{M}|\) là số cặp ghép, \(N_{\text{dự đoán}}\) là số vùng dự đoán và \(N_{\text{nhãn}}\) là số vùng chú thích.
+Độ phủ ở \eqref{eq:region-coverage} cho phép một hộp phủ nhiều vùng chú thích. Khi tính Precision, Recall và F1, chương trình đánh giá chọn ghép một–một giữa dự đoán và vùng chú thích. Tập ghép ưu tiên số liên kết hợp lệ lớn nhất, rồi ưu tiên tổng IoU. Gọi \(\mathcal{M}\) là tập cặp được chọn, \(m_{\mathrm{g}}=|\mathcal{M}|\) là số cặp ghép, \(N_{\text{dự đoán}}\) là số vùng dự đoán và \(N_{\text{nhãn}}\) là số vùng chú thích.
 \begin{equation}
 \operatorname{Precision}=\frac{m_{\mathrm{g}}}{N_{\text{dự đoán}}},\quad
 \operatorname{Recall}=\frac{m_{\mathrm{g}}}{N_{\text{nhãn}}},\quad
@@ -169,7 +169,7 @@ Với \(N_{\mathrm{cặp}}\) cặp ảnh, mật độ dự đoán là số dự 
 \label{eq:prediction-density-area}
 \end{equation}
 
-Khi từng vùng chú thích đã được liên kết với một sự kiện, gọi \(\mathcal{E}\) là tập sự kiện trong phạm vi đánh giá, \(G_e\) là tập vùng chú thích của sự kiện \(e\) và \(G^+\) là tập vùng có ít nhất một liên kết hợp lệ. Độ phủ cấp sự kiện, được bộ chấm ghi là Recall cấp sự kiện, yêu cầu phủ đủ các vùng của một sự kiện.
+Khi từng vùng chú thích đã được liên kết với một sự kiện, gọi \(\mathcal{E}\) là tập sự kiện trong phạm vi đánh giá, \(G_e\) là tập vùng chú thích của sự kiện \(e\) và \(G^+\) là tập vùng có ít nhất một liên kết hợp lệ. Độ phủ cấp sự kiện, được chương trình đánh giá ghi là Recall cấp sự kiện, yêu cầu phủ đủ các vùng của một sự kiện.
 
 \begin{equation}
 \operatorname{Coverage}_{\text{sự kiện}}=
@@ -177,7 +177,7 @@ Khi từng vùng chú thích đã được liên kết với một sự kiện, 
 \label{eq:event-coverage}
 \end{equation}
 
-G0 và G1 trong ví dụ Britannica cùng thuộc một lần dịch chuyển. Một hộp bao đủ điều kiện ở cả hai vị trí cho độ phủ vùng và độ phủ sự kiện đều bằng 1, còn Recall ghép một–một bằng \(1/2\). Khi thiếu ánh xạ sự kiện, chỉ số cấp sự kiện chỉ được tính trên tập con có ánh xạ đầy đủ. Bộ chấm để trống chỉ số có mẫu số bằng 0.
+G0 và G1 trong ví dụ Britannica cùng thuộc một lần dịch chuyển. Một hộp bao đủ điều kiện ở cả hai vị trí cho độ phủ vùng và độ phủ sự kiện đều bằng 1, còn Recall ghép một–một bằng \(1/2\). Khi thiếu ánh xạ sự kiện, chỉ số cấp sự kiện chỉ được tính trên tập con có ánh xạ đầy đủ. Chương trình đánh giá để trống chỉ số có mẫu số bằng 0.
 
 Mục~\ref{sec:param-eval} nêu phạm vi dữ liệu và cách tính khoảng tin cậy. Chương 5 cũng báo thời gian trung bình, trung vị và phân vị 95 (p95) theo giây hoặc mili giây trên mỗi cặp ảnh.
 
@@ -195,6 +195,6 @@ Trong ví dụ ở Chương 2, bản đồ sai khác đánh dấu cả vị trí
 
 Phương pháp của Nguyễn Khánh Linh \cite{linh2026} sử dụng ảnh chuẩn, ảnh kiểm thử và danh sách phần tử DOM tương ứng. Thông tin DOM giúp gắn vùng ảnh với phần tử của trang, cung cấp căn cứ để đối sánh phần tử giữa hai trạng thái. Phương pháp kết hợp thông tin này với xử lý ảnh và đặc trưng thị giác để trả về các hộp giới hạn của vùng thay đổi.
 
-Phương pháp đề xuất trong nghiên cứu này giữ mục tiêu định vị thay đổi ở cấp phần tử trong điều kiện đầu vào chỉ gồm hai ảnh chụp. Vì vậy, ranh giới phần tử, nội dung chữ và quan hệ chứa cần được suy ra từ ảnh trước khi đối sánh. Khóa luận tiền nhiệm chấm hộp ở từng phía ảnh với IoU từ 0,50, rồi cộng dồn trên 1.006 cặp \cite[tr.~33--34]{linh2026}. Báo cáo hiện tại chấm theo từng loại thay đổi và sử dụng điều kiện IoU hoặc CCR. Hai giao thức cho các số liệu có phạm vi khác nhau, nên khóa luận tiền nhiệm chỉ dùng để đối chiếu định tính.
+Phương pháp đề xuất trong nghiên cứu này giữ mục tiêu định vị thay đổi ở cấp phần tử trong điều kiện đầu vào chỉ gồm hai ảnh chụp. Vì vậy, ranh giới phần tử, nội dung chữ và quan hệ chứa cần được suy ra từ ảnh trước khi đối sánh. Khóa luận trước đây đánh giá các hộp trên từng ảnh với IoU từ 0,50, rồi cộng dồn trên 1.006 cặp \cite[tr.~33--34]{linh2026}. Báo cáo này đánh giá riêng từng loại thay đổi và sử dụng điều kiện IoU hoặc CCR. Hai giao thức cho các số liệu có phạm vi khác nhau, nên khóa luận tiền nhiệm chỉ dùng để đối chiếu định tính.
 
 Các mô hình ngôn ngữ–thị giác được đề cập ở phần công trình liên quan. Chẳng hạn, DiffSpot đánh giá khả năng mô tả thay đổi giữa hai ảnh giao diện Web bằng văn bản \cite{diffspot2026}.

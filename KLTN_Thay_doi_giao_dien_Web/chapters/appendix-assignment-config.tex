@@ -106,8 +106,8 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
     Visibility Regions, sai khác RGB & \(>20\) & \ref{sec:param-visibility} & Mặc định tạo ứng viên \\
     Visibility Regions, kernel đóng hình thái và ngưỡng tương đồng vùng ảnh cắt & \(9\times5\); \(<0{,}65\) & \ref{sec:param-visibility} & Chọn trên 75 cặp phát triển cũ \\
     Visibility Regions, tối thiểu pixel và chiều mỗi cạnh & 8 pixel; 3 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
-    Visibility Regions, diện tích tối đa và nới mỗi biên & \(35\%\) ảnh; 2 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
-    IoU hoặc CCR của phép chấm vùng & \(\ge0{,}30\) hoặc \(\ge0{,}50\) & \ref{sec:param-eval} & Giao thức đánh giá, giữ để đối chiếu lịch sử \\
+    Visibility Regions, diện tích tối đa và phần mở rộng mỗi cạnh & \(35\%\) ảnh; 2 px & \ref{sec:param-visibility} & Mặc định thành phần liên thông \\
+    Ngưỡng IoU hoặc CCR để đánh giá vùng & \(\ge0{,}30\) hoặc \(\ge0{,}50\) & \ref{sec:param-eval} & Giao thức đánh giá, giữ để đối chiếu lịch sử \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -115,9 +115,9 @@ Các bảng sau ghi cấu hình dùng trong phép đánh giá và nguồn xác �
 \section{Hiệu chỉnh đối chứng Pixelmatch}
 \label{sec:pixelmatch-calibration}
 
-Pixelmatch 7.2.0 dùng ngưỡng sai khác màu 0,20 và loại điểm ảnh được xác định là khử răng cưa. Mặt nạ nhị phân được đóng hình thái với phần tử cấu trúc chữ nhật, sau đó tách các thành phần liên thông 8 hướng. Mỗi thành phần đạt số pixel tối thiểu trở thành một hộp giới hạn. Kích thước hai ảnh phải trùng nhau. Bộ chạy báo lỗi khi cặp ảnh không đạt điều kiện này.
+Pixelmatch 7.2.0 dùng ngưỡng sai khác màu 0,20 và loại điểm ảnh được xác định là khử răng cưa. Mặt nạ nhị phân được đóng hình thái với phần tử cấu trúc chữ nhật, sau đó tách các thành phần liên thông 8 hướng. Mỗi thành phần đạt số pixel tối thiểu trở thành một hộp giới hạn. Kích thước hai ảnh phải trùng nhau. Chương trình báo lỗi khi cặp ảnh không đạt điều kiện này.
 
-Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên tập phát triển, gồm 34 cặp phát triển Geometry trong Dataset~1 và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi chấm tập kiểm tra.
+Bảng~\ref{tab:pixelmatch-calibration} lấy trung bình F1 cấp vùng của ba nhánh trên tập phát triển, gồm 34 cặp phát triển Geometry trong Dataset~1 và 118 cặp cho mỗi nhánh Content và Visibility. Cấu hình có F1 trung bình cao nhất được cố định trước khi đánh giá trên tập kiểm tra.
 
 \begin{table}[htbp]
   \centering
@@ -144,7 +144,7 @@ Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap the
 
 \begin{table}[htbp]
   \centering
-  \caption{Khoảng tin cậy 95\% của các phép chấm Content và Visibility trên tập kiểm tra (\%).}
+  \caption{Khoảng tin cậy 95\% của các chỉ số Content và Visibility trên tập kiểm tra (\%).}
   \label{tab:content-visibility-intervals}
   \small
   \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
@@ -172,7 +172,9 @@ Bảng~\ref{tab:content-visibility-intervals} dùng 10.000 lượt bootstrap the
 \section{Precision và Recall khi chọn ngưỡng Regions}
 \label{sec:regions-pr-dev}
 
-Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ sơ chọn cấu hình trên 75 cặp phát triển gốc của Dataset~1 với 60 vùng chú thích Visibility. Khi nới ngưỡng từ 0,65 lên 0,85 hoặc 0,95, số vùng được ghép vẫn là 47, còn số ứng viên tăng. Cấu hình đã chọn dùng ngưỡng 0,65.
+Bốn điểm dưới đây giữ cố định kiến trúc \texttt{difference\_9x5}, là một phần của 76 cấu hình được khảo sát. Tiêu chí chọn ưu tiên Recall một--một trên dev vượt 70\%, sau đó chọn Precision cao nhất trong các cấu hình đạt điều kiện.
+
+Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ sơ chọn cấu hình trên 75 cặp phát triển gốc của Dataset~1 với 60 vùng chú thích Visibility. Khi tăng ngưỡng từ 0,65 lên 0,85 hoặc 0,95, số vùng được ghép vẫn là 47, còn số ứng viên tăng. Cấu hình đã chọn dùng ngưỡng 0,65.
 
 \begin{figure}[htbp]
   \centering
@@ -181,15 +183,15 @@ Hình~\ref{fig:regions-pr-dev} dùng bốn ngưỡng tương đồng trong hồ 
   \label{fig:regions-pr-dev}
 \end{figure}
 
-\section{Độ nhạy ngưỡng chấm và ngưỡng dịch chuyển Geometry}
+\section{Ảnh hưởng của các ngưỡng đánh giá và dịch chuyển đến Geometry}
 \label{sec:geometry-sensitivity-charts}
 
-Hình~\ref{fig:geometry-overlap-sensitivity} và Hình~\ref{fig:geometry-shift-sensitivity} trực quan hóa độ nhạy của nhánh Geometry trên tập phát triển \texttt{geometry\_first} (34 cặp, 80 vùng chú thích). Trên lưới ngưỡng chấm \(\mathrm{IoU}\times\mathrm{CCR}\) (\path{docs/paper-overlap-sensitivity.csv}), điểm mặc định \((0{,}30;\,0{,}50)\) đạt độ phủ 63,75\% và giữ mức ổn định khi nới hoặc siết nhẹ ngưỡng CCR quanh 0,50. Khi thay đổi ngưỡng dịch chuyển từ 2 px lên 16 px (\path{docs/geometry-ablation-results.json}), độ phủ, Recall và Precision thay đổi không đáng kể trong vùng 2--8 px và chỉ giảm nhẹ độ phủ ở mốc 16 px.
+Hình~\ref{fig:geometry-overlap-sensitivity} và Hình~\ref{fig:geometry-shift-sensitivity} trực quan hóa độ nhạy của nhánh Geometry trên tập phát triển \texttt{geometry\_first} (34 cặp, 80 vùng chú thích). Khi thử các cặp ngưỡng \(\mathrm{IoU}\times\mathrm{CCR}\) (\path{docs/paper-overlap-sensitivity.csv}), điểm mặc định \((0{,}30;\,0{,}50)\) đạt độ phủ 63,75\% và giữ mức ổn định khi tăng hoặc giảm nhẹ ngưỡng CCR quanh 0,50. Khi thay đổi ngưỡng dịch chuyển từ 2 px lên 16 px (\path{docs/geometry-ablation-results.json}), độ phủ, Recall và Precision thay đổi không đáng kể trong vùng 2--8 px và chỉ giảm nhẹ độ phủ ở mốc 16 px.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/geometry-overlap-sensitivity.tex}
-  \caption[Bản đồ nhiệt độ phủ Geometry theo ngưỡng IoU và CCR]{Bản đồ nhiệt độ phủ (\%) của Geometry trên tập phát triển \texttt{geometry\_first} khi quét lưới ngưỡng IoU và CCR. Ô viền nét đứt đánh dấu cặp ngưỡng mặc định \((0{,}30;\,0{,}50)\).}
+  \caption[Bản đồ nhiệt độ phủ Geometry theo ngưỡng IoU và CCR]{Bản đồ nhiệt độ phủ (\%) của Geometry trên tập phát triển \texttt{geometry\_first} với các cặp ngưỡng IoU và CCR. Ô viền nét đứt đánh dấu cặp ngưỡng mặc định \((0{,}30;\,0{,}50)\).}
   \label{fig:geometry-overlap-sensitivity}
 \end{figure}
 
@@ -200,29 +202,7 @@ Hình~\ref{fig:geometry-overlap-sensitivity} và Hình~\ref{fig:geometry-shift-s
   \label{fig:geometry-shift-sensitivity}
 \end{figure}
 
-\section{Thuật ngữ và ký hiệu}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Thuật ngữ và ký hiệu dùng trong báo cáo.}
-  \small
-  \begin{tabularx}{\linewidth}{@{}p{4.8cm}X@{}}
-    \toprule
-    \textbf{Thuật ngữ hoặc ký hiệu} & \textbf{Cách dùng trong báo cáo} \\
-    \midrule
-    Nhãn chuẩn (\textit{ground truth}) & Chú thích tham chiếu dùng khi chấm. Vùng chú thích là một vùng trong bộ nhãn chuẩn. \\
-    Hộp giới hạn (\textit{bounding box}) & Hộp chữ nhật bao phần tử hoặc vùng thay đổi trên một ảnh. \\
-    Hộp bao \(U\) (\textit{enclosing box}) & Hộp chữ nhật nhỏ nhất chứa các hộp cần xét, chẳng hạn vị trí trước và sau của nút trong Hình~\ref{fig:britannica-doi-sanh}. \\
-    Geometry, Content, Visibility & Thay đổi hình học, nội dung văn bản và trạng thái hiển thị. \\
-    Ảnh chuẩn, ảnh kiểm thử & Hai ảnh của cùng trang Web, lần lượt trước và sau thay đổi. \\
-    Tập phát triển, tập kiểm tra & Hai phần dữ liệu dùng cho chọn cấu hình và đánh giá. Các thuật ngữ tương ứng trong hồ sơ là \textit{dev} và \textit{test}. \\
-    Độ phủ vùng (\textit{coverage}) & Tỷ lệ vùng chú thích có ít nhất một liên kết hợp lệ. \\
-    Precision, Recall, F1 & Các độ đo tính từ kết quả ghép một--một trong giao thức định vị. \\
-    \(G_0,G_1\) và \(C,B,T\) & Hai vùng chú thích của một lần dịch chuyển, và ba hộp khung, nút, nhãn trong ví dụ Britannica. \\
-    \(\Delta_{ij}\) & Mức tăng chi phí phép gán khi cấm cạnh \((i,j)\). \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\section{Quy ước làm tròn}
 
 Precision, Recall, F1 và độ phủ dùng hai chữ số thập phân. mAP dùng một chữ số thập phân theo nhật ký PixelWeb. Hai số 89,10\% và 74,80\% chỉ bổ sung số 0 cuối để thống nhất cách trình bày. Thời gian theo giây hoặc mili giây dùng ba chữ số thập phân. Mức giảm thời gian được tính trước khi làm tròn các số hiển thị.
 
@@ -268,11 +248,11 @@ Bảng~\ref{tab:5-4} trích dòng xác thực \path{pixelweb_ui_v26/weights/best
 
 YOLO26m đạt \textbf{80,0\% \(\mathrm{mAP}_{50}\)} và \textbf{72,9\% \(\mathrm{mAP}_{50:95}\)}. Chênh lệch giữa hai chỉ số cho thấy kết quả giảm khi phép đánh giá xét thêm các ngưỡng IoU cao hơn, tức yêu cầu hộp dự đoán khớp sát hơn với hộp chú thích.
 
-\textbf{Phạm vi kết luận.} Detector của luồng định vị trên 500 cặp ảnh dùng tệp \path{yl26best.pt}, có metadata huấn luyện riêng và chưa xác minh cùng checkpoint với lượt PixelWeb. Chỉ số theo kích thước trong metadata đó chưa có đủ tập nhãn và giao thức để gắn với 997 ảnh trên. Việc đánh giá theo kích thước cần checkpoint, danh sách ảnh xác thực và đầu ra chấm của cùng một lượt.
+\textbf{Phạm vi kết luận.} Detector của luồng định vị trên 500 cặp ảnh dùng tệp \path{yl26best.pt}, có metadata huấn luyện riêng và chưa xác minh cùng checkpoint với lượt PixelWeb. Chỉ số theo kích thước trong metadata đó chưa có đủ tập nhãn và giao thức để gắn với 997 ảnh trên. Việc đánh giá theo kích thước cần checkpoint, danh sách ảnh xác thực và kết quả đánh giá của cùng một lượt.
 
 \section{Thử nghiệm có kiểm soát sau nhận diện}
 
-Để kiểm tra riêng phép đối sánh, bài tạo 24 cặp ảnh tổng hợp \(860\times440\) px. Trong mỗi cặp, nút dịch ngang 16, 64, 144 hoặc 260 px và nhãn “Subscribe Now” đổi sang một trong ba chuỗi. Hai bố cục khác nhau ở việc có hay không một dòng chữ thứ hai giữ nguyên và dịch cùng nút. Tọa độ hộp và nội dung chữ lấy từ bộ sinh ảnh để mô phỏng đầu vào sau WBF. Phép thử chạy trên các đầu vào này và ảnh đã vẽ, với ID hộp ở hai ảnh khác nhau. Kết quả ghi theo đúng danh tính nút hoặc nhãn đã biết của từng ảnh.
+Để kiểm tra riêng phép đối sánh, bài tạo 24 cặp ảnh tổng hợp \(860\times440\) px. Trong mỗi cặp, nút dịch ngang 16, 64, 144 hoặc 260 px và nhãn “Subscribe Now” đổi sang một trong ba chuỗi. Hai bố cục khác nhau ở việc có hay không một dòng chữ thứ hai giữ nguyên và dịch cùng nút. Tọa độ hộp và nội dung chữ lấy từ chương trình tạo ảnh thử nghiệm để mô phỏng đầu vào sau WBF. Phép thử chạy trên các đầu vào này và ảnh đã vẽ, với ID hộp ở hai ảnh khác nhau. Kết quả ghi theo đúng danh tính nút hoặc nhãn đã biết của từng ảnh.
 
 \begin{table}[htbp]
   \centering
@@ -292,10 +272,10 @@ YOLO26m đạt \textbf{80,0\% \(\mathrm{mAP}_{50}\)} và \textbf{72,9\% \(\mathr
 
 Nhãn đã đổi chữ không được khóa làm mốc OCR ở cả 24 ca. Ba ca Content bỏ sót đều dịch 260 px và không có dòng chữ thứ hai trong nút. Trong 21 ca quan sát được cả hai loại thay đổi, có 10 ca mà cùng một cặp nhãn sinh một bản ghi mang cả hai loại. Các ca còn lại có tín hiệu Geometry ở nút và tín hiệu Content ở nhãn. Hai nhóm kiểm soát xác nhận Geometry nhận đủ 8/8 nút chỉ dịch chuyển và Content nhận đủ 6/6 nhãn đổi chữ khi khung nút đứng yên.
 
-\section{Phân tích thành phần và chỉ số Geometry hồi cứu trên Dataset 1}
+\section{Đánh giá các thành phần của Geometry trên một phần Dataset 1}
 \label{sec:geometry-ablation-appendix}
 
-Để bổ sung chỉ số Precision, Recall, F1 cho nhánh Geometry và đánh giá vai trò của từng thành phần, hồ sơ \path{docs/geometry-ablation-results.json} chạy lại phép gán và khâu nhận diện trên 97 cặp kiểm tra (190 vùng chú thích) thuộc tập \texttt{geometry\_first} chia theo website. Đây là phép đối chiếu hồi cứu từ đầu vào và quy tắc chấm thống nhất (\path{evaluate.py}), tách biệt với kết quả Geometry lịch sử 220/270 (81,48\%) trong Chương~5 vốn chỉ lưu độ phủ tổng hợp.
+Để bổ sung chỉ số Precision, Recall, F1 cho nhánh Geometry và đánh giá vai trò của từng thành phần, nghiên cứu chạy lại phép gán và khâu nhận diện trên 97 cặp kiểm tra (190 vùng chú thích) thuộc tập \texttt{geometry\_first} chia theo website. Kết quả được lưu trong \path{docs/geometry-ablation-results.json}. Lượt đánh giá này dùng đầu vào đã lưu và áp dụng cùng quy tắc đánh giá (\path{evaluate.py}), tách biệt với kết quả Geometry lịch sử 220/270 (81,48\%) trong Chương~5 vốn chỉ lưu độ phủ tổng hợp.
 
 \begin{table}[htbp]
   \centering

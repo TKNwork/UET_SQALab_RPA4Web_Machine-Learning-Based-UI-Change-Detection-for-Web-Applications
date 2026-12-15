@@ -2,14 +2,14 @@
 \label{chap:nghien-cuu-lien-quan}
 
 \section{Kiểm thử giao diện và phát hiện sai khác từ ảnh}
-Trong kiểm thử hồi quy trực quan, ảnh chụp giúp ghi lại những thay đổi mà cấu trúc trang chưa thể hiện trực tiếp. Sikuli sử dụng mẫu ảnh để tìm và thao tác với thành phần giao diện \cite{sikuli2009}. Playwright hỗ trợ so sánh ảnh chuẩn và ảnh kiểm thử bằng Pixelmatch. Các công cụ Applitools Eyes, Percy và BackstopJS hỗ trợ tổ chức kiểm thử ảnh theo trang hoặc kịch bản \cite{playwright,pixelmatch,applitools,percy,backstop}. Tài liệu công cụ mô tả các khả năng sử dụng. Các kết quả định lượng trong báo cáo này dựa trên phép chấm và dữ liệu được mô tả ở Chương~5.
+Trong kiểm thử hồi quy trực quan, ảnh chụp giúp ghi lại những thay đổi mà cấu trúc trang chưa thể hiện trực tiếp. Sikuli sử dụng mẫu ảnh để tìm và thao tác với thành phần giao diện \cite{sikuli2009}. Playwright hỗ trợ so sánh ảnh chuẩn và ảnh kiểm thử bằng Pixelmatch. Các công cụ Applitools Eyes, Percy và BackstopJS hỗ trợ tổ chức kiểm thử ảnh theo trang hoặc kịch bản \cite{playwright,pixelmatch,applitools,percy,backstop}. Tài liệu công cụ mô tả các khả năng sử dụng. Các kết quả định lượng trong báo cáo này dựa trên cách đánh giá và bộ dữ liệu được mô tả ở Chương~5.
 
 Để diễn giải sai khác ở cấp vùng, ReBDiff chia ảnh thành các vùng, tìm vùng tương ứng và phân loại các thay đổi như dịch chuyển, đổi tỷ lệ, thêm hoặc xóa vùng \cite{rebdiff2020}. Browserbite dùng các đặc trưng ảnh để nhận dạng khác biệt khi hiển thị trang trên nhiều trình duyệt \cite{browserbite2013}. Owl Eyes phát hiện và khoanh vùng vấn đề hiển thị trong ảnh ứng dụng di động \cite{owleyes2020}. Bài toán đó dùng bằng chứng từ một ảnh, còn nghiên cứu này cần xác định thay đổi giữa hai trạng thái. Trong thị giác máy tính, phương pháp của Sakurada và Okatani dùng đặc trưng CNN và phân đoạn superpixel để phân tích thay đổi giữa hai ảnh đường phố \cite{scenechange2015}. Ở giao diện Web, một vùng sai khác còn cần được diễn giải theo phần tử và loại thay đổi.
 
 \section{Phát hiện sai khác dựa trên cấu trúc DOM}
 WebDiff đối sánh ảnh với cấu trúc DOM để phát hiện sai khác giữa các trình duyệt \cite{webdiff2010}. X-PERT kết hợp thông tin nội dung, bố cục và hành vi để kiểm tra các nhóm sai khác trình duyệt \cite{xpert2013}. Những hướng này khai thác thông tin phần tử từ môi trường chạy trang, một nguồn bằng chứng hữu ích khi có thể thu thập DOM ở cả hai trạng thái.
 
-Khóa luận của Nguyễn Khánh Linh \cite{linh2026} kết hợp ảnh trước–sau, danh sách phần tử DOM và đặc trưng thị giác để định vị vùng thay đổi. Mục 3.2.5 và Bảng 3.5 của khóa luận dùng ngưỡng IoU 0,50, chấm độc lập từng phía ảnh rồi cộng dồn trên 1.006 cặp. Nghiên cứu hiện tại dùng các tập con theo loại thay đổi và điều kiện IoU hoặc CCR, nên hai kết quả được diễn giải theo từng giao thức. Phương pháp DOM được dùng làm tham chiếu định tính.
+Khóa luận của Nguyễn Khánh Linh \cite{linh2026} kết hợp ảnh trước–sau, danh sách phần tử DOM và đặc trưng thị giác để định vị vùng thay đổi. Mục 3.2.5 và Bảng 3.5 của khóa luận dùng ngưỡng IoU 0,50, đánh giá riêng từng ảnh rồi tổng hợp kết quả trên 1.006 cặp. Nghiên cứu hiện tại dùng các tập con theo loại thay đổi và điều kiện IoU hoặc CCR, nên hai kết quả được diễn giải theo từng giao thức. Phương pháp DOM được dùng làm tham chiếu định tính.
 
 \section{Ghép đặc trưng cục bộ giữa hai ảnh}
 SIFT và ORB tạo đặc trưng cho các điểm ảnh cục bộ \cite{sift2004,orb2011}. Từ các điểm đã ghép, RANSAC ước lượng phép biến đổi trong khi loại trừ các cặp điểm không phù hợp \cite{ransac1981}. SuperGlue dùng mạng học được để ghép tập điểm đặc trưng, còn LoFTR thiết lập liên hệ giữa các vị trí ảnh trước khi tinh chỉnh ở mức cục bộ \cite{superglue2020,loftr2021}. Việc dùng các liên hệ theo điểm ảnh để khoanh vùng thay đổi ở cấp phần tử cần thêm quy tắc ánh xạ điểm sang hộp. Các nút giống nhau có thể tạo nhiều cặp điểm cạnh tranh. Văn bản và quan hệ chứa cung cấp tín hiệu bổ sung trong tình huống đó.
@@ -21,7 +21,7 @@ Rico và VINS cung cấp dữ liệu phục vụ nghiên cứu tìm kiếm và t
 
 Pix2Struct dùng bài toán phân tích ảnh chụp để tiền huấn luyện mô hình thị giác–ngôn ngữ \cite{pix2struct2023}. ScreenAI và Ferret-UI đưa thêm các nhiệm vụ định vị phần tử trên màn hình \cite{screenai2024,ferretui2024}. Các nhiệm vụ này làm rõ sự khác nhau giữa nhận ra ý nghĩa của một phần tử và xác định tọa độ của nó. Một mô hình có thể mô tả đúng rằng một nút đã đổi nhưng chỉ ra sai nút khi có nhiều thành phần lặp lại, hoặc bao một vùng lớn hơn nút mục tiêu. Khi ảnh toàn trang được thu nhỏ, những thay đổi nhỏ về vị trí hoặc chữ cũng có thể mất chi tiết. Đánh giá định vị phần tử (grounding) xét cả tọa độ, độ chồng lấn với nhãn chuẩn và độ đúng của mô tả.
 
-DiffSpot đánh giá khả năng mô tả sai khác CSS từ hai ảnh Web và dùng tiêu chí dựa trên bản ghi thay đổi \cite{diffspot2026}. Thước đo mô tả của DiffSpot và thước đo định vị bằng hộp trong báo cáo này phản ánh hai đầu ra khác nhau. Một phép đối chứng định lượng với VLM cần thu tọa độ trên cùng cặp ảnh và chấm theo cùng giao thức.
+DiffSpot đánh giá khả năng mô tả sai khác CSS từ hai ảnh Web và dùng tiêu chí dựa trên bản ghi thay đổi \cite{diffspot2026}. Thước đo mô tả của DiffSpot và thước đo định vị bằng hộp trong báo cáo này phản ánh hai đầu ra khác nhau. Một phép đối chứng định lượng với VLM cần thu tọa độ trên cùng cặp ảnh và áp dụng cùng cách đánh giá.
 
 \section{Vị trí của phương pháp đề xuất}
 
@@ -43,7 +43,7 @@ Bảng~\ref{tab:6-1} phân biệt đầu vào, đơn vị phân tích và đầu
     SIFT và RANSAC & Hai ảnh, hộp & Điểm và hộp & Không & Hộp sau phép gán & Không & Trích xuất điểm và ước lượng biến đổi \\
     Screen Parsing \cite{screenparsing2021} & Một ảnh & Đồ thị phần tử & Không & Hộp phần tử & Có & Suy luận nhận diện và quan hệ \\
     Ferret-UI \cite{ferretui2024} & Ảnh, chỉ dẫn & Phần tử & Không & Vùng theo yêu cầu & Có & Suy luận mô hình đa phương thức \\
-    DiffSpot \cite{diffspot2026} & Hai ảnh & Thay đổi CSS & Không & Đầu ra mô tả & Dùng VLM có sẵn & Suy luận và chấm mô tả \\
+    DiffSpot \cite{diffspot2026} & Hai ảnh & Thay đổi CSS & Không & Đầu ra mô tả & Dùng VLM có sẵn & Suy luận và đánh giá mô tả \\
     Phương pháp đề xuất & Hai ảnh & Cặp phần tử và vùng & Không & Hộp thay đổi & Tinh chỉnh YOLO26m & Nhận diện, OCR, xử lý ảnh và ghép \\
     \bottomrule
   \end{tabularx}

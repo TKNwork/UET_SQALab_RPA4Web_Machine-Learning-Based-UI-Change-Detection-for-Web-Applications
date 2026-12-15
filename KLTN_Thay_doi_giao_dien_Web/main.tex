@@ -57,6 +57,31 @@
 \listoffigures
 \listoftables
 
+\chapter*{Thuật ngữ, ký hiệu và từ viết tắt}
+\addcontentsline{toc}{chapter}{Thuật ngữ, ký hiệu và từ viết tắt}
+
+\begingroup
+\small
+\noindent
+\begin{tabularx}{\linewidth}{@{}p{4.8cm}X@{}}
+  \toprule
+  \textbf{Thuật ngữ hoặc ký hiệu} & \textbf{Cách dùng trong báo cáo} \\
+  \midrule
+  Nhãn chuẩn (\textit{ground truth}) & Nhãn dùng làm căn cứ đánh giá. Mỗi vùng chú thích là một vùng được đánh dấu trong nhãn chuẩn. \\
+  Hộp giới hạn (\textit{bounding box}) & Hộp chữ nhật bao phần tử hoặc vùng thay đổi trên một ảnh. \\
+  Hộp bao \(U\) (\textit{enclosing box}) & Hộp chữ nhật nhỏ nhất chứa các hộp cần xét, chẳng hạn vị trí trước và sau của nút trong Hình~\ref{fig:britannica-doi-sanh}. \\
+  Geometry, Content, Visibility & Thay đổi hình học, nội dung văn bản và trạng thái hiển thị. \\
+  Ảnh chuẩn, ảnh kiểm thử & Hai ảnh của cùng trang Web, lần lượt trước và sau thay đổi. \\
+  Tập phát triển, tập kiểm tra & Hai phần dữ liệu dùng cho chọn cấu hình và đánh giá. Các thuật ngữ tương ứng trong hồ sơ là \textit{dev} và \textit{test}. \\
+  Độ phủ vùng (\textit{coverage}) & Tỷ lệ vùng chú thích có ít nhất một liên kết hợp lệ. \\
+  Precision, Recall, F1 & Các độ đo tính từ kết quả ghép một--một trong giao thức định vị. \\
+  \(G_0,G_1\) và \(C,B,T\) & Hai vùng chú thích của một lần dịch chuyển, và ba hộp khung, nút, nhãn trong ví dụ Britannica. \\
+  \(\Delta_{ij}\) & Mức tăng chi phí phép gán khi cấm cạnh \((i,j)\). \\
+  \bottomrule
+\end{tabularx}
+\par
+\endgroup
+
 \mainmatter
 \input{chapters/01-dat-van-de}
 \input{chapters/02-motivation}
